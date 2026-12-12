@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sklopivo Brews</title>
+    <title>Sklopivo Brews — Craft Brewing Log & Analytics</title>
+    <meta name="description" content="Sklopivo small-batch craft brewing log, latest fermentations, recipes, and brewing analytics powered by Brewfather.">
 
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -13,8 +14,14 @@
     <link rel="icon" type="image/png" sizes="512x512" href="favicon-512x512.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-    <link href="https://fonts.googleapis.com/css?family=Varela+Round&display=swap" rel="stylesheet">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
     <style>
         * {
             margin: 0;
@@ -23,198 +30,294 @@
         }
 
         :root {
-            --black: #080808;
-            --dark-gray: #131313;
-            --accent-bg: #0e0e0e;
+            --bg: #08080a;
+            --bg-subtle: #0d0e11;
+            --surface: #121317;
+            --surface-elevated: #181a20;
+            --surface-hover: #1e2129;
+            --border: rgba(217, 255, 0, 0.14);
+            --border-subtle: rgba(255, 255, 255, 0.07);
+            --border-strong: rgba(217, 255, 0, 0.48);
             --primary: #d9ff00;
+            --primary-soft: rgba(217, 255, 0, 0.12);
             --secondary: #00ff48;
-            --accent: #0ff;
-            --danger: #f90000;
-            --text-light: #bebebe;
-            --text-lighter: #d2d2d2;
-            --text-muted: #8d8d8d;
+            --secondary-soft: rgba(0, 255, 72, 0.12);
+            --accent: #00f0ff;
+            --text-primary: #eef0f4;
+            --text-secondary: #a7adb8;
+            --text-muted: #6f7684;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --font-display: 'Space Grotesk', 'Varela Round', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Varela Round', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Varela Round', BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
-            background-color: var(--black);
-            color: var(--text-light);
-            line-height: 1.6;
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.55;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Header & Hero Section */
-        header {
-            background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
-            padding: 3rem 2rem;
-            text-align: center;
-            border-bottom: 3px solid var(--primary);
-            position: relative;
-            overflow: hidden;
+        a {
+            color: inherit;
         }
 
-        header::before {
-            content: '';
-            position: absolute;
+        button, input, select {
+            font-family: inherit;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Sticky Top Navigation */
+        .top-nav {
+            position: sticky;
             top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at 50% 50%, rgba(217, 255, 0, 0.1) 0%, transparent 70%);
-            pointer-events: none;
+            z-index: 200;
+            background: rgba(8, 8, 10, 0.84);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
         }
 
-        .logo-container {
-            margin-bottom: 2rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .logo {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            border: 4px solid var(--primary);
-            box-shadow: 0 0 30px rgba(217, 255, 0, 0.5);
-            animation: glow 2s ease-in-out infinite alternate;
-        }
-
-        @keyframes glow {
-            from {
-                box-shadow: 0 0 20px rgba(217, 255, 0, 0.3);
-            }
-            to {
-                box-shadow: 0 0 40px rgba(217, 255, 0, 0.7);
-            }
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-            position: relative;
-            z-index: 1;
-        }
-
-        .subtitle {
-            font-size: 1.5rem;
-            color: var(--text-lighter);
-            font-weight: 300;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Main Container */
-        .container {
-            max-width: 1400px;
+        .top-nav-inner {
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 2rem;
-        }
-
-        /* Stats Grid */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-
-        .stat-card {
-            background: linear-gradient(135deg, var(--dark-gray) 0%, rgba(26, 26, 26, 0.8) 100%);
-            padding: 2rem;
-            border-radius: 6px;
-            text-align: center;
-            border: 1px solid rgba(217, 255, 0, 0.2);
-            box-shadow: 0 .5em 1em -.125em rgba(255, 255, 255, .1), 0 0 0 1px rgba(255, 255, 255, .02);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .stat-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-5px);
-            box-shadow: 0 .5em 1em -.125em rgba(217, 255, 0, .3), 0 0 0 1px rgba(217, 255, 0, .2);
-        }
-
-        .stat-card:hover::before {
-            opacity: 0.1;
-        }
-
-        .stat-card > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        .stat-icon {
-            width: 60px;
-            height: 60px;
-            margin: 0 auto 1rem;
+            padding: 0.7rem 1.5rem;
             display: flex;
             align-items: center;
-            justify-content: center;
-        }
-
-        .stat-icon svg {
-            width: 100%;
-            height: 100%;
-            fill: none;
-            stroke: var(--primary);
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            filter: drop-shadow(0 0 10px var(--primary));
-        }
-
-        .stat-value {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            font-size: 1rem;
-            color: var(--text-lighter);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Section Styling */
-        .section {
-            margin: 4rem 0;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 2rem;
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            position: relative;
-            padding-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            justify-content: space-between;
             gap: 1rem;
         }
 
+        .nav-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .nav-brand img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 12px rgba(217, 255, 0, 0.35);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: var(--radius-sm);
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .nav-status-pill {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            background: var(--secondary-soft);
+            border: 1px solid rgba(0, 255, 72, 0.35);
+            color: var(--secondary);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .nav-status-pill.visible {
+            display: inline-flex;
+        }
+
+        .nav-status-pill:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 16px rgba(0, 255, 72, 0.25);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--secondary);
+            box-shadow: 0 0 0 0 rgba(0, 255, 72, 0.7);
+            animation: pulse 2s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 72, 0.65); }
+            70% { box-shadow: 0 0 0 7px rgba(0, 255, 72, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 72, 0); }
+        }
+
+        /* Compact Hero */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+            background:
+                radial-gradient(ellipse 60% 80% at 50% -20%, rgba(217, 255, 0, 0.12) 0%, transparent 70%),
+                linear-gradient(180deg, var(--bg-subtle) 0%, var(--bg) 100%);
+        }
+
+        .hero-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-brand {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .hero-logo {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 28px rgba(217, 255, 0, 0.35);
+            flex-shrink: 0;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        .hero-tagline {
+            margin-top: 0.3rem;
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+        }
+
+        .hero-ribbon {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(96px, auto));
+            gap: 0.75rem;
+        }
+
+        .ribbon-stat {
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 0.7rem 1rem;
+            min-width: 105px;
+        }
+
+        .ribbon-value {
+            font-family: var(--font-mono);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .ribbon-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 0.15rem;
+        }
+
+        /* Main Layout Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .error-banner {
+            display: none;
+            background: rgba(249, 0, 0, 0.12);
+            border: 1px solid rgba(249, 0, 0, 0.4);
+            color: #ff8a8a;
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .error-banner.visible {
+            display: block;
+        }
+
+        /* Section Headers */
+        .section {
+            margin-bottom: 3.75rem;
+            scroll-margin-top: 76px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.4rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
+        }
+
+        .section-heading-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
         .section-icon {
-            width: 40px;
-            height: 40px;
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            background: var(--primary-soft);
+            border: 1px solid var(--border);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -222,260 +325,841 @@
         }
 
         .section-icon svg {
-            width: 100%;
-            height: 100%;
-            fill: none;
+            width: 19px;
+            height: 19px;
             stroke: var(--primary);
-            stroke-width: 1.5;
+            fill: none;
+            stroke-width: 1.8;
             stroke-linecap: round;
             stroke-linejoin: round;
-            filter: drop-shadow(0 0 8px var(--primary));
         }
 
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 3px;
-            background: linear-gradient(90deg, transparent 0%, var(--primary) 50%, transparent 100%);
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
         }
 
-        /* Chart Container */
-        .chart-container {
-            background: var(--dark-gray);
-            padding: 2rem;
-            border-radius: 6px;
-            margin: 2rem 0;
-            border: 1px solid rgba(217, 255, 0, 0.2);
-            box-shadow: 0 .5em 1em -.125em rgba(255, 255, 255, .1), 0 0 0 1px rgba(255, 255, 255, .02);
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-family: var(--font-mono);
         }
 
-        .chart-wrapper {
-            position: relative;
-            height: 400px;
-        }
-
-        /* List Styling */
-        .ingredients-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-
-        .ingredient-card {
-            background: var(--dark-gray);
-            padding: 1.5rem;
-            border-radius: 6px;
-            border-left: 4px solid var(--primary);
-            box-shadow: 0 .5em 1em -.125em rgba(255, 255, 255, .1), 0 0 0 1px rgba(255, 255, 255, .02);
-        }
-
-        .ingredient-card h3 {
-            color: var(--primary);
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .ingredient-icon {
-            width: 30px;
-            height: 30px;
+        /* Status & Media Badges */
+        .badge {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
+            gap: 0.38rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .badge-fermenting {
+            background: var(--secondary-soft);
+            color: var(--secondary);
+            border: 1px solid rgba(0, 255, 72, 0.35);
+        }
+
+        .badge-completed {
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid rgba(217, 255, 0, 0.3);
+        }
+
+        .badge-archived {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .badge-media {
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+        }
+
+        .badge-media svg {
+            width: 13px;
+            height: 13px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
             flex-shrink: 0;
         }
 
-        .ingredient-icon svg {
-            width: 100%;
-            height: 100%;
-            fill: none;
-            stroke: var(--primary);
-            stroke-width: 1.5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            filter: drop-shadow(0 0 6px var(--primary));
+        .badge-style {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+            text-transform: none;
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 0.8rem;
         }
 
-        .ingredient-list {
-            list-style: none;
+        .srm-swatch {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.45);
+            flex-shrink: 0;
         }
 
-        .ingredient-list li {
-            padding: 0.5rem 0;
-            border-bottom: 1px solid rgba(217, 255, 0, 0.1);
-            display: flex;
-            justify-content: space-between;
+        /* Latest Brews: Featured Spotlight Card */
+        .spotlight-card {
+            position: relative;
+            background: linear-gradient(135deg, var(--surface-elevated) 0%, var(--surface) 100%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem 1.75rem 1.75rem 2.15rem;
+            margin-bottom: 1.25rem;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
+            gap: 1.75rem;
             align-items: center;
         }
 
-        .ingredient-list li:last-child {
-            border-bottom: none;
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 6px;
+            background: var(--beer-color, var(--primary));
         }
 
-        .ingredient-name {
-            color: var(--text-light);
+        .spotlight-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 0% 50%, var(--beer-glow, rgba(217, 255, 0, 0.08)) 0%, transparent 55%);
+            pointer-events: none;
         }
 
-        .ingredient-count {
+        .spotlight-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(217, 255, 0, 0.15);
+        }
+
+        .spotlight-left, .spotlight-right {
+            position: relative;
+            z-index: 1;
+        }
+
+        .spotlight-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.75rem;
+        }
+
+        .batch-num {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
             color: var(--primary);
-            font-weight: bold;
         }
 
-        /* Timeline */
-        .timeline {
+        .batch-date {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .spotlight-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .spotlight-recipe-sub {
+            margin-top: 0.25rem;
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+        }
+
+        .spotlight-tags {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 1rem;
+        }
+
+        .hop-pill {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 0.22rem 0.55rem;
+        }
+
+        .spotlight-specs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.65rem;
+            margin-bottom: 1rem;
+        }
+
+        .spec-box {
+            background: rgba(8, 8, 10, 0.55);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 0.65rem 0.8rem;
+        }
+
+        .spec-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .spec-val {
+            font-family: var(--font-mono);
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 0.15rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .spotlight-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.65rem 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--primary);
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .spotlight-card:hover .spotlight-cta {
+            background: var(--primary);
+            color: var(--bg);
+        }
+
+        /* Latest Brews: Recent Row (4 cards) */
+        .recent-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .brew-card {
             position: relative;
-            max-width: 800px;
-            margin: 2rem auto;
-        }
-
-        .timeline-item {
-            padding: 1.5rem 1.5rem 2rem 1.5rem;
-            background: var(--dark-gray);
-            border-left: 3px solid var(--primary);
-            margin-bottom: 1.5rem;
-            border-radius: 6px;
-            box-shadow: 0 .5em 1em -.125em rgba(255, 255, 255, .1), 0 0 0 1px rgba(255, 255, 255, .02);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.15rem 1.15rem 1rem;
             cursor: pointer;
-            text-decoration: none;
-            display: block;
-            color: inherit;
-            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
         }
 
-        .timeline-item:hover {
-            transform: translateX(10px);
-            box-shadow: 0 .5em 1em -.125em rgba(217, 255, 0, .3), 0 0 0 1px rgba(217, 255, 0, .2);
-            background: linear-gradient(135deg, var(--dark-gray) 0%, rgba(26, 26, 26, 0.9) 100%);
+        .brew-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--beer-color, var(--primary));
         }
 
-        .timeline-date {
-            color: var(--text-lighter);
-            font-size: 0.85rem;
-            font-weight: normal;
-            margin-bottom: 0.5rem;
-            text-align: right;
+        .brew-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-strong);
+            background: var(--surface-elevated);
         }
 
-        .timeline-name {
-            font-size: 1.2rem;
-            color: var(--text-light);
-            margin-bottom: 0.3rem;
+        .brew-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+        }
+
+        .brew-card-title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.25;
+        }
+
+        .brew-card-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        .brew-card-style {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
+
+        .brew-card-badges {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .brew-card-specs {
+            margin-top: auto;
+            padding-top: 0.7rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+        }
+
+        .brew-card-specs span strong {
+            color: var(--primary);
             font-weight: 600;
         }
 
-        .timeline-style {
-            color: var(--text-lighter);
-            font-size: 0.95rem;
-            margin-bottom: 0.5rem;
+        .brew-card-specs span {
+            color: var(--text-muted);
         }
 
-        .timeline-stats {
+        /* Archive Toolbar */
+        .archive-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 0.85rem;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1 1 240px;
+        }
+
+        .search-wrap svg {
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            stroke: var(--text-muted);
+            fill: none;
+            stroke-width: 2;
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            padding: 0.55rem 2rem 0.55rem 2.3rem;
             font-size: 0.9rem;
-            font-family: 'Courier New', monospace;
+            transition: border-color 0.2s ease;
         }
 
-        .timeline-stats .stat-label {
-            color: var(--text-lighter);
-            font-size: 0.85rem;
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
         }
 
-        .timeline-stats .stat-value {
+        .search-clear {
+            position: absolute;
+            right: 0.45rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            cursor: pointer;
+            padding: 0.15rem 0.35rem;
+            display: none;
+        }
+
+        .search-clear.visible {
+            display: inline-block;
+        }
+
+        .search-clear:hover {
             color: var(--primary);
-            font-size: 0.85rem;
         }
 
-        /* Year sections */
+        .style-select {
+            background: var(--bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            padding: 0.55rem 0.8rem;
+            font-size: 0.88rem;
+            min-width: 185px;
+            cursor: pointer;
+        }
+
+        .style-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .filter-chips {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .chip-btn {
+            background: var(--bg);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            border-radius: 999px;
+            padding: 0.42rem 0.85rem;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .chip-btn:hover {
+            border-color: var(--border-strong);
+            color: var(--text-primary);
+        }
+
+        .chip-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--bg);
+            font-weight: 700;
+        }
+
+        .toggle-all-btn {
+            margin-left: auto;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--primary);
+            border-radius: var(--radius-sm);
+            padding: 0.45rem 0.75rem;
+            font-size: 0.8rem;
+            font-family: var(--font-mono);
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .toggle-all-btn:hover {
+            background: var(--primary);
+            color: var(--bg);
+        }
+
+        /* Archive Year Accordions & Rows */
         .year-section {
-            margin-bottom: 2rem;
+            margin-bottom: 1rem;
         }
 
         .year-header {
+            width: 100%;
             display: flex;
             align-items: center;
-            padding: 1rem 1.5rem;
-            background: linear-gradient(135deg, var(--dark-gray) 0%, rgba(26, 26, 26, 0.9) 100%);
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.85rem 1.15rem;
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
             border-left: 4px solid var(--primary);
-            border-radius: 6px;
+            border-radius: var(--radius-md);
             cursor: pointer;
-            margin-bottom: 1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 .5em 1em -.125em rgba(255, 255, 255, .1), 0 0 0 1px rgba(255, 255, 255, .02);
+            color: inherit;
+            text-align: left;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         .year-header:hover {
-            background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, var(--dark-gray) 100%);
-            box-shadow: 0 .5em 1em -.125em rgba(217, 255, 0, .2), 0 0 0 1px rgba(217, 255, 0, .1);
+            background: var(--surface-elevated);
+            border-color: var(--border);
+        }
+
+        .year-header-left {
+            display: flex;
+            align-items: baseline;
+            gap: 0.85rem;
         }
 
         .year-header h3 {
-            margin: 0;
+            font-family: var(--font-display);
+            font-size: 1.25rem;
             color: var(--primary);
-            font-size: 1.5rem;
             font-weight: 700;
-            flex-grow: 1;
         }
 
-        .year-header .batch-count {
-            color: var(--text-lighter);
-            font-size: 0.9rem;
-            margin-right: 1rem;
+        .year-meta {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-muted);
         }
 
-        .year-header .toggle-icon {
+        .year-toggle-icon {
             color: var(--primary);
-            font-size: 1.2rem;
-            transition: transform 0.3s ease;
+            font-size: 0.85rem;
+            transition: transform 0.2s ease;
         }
 
-        .year-header.collapsed .toggle-icon {
+        .year-header.collapsed .year-toggle-icon {
             transform: rotate(-90deg);
         }
 
         .year-batches {
-            max-height: 10000px;
-            overflow: hidden;
-            transition: max-height 0.3s ease, opacity 0.3s ease;
-            opacity: 1;
+            margin-top: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
         }
 
         .year-batches.collapsed {
-            max-height: 0;
-            opacity: 0;
+            display: none;
         }
 
-        /* Footer */
-        footer {
+        .archive-row {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1.5fr) auto auto;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.9rem 1.15rem;
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+        }
+
+        .archive-row:hover {
+            transform: translateX(4px);
+            border-color: var(--border-strong);
+            background: var(--surface-elevated);
+        }
+
+        .archive-lead {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 68px;
+        }
+
+        .archive-main {
+            min-width: 0;
+        }
+
+        .archive-name-line {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .archive-name {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.02rem;
+            color: var(--text-primary);
+        }
+
+        .archive-recipe-hint {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .archive-style {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            margin-top: 0.15rem;
+        }
+
+        .archive-specs {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .archive-specs strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .archive-date {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .empty-state {
             text-align: center;
-            padding: 3rem 2rem;
-            background: var(--dark-gray);
-            border-top: 3px solid var(--primary);
-            margin-top: 4rem;
+            padding: 2.5rem 1.5rem;
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
         }
 
-        footer p {
-            color: var(--text-lighter);
+        .empty-state button {
+            margin-top: 1rem;
+            background: var(--primary);
+            color: var(--bg);
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 0.5rem 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Analytics Section: Compact KPI Grid + Charts */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.05rem 1.15rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .kpi-card:hover {
+            border-color: var(--border-strong);
+        }
+
+        .kpi-label {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 0.35rem;
+        }
+
+        .kpi-value {
+            font-family: var(--font-mono);
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .kpi-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+            font-family: var(--font-mono);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .chart-card {
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .chart-card-title {
+            font-family: var(--font-display);
             font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
         }
 
-        /* Modal Styles */
+        .segmented-toggle {
+            display: inline-flex;
+            background: var(--bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 0.18rem;
+        }
+
+        .segmented-toggle button {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            padding: 0.3rem 0.65rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .segmented-toggle button.active {
+            background: var(--primary);
+            color: var(--bg);
+            font-weight: 700;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 360px;
+            width: 100%;
+        }
+
+        /* Ingredients Grid */
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .ingredient-card {
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-top: 3px solid var(--primary);
+            border-radius: var(--radius-md);
+            padding: 1.35rem;
+        }
+
+        .ingredient-card h3 {
+            font-family: var(--font-display);
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .ingredient-card h3 svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--primary);
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .ingredient-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .ingredient-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.75rem;
+            font-size: 0.88rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .ingredient-name {
+            color: var(--text-primary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .ingredient-count {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--primary);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .ingredient-bar-track {
+            height: 5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+
+        .ingredient-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        /* Batch Detail Modal */
         .modal {
             display: none;
             position: fixed;
+            inset: 0;
             z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
+            background: rgba(4, 4, 6, 0.86);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             overflow-y: auto;
+            padding: 2rem 1rem;
         }
 
         .modal.active {
@@ -483,60 +1167,86 @@
         }
 
         .modal-content {
-            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--black) 100%);
-            margin: 2% auto;
-            padding: 3rem;
-            border: 2px solid var(--primary);
-            border-radius: 6px;
-            width: 90%;
-            max-width: 1000px;
+            background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--bg-subtle) 100%);
+            margin: 0 auto;
+            padding: 2rem;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 920px;
             position: relative;
-            box-shadow: 0 .5em 1em -.125em rgba(217, 255, 0, .5), 0 0 0 1px rgba(217, 255, 0, .3), 0 0 50px rgba(217, 255, 0, 0.5);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 40px rgba(217, 255, 0, 0.14);
         }
 
-        .modal-close {
-            color: var(--primary);
-            position: absolute;
-            top: 1rem;
-            right: 1.5rem;
-            font-size: 3rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: color 0.3s ease;
+        .modal-topbar {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.5rem;
         }
 
-        .modal-close:hover {
-            color: var(--secondary);
-        }
-
-        .modal-share-btn {
-            position: absolute;
-            bottom: 1.5rem;
-            right: 1.5rem;
-            background: transparent;
-            border: 2px solid var(--primary);
-            color: var(--primary);
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.9rem;
+        .modal-meta-row {
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            transition: all 0.3s ease;
-            font-family: 'Varela Round', sans-serif;
-            z-index: 10;
+            flex-wrap: wrap;
+            margin-bottom: 0.55rem;
+        }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+            color: var(--primary);
+            line-height: 1.15;
+        }
+
+        .modal-recipe-sub {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+
+        .modal-style-line {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .modal-share-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 0.45rem 0.85rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .modal-share-btn:hover {
             background: var(--primary);
-            color: var(--background);
-            box-shadow: 0 0 15px rgba(217, 255, 0, 0.5);
+            color: var(--bg);
+            box-shadow: 0 0 14px rgba(217, 255, 0, 0.35);
         }
 
         .modal-share-btn svg {
-            width: 18px;
-            height: 18px;
+            width: 15px;
+            height: 15px;
             stroke: currentColor;
             fill: none;
             stroke-width: 2;
@@ -544,166 +1254,164 @@
             stroke-linejoin: round;
         }
 
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--primary);
+            color: var(--bg);
+            border-color: var(--primary);
+        }
+
         .share-tooltip {
             position: absolute;
-            bottom: 3.5rem;
-            right: 0;
+            top: calc(100% + 0.5rem);
+            right: 2.5rem;
             background: var(--primary);
-            color: var(--background);
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-size: 0.85rem;
+            color: var(--bg);
+            padding: 0.35rem 0.7rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.78rem;
+            font-weight: 700;
             white-space: nowrap;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.2s ease;
+            z-index: 20;
         }
 
         .share-tooltip.show {
             opacity: 1;
         }
 
-        /* Responsive share button */
-        @media (max-width: 768px) {
-            .modal-share-btn {
-                bottom: 1rem;
-                right: 1rem;
-                padding: 0.4rem 0.8rem;
-                font-size: 0.8rem;
-            }
-
-            .modal-share-btn svg {
-                width: 16px;
-                height: 16px;
-            }
-
-            .share-tooltip {
-                bottom: 3rem;
-            }
-
-            .modal-close {
-                right: 1rem;
-            }
-        }
-
-        .modal-header {
-            margin-bottom: 2rem;
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 1rem;
-        }
-
-        .modal-title {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .modal-subtitle {
-            font-size: 1.2rem;
-            color: var(--text-lighter);
-        }
-
         .modal-section {
-            margin: 2rem 0;
+            margin: 1.6rem 0;
         }
 
         .modal-section-title {
-            font-size: 1.5rem;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
             color: var(--primary);
-            margin-bottom: 1rem;
-            border-left: 4px solid var(--primary);
-            padding-left: 1rem;
+            margin-bottom: 0.85rem;
+            border-left: 3px solid var(--primary);
+            padding-left: 0.75rem;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-        }
-
-        .modal-section-icon {
-            width: 28px;
-            height: 28px;
-            flex-shrink: 0;
-        }
-
-        .modal-section-icon svg {
-            width: 100%;
-            height: 100%;
-            stroke: var(--primary);
-            fill: none;
-            stroke-width: 1.5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            filter: drop-shadow(0 0 6px var(--primary));
+            gap: 0.55rem;
         }
 
         .modal-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1rem;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.7rem;
         }
 
         .modal-stat {
-            background: rgba(26, 26, 26, 0.5);
-            padding: 1rem;
-            border-radius: 6px;
-            border: 1px solid rgba(217, 255, 0, 0.2);
-            box-shadow: 0 .5em 1em -.125em rgba(255, 255, 255, .05), 0 0 0 1px rgba(255, 255, 255, .02);
+            background: var(--surface);
+            padding: 0.8rem 0.9rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
         }
 
         .modal-stat-label {
-            color: var(--text-lighter);
-            font-size: 0.9rem;
-            margin-bottom: 0.3rem;
+            color: var(--text-muted);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.25rem;
         }
 
         .modal-stat-value {
+            font-family: var(--font-mono);
             color: var(--primary);
-            font-size: 1.3rem;
-            font-weight: bold;
+            font-size: 1.08rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-notes {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--secondary);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.15rem;
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            white-space: pre-line;
+            line-height: 1.6;
         }
 
         .modal-list {
             list-style: none;
-            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
         }
 
         .modal-list li {
-            padding: 0.8rem;
-            margin-bottom: 0.5rem;
-            background: rgba(26, 26, 26, 0.5);
-            border-radius: 6px;
+            padding: 0.7rem 0.9rem;
+            background: var(--surface);
+            border-radius: var(--radius-sm);
             border-left: 3px solid var(--primary);
-            box-shadow: inset 0 .0625em .125em rgba(255, 255, 255, .05);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
+            font-size: 0.9rem;
         }
 
         .modal-list-name {
-            color: var(--text-light);
+            color: var(--text-primary);
+        }
+
+        .modal-list-meta {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            margin-left: 0.35rem;
+        }
+
+        .modal-list-amount {
+            font-family: var(--font-mono);
+            color: var(--primary);
+            font-weight: 600;
+            white-space: nowrap;
         }
 
         .media-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 500px));
-            gap: 1.5rem;
-            margin-top: 1rem;
-            justify-content: center;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
         }
 
         .media-item {
-            background: rgba(26, 26, 26, 0.5);
-            border-radius: 8px;
-            border: 1px solid rgba(217, 255, 0, 0.2);
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
             overflow: hidden;
-            box-shadow: 0 .5em 1em -.125em rgba(255, 255, 255, .05);
+            display: flex;
+            flex-direction: column;
         }
 
         .instagram-embed {
             width: 100%;
-            height: 900px;
+            height: 580px;
             border: none;
-            background: rgba(26, 26, 26, 0.5);
+            background: var(--bg);
         }
 
         .media-image {
@@ -712,442 +1420,475 @@
             display: block;
         }
 
+        .media-footer {
+            padding: 0.75rem 1rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
         .media-caption {
-            padding: 1rem;
-            color: var(--text-light);
-            font-size: 0.9rem;
-            border-top: 1px solid rgba(217, 255, 0, 0.1);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
         }
 
         .instagram-link {
-            display: inline-block;
-            margin: 1rem;
-            padding: 0.75rem 1.5rem;
-            background: transparent;
-            border: 2px solid var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.75rem;
+            border: 1px solid var(--primary);
             color: var(--primary);
             text-decoration: none;
-            border-radius: 6px;
-            transition: all 0.3s ease;
-            font-family: 'Varela Round', sans-serif;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         .instagram-link:hover {
             background: var(--primary);
-            color: var(--background);
-            box-shadow: 0 0 15px rgba(217, 255, 0, 0.5);
+            color: var(--bg);
         }
 
-        .modal-list-amount {
-            color: var(--primary);
-            font-weight: bold;
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            background: var(--bg-subtle);
+            padding: 2.25rem 1.5rem;
+            text-align: center;
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5rem;
-            }
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
 
-            .subtitle {
-                font-size: 1.2rem;
-            }
+        footer .quote {
+            margin-top: 0.55rem;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
 
-            .section-title {
-                font-size: 2rem;
+        /* Responsive Breakpoints */
+        @media (max-width: 1080px) {
+            .recent-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
-
-            .stats-grid {
+            .charts-grid {
                 grid-template-columns: 1fr;
             }
-
             .ingredients-grid {
                 grid-template-columns: 1fr;
             }
-        }
-
-        /* Scroll animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
+            .hero-ribbon {
+                width: 100%;
+                grid-template-columns: repeat(4, 1fr);
             }
         }
 
-        .animate-in {
-            animation: fadeInUp 0.6s ease-out forwards;
+        @media (max-width: 820px) {
+            .spotlight-card {
+                grid-template-columns: 1fr;
+                padding: 1.35rem 1.35rem 1.35rem 1.65rem;
+            }
+            .kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .modal-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .archive-row {
+                grid-template-columns: auto minmax(0, 1fr);
+                gap: 0.5rem 0.85rem;
+            }
+            .archive-specs {
+                grid-column: 1 / -1;
+                flex-wrap: wrap;
+                gap: 0.55rem 0.9rem;
+                padding-top: 0.45rem;
+                border-top: 1px solid var(--border-subtle);
+            }
+            .archive-date {
+                grid-column: 1 / -1;
+                text-align: left;
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .top-nav-inner {
+                padding: 0.65rem 1rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero-inner {
+                padding: 1.4rem 1rem;
+            }
+            .hero-logo {
+                width: 64px;
+                height: 64px;
+            }
+            .hero-ribbon {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .container {
+                padding: 1.4rem 1rem 3rem;
+            }
+            .recent-grid {
+                grid-template-columns: 1fr;
+            }
+            .spec-val {
+                font-size: 0.92rem;
+                white-space: nowrap;
+            }
+            .toggle-all-btn {
+                margin-left: 0;
+            }
+            .modal {
+                padding: 0.75rem;
+            }
+            .modal-content {
+                padding: 1.25rem;
+            }
+            .modal-topbar {
+                flex-direction: column;
+            }
+            .modal-actions {
+                align-self: flex-end;
+            }
+            .instagram-embed {
+                height: 480px;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="logo-container">
-            <img src="sklopivo_logo.png" alt="Sklopivo Logo" class="logo">
+    <!-- Sticky Navigation -->
+    <nav class="top-nav" aria-label="Primary">
+        <div class="top-nav-inner">
+            <a href="#top" class="nav-brand">
+                <img src="sklopivo_logo.png" alt="Sklopivo Logo">
+                <span>Sklopivo</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#latest">Latest Brews</a></li>
+                <li><a href="#archive">Archive</a></li>
+                <li><a href="#analytics">Analytics</a></li>
+                <li><a href="#ingredients">Ingredients</a></li>
+            </ul>
+
+            <a href="#latest" class="nav-status-pill" id="navFermentingPill">
+                <span class="pulse-dot"></span>
+                <span id="navFermentingText">0 Fermenting</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Compact Hero -->
+    <header class="hero" id="top">
+        <div class="hero-inner">
+            <div class="hero-brand">
+                <img src="sklopivo_logo.png" alt="Sklopivo Logo" class="hero-logo">
+                <div>
+                    <h1 class="hero-title">Sklopivo Brews</h1>
+                    <p class="hero-tagline">Small-batch craft brewing log, live fermentations &amp; recipe archive</p>
+                </div>
+            </div>
+
+            <div class="hero-ribbon" aria-label="Headline brewing statistics">
+                <div class="ribbon-stat">
+                    <div class="ribbon-value" id="ribbon-batches">—</div>
+                    <div class="ribbon-label">Batches</div>
+                </div>
+                <div class="ribbon-stat">
+                    <div class="ribbon-value" id="ribbon-volume">—</div>
+                    <div class="ribbon-label">Brewed</div>
+                </div>
+                <div class="ribbon-stat">
+                    <div class="ribbon-value" id="ribbon-styles">—</div>
+                    <div class="ribbon-label">Styles</div>
+                </div>
+                <div class="ribbon-stat">
+                    <div class="ribbon-value" id="ribbon-years">—</div>
+                    <div class="ribbon-label">Years</div>
+                </div>
+            </div>
         </div>
     </header>
 
     <!-- Main Container -->
-    <div class="container">
-
-        <!-- Key Statistics -->
-        <div class="stats-grid">
-            <div class="stat-card animate-in">
-                <div class="stat-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
-                        <!-- Two barrels side by side -->
-                        <ellipse cx="7" cy="6" rx="3" ry="1.5"/>
-                        <path d="M4 6v10c0 1.66 1.34 3 3 3s3-1.34 3-3V6"/>
-                        <ellipse cx="7" cy="16" rx="3" ry="1.5"/>
-                        <path d="M4 11h6"/>
-                        <ellipse cx="17" cy="6" rx="3" ry="1.5"/>
-                        <path d="M14 6v10c0 1.66 1.34 3 3 3s3-1.34 3-3V6"/>
-                        <ellipse cx="17" cy="16" rx="3" ry="1.5"/>
-                        <path d="M14 11h6"/>
-                    </svg>
-                </div>
-                <div class="stat-value" id="total-batches">32</div>
-                <div class="stat-label">Total Batches</div>
-            </div>
-            <div class="stat-card animate-in">
-                <div class="stat-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
-                        <circle cx="12" cy="12" r="10"/>
-                        <path d="M8 12h8M12 8v8"/>
-                    </svg>
-                </div>
-                <div class="stat-value" id="unique-styles">12</div>
-                <div class="stat-label">Unique Styles</div>
-            </div>
-            <div class="stat-card animate-in">
-                <div class="stat-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
-                        <!-- Grain flower head -->
-                        <line x1="12" y1="22" x2="12" y2="10"/>
-                        <ellipse cx="12" cy="5" rx="2" ry="3"/>
-                        <ellipse cx="10" cy="6" rx="1.5" ry="2.5"/>
-                        <ellipse cx="14" cy="6" rx="1.5" ry="2.5"/>
-                        <ellipse cx="11" cy="8" rx="1.5" ry="2"/>
-                        <ellipse cx="13" cy="8" rx="1.5" ry="2"/>
-                        <path d="M10 15l-2 1M14 15l2 1M10 18l-1.5 0.5M14 18l1.5 0.5"/>
-                    </svg>
-                </div>
-                <div class="stat-value" id="grain-types">28</div>
-                <div class="stat-label">Grain Types</div>
-            </div>
-            <div class="stat-card animate-in">
-                <div class="stat-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
-                        <!-- Hop flower cone -->
-                        <line x1="12" y1="22" x2="12" y2="3"/>
-                        <path d="M12 3L8 7h8L12 3z"/>
-                        <ellipse cx="12" cy="8" rx="4" ry="1.5"/>
-                        <ellipse cx="12" cy="10" rx="4.5" ry="1.5"/>
-                        <ellipse cx="12" cy="12" rx="5" ry="1.5"/>
-                        <ellipse cx="12" cy="14" rx="4.5" ry="1.5"/>
-                        <ellipse cx="12" cy="16" rx="4" ry="1.5"/>
-                        <path d="M12 16L9 18M12 16L15 18"/>
-                    </svg>
-                </div>
-                <div class="stat-value" id="hop-varieties">20</div>
-                <div class="stat-label">Hop Varieties</div>
-            </div>
-            <div class="stat-card animate-in">
-                <div class="stat-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
-                        <!-- Fire/flame -->
-                        <path d="M12 2c-2 4-3 7-3 10 0 3.31 2.69 6 6 6s6-2.69 6-6c0-3-1-6-3-10-1 3-2 4-3 4s-2-1-3-4z"/>
-                        <path d="M12 22c-1.1 0-2-.9-2-2 0-1.5 1-2.5 2-3 1 .5 2 1.5 2 3 0 1.1-.9 2-2 2z"/>
-                        <path d="M9 12c-.5 1-.5 2 0 3"/>
-                    </svg>
-                </div>
-                <div class="stat-value" id="avg-ibu">34.8</div>
-                <div class="stat-label">Average IBU</div>
-            </div>
-            <div class="stat-card animate-in">
-                <div class="stat-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
-                        <!-- Single barrel -->
-                        <ellipse cx="12" cy="5" rx="5" ry="2"/>
-                        <path d="M7 5v12c0 1.66 2.24 3 5 3s5-1.34 5-3V5"/>
-                        <ellipse cx="12" cy="17" rx="5" ry="2"/>
-                        <path d="M7 11h10"/>
-                    </svg>
-                </div>
-                <div class="stat-value" id="avg-batch-size">37.6L</div>
-                <div class="stat-label">Avg Batch Size</div>
-            </div>
-            <div class="stat-card animate-in">
-                <div class="stat-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
-                        <!-- Laboratory flask -->
-                        <path d="M9 2h6M12 2v7"/>
-                        <path d="M9 9l-3 9c-.5 1.5 0 3 2 3h8c2 0 2.5-1.5 2-3l-3-9"/>
-                        <path d="M9 9h6"/>
-                        <path d="M10 14h4"/>
-                        <circle cx="10" cy="17" r="0.5"/>
-                        <circle cx="14" cy="16" r="0.5"/>
-                    </svg>
-                </div>
-                <div class="stat-value" id="total-volume">0L</div>
-                <div class="stat-label">Total Volume Brewed</div>
-            </div>
-            <div class="stat-card animate-in">
-                <div class="stat-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
-                        <circle cx="12" cy="12" r="10"/>
-                        <path d="M12 6v6l4 2"/>
-                    </svg>
-                </div>
-                <div class="stat-value" id="years-brewing">0</div>
-                <div class="stat-label">Years Brewing</div>
-            </div>
+    <main class="container">
+        <div class="error-banner" id="errorBanner" role="alert">
+            Could not load brewing statistics data. Please refresh the page or check that <code>brewing_statistics.json</code> is available.
         </div>
 
-        <!-- Beer Styles Chart -->
-        <section class="section">
-            <h2 class="section-title">
-                <span class="section-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 2l-5 9h10l-5-9z"/>
-                        <path d="M12 11l-5 9h10l-5-9z"/>
-                        <circle cx="12" cy="6" r="1.5"/>
-                        <circle cx="12" cy="15" r="1.5"/>
+        <!-- 1. Latest Brews (Featured Spotlight + Recent Row) -->
+        <section class="section" id="latest">
+            <div class="section-header">
+                <div class="section-heading-group">
+                    <span class="section-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M8 2h8l1 6H7l1-6z"/>
+                            <path d="M7 8h10v9a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4V8z"/>
+                            <path d="M17 10h2a2 2 0 0 1 0 4h-2"/>
+                        </svg>
+                    </span>
+                    <h2 class="section-title">Latest Brews</h2>
+                </div>
+                <span class="section-subtitle" id="latestSubtitle">Loading recent batches…</span>
+            </div>
+
+            <div id="latestSpotlight"></div>
+            <div class="recent-grid" id="recentBrewsGrid"></div>
+        </section>
+
+        <!-- 2. Searchable & Filterable Brewing Archive -->
+        <section class="section" id="archive">
+            <div class="section-header">
+                <div class="section-heading-group">
+                    <span class="section-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 6h18M3 12h18M3 18h18"/>
+                            <circle cx="7" cy="6" r="1.5"/>
+                            <circle cx="13" cy="12" r="1.5"/>
+                            <circle cx="9" cy="18" r="1.5"/>
+                        </svg>
+                    </span>
+                    <h2 class="section-title">Brewing Archive</h2>
+                </div>
+                <span class="section-subtitle" id="archiveCount">Loading archive…</span>
+            </div>
+
+            <div class="archive-toolbar">
+                <div class="search-wrap">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="M20 20l-3.5-3.5"/>
                     </svg>
-                </span>
-                Beer Styles Distribution
-            </h2>
-            <div class="chart-container">
-                <div class="chart-wrapper">
-                    <canvas id="stylesChart"></canvas>
+                    <input type="text" id="archiveSearch" class="search-input" placeholder="Search beer, style, hop, or #batch…" aria-label="Search brewing archive">
+                    <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search">&times;</button>
+                </div>
+
+                <select id="styleFilter" class="style-select" aria-label="Filter by beer style">
+                    <option value="">All Styles</option>
+                </select>
+
+                <div class="filter-chips" role="group" aria-label="Quick filters">
+                    <button type="button" class="chip-btn active" data-filter="all">All</button>
+                    <button type="button" class="chip-btn" data-filter="fermenting">Fermenting</button>
+                    <button type="button" class="chip-btn" data-filter="media">With Photos/IG</button>
+                </div>
+
+                <button type="button" class="toggle-all-btn" id="toggleAllYearsBtn">Expand All</button>
+            </div>
+
+            <div id="archiveTimeline"></div>
+        </section>
+
+        <!-- 3. Analytics & KPIs -->
+        <section class="section" id="analytics">
+            <div class="section-header">
+                <div class="section-heading-group">
+                    <span class="section-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 19h16"/>
+                            <path d="M7 16V9"/>
+                            <path d="M12 16V5"/>
+                            <path d="M17 16v-4"/>
+                        </svg>
+                    </span>
+                    <h2 class="section-title">Brewing Analytics</h2>
+                </div>
+                <span class="section-subtitle">Sklopivo aggregate metrics</span>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Batches</div>
+                    <div class="kpi-value" id="kpi-batches">—</div>
+                    <div class="kpi-sub" id="kpi-years-sub">&nbsp;</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Volume</div>
+                    <div class="kpi-value" id="kpi-volume">—</div>
+                    <div class="kpi-sub" id="kpi-avg-size-sub">&nbsp;</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Average ABV</div>
+                    <div class="kpi-value" id="kpi-abv">—</div>
+                    <div class="kpi-sub" id="kpi-abv-range">&nbsp;</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Average IBU</div>
+                    <div class="kpi-value" id="kpi-ibu">—</div>
+                    <div class="kpi-sub" id="kpi-ibu-range">&nbsp;</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Average Color</div>
+                    <div class="kpi-value" id="kpi-color">—</div>
+                    <div class="kpi-sub">Estimated SRM</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Avg Efficiency</div>
+                    <div class="kpi-value" id="kpi-efficiency">—</div>
+                    <div class="kpi-sub">Brewhouse target</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Unique Styles</div>
+                    <div class="kpi-value" id="kpi-styles">—</div>
+                    <div class="kpi-sub" id="kpi-top-style">&nbsp;</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Ingredients Used</div>
+                    <div class="kpi-value" id="kpi-ingredients">—</div>
+                    <div class="kpi-sub" id="kpi-ingredients-sub">&nbsp;</div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h3 class="chart-card-title">Beer Styles Distribution</h3>
+                    </div>
+                    <div class="chart-wrapper" id="stylesChartWrap">
+                        <canvas id="stylesChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <h3 class="chart-card-title">Brewing Cadence</h3>
+                        <div class="segmented-toggle" role="group" aria-label="Cadence view">
+                            <button type="button" class="active" data-cadence="yearly">Yearly</button>
+                            <button type="button" data-cadence="monthly">Monthly</button>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="cadenceChart"></canvas>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Brewing Timeline Chart -->
-        <section class="section">
-            <h2 class="section-title">
-                <span class="section-icon">
-                    <svg viewBox="0 0 24 24">
-                        <rect x="3" y="4" width="18" height="18" rx="2"/>
-                        <path d="M3 10h18M8 2v4M16 2v4"/>
-                    </svg>
-                </span>
-                Brewing Timeline
-            </h2>
-            <div class="chart-container">
-                <div class="chart-wrapper">
-                    <canvas id="timelineChart"></canvas>
+        <!-- 4. Top Ingredients -->
+        <section class="section" id="ingredients">
+            <div class="section-header">
+                <div class="section-heading-group">
+                    <span class="section-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2v20"/>
+                            <path d="M8 6l4-4 4 4"/>
+                            <path d="M9 10h6M9 14h6"/>
+                        </svg>
+                    </span>
+                    <h2 class="section-title">Top Ingredients</h2>
                 </div>
+                <span class="section-subtitle">Most frequent malts, hops &amp; yeasts</span>
             </div>
-        </section>
 
-        <!-- Top Ingredients -->
-        <section class="section">
-            <h2 class="section-title">
-                <span class="section-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4"/>
-                        <path d="M9 9h6M9 12h6M9 15h6"/>
-                    </svg>
-                </span>
-                Top Ingredients
-            </h2>
             <div class="ingredients-grid">
-                <!-- Grains -->
                 <div class="ingredient-card">
                     <h3>
-                        <span class="ingredient-icon">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4"/>
-                                <path d="M9 9h6M9 12h6M9 15h6"/>
-                            </svg>
-                        </span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2v20M8 6l4-4 4 4M9 10h6M9 14h6"/>
+                        </svg>
                         Most Used Grains
                     </h3>
-                    <ul class="ingredient-list" id="grains-list">
-                        <!-- Populated by JS -->
-                    </ul>
+                    <ul class="ingredient-list" id="grains-list"></ul>
                 </div>
 
-                <!-- Hops -->
                 <div class="ingredient-card">
                     <h3>
-                        <span class="ingredient-icon">
-                            <svg viewBox="0 0 24 24">
-                                <ellipse cx="12" cy="7" rx="3" ry="5"/>
-                                <ellipse cx="12" cy="12" rx="3" ry="5"/>
-                                <ellipse cx="12" cy="17" rx="3" ry="5"/>
-                                <line x1="12" y1="2" x2="12" y2="22"/>
-                            </svg>
-                        </span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <ellipse cx="12" cy="7" rx="3" ry="4.5"/>
+                            <ellipse cx="12" cy="12" rx="3.5" ry="4.5"/>
+                            <ellipse cx="12" cy="17" rx="3" ry="4.5"/>
+                        </svg>
                         Most Used Hops
                     </h3>
-                    <ul class="ingredient-list" id="hops-list">
-                        <!-- Populated by JS -->
-                    </ul>
+                    <ul class="ingredient-list" id="hops-list"></ul>
                 </div>
 
-                <!-- Yeasts -->
                 <div class="ingredient-card">
                     <h3>
-                        <span class="ingredient-icon">
-                            <svg viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="8"/>
-                                <circle cx="12" cy="12" r="4"/>
-                                <path d="M12 4v4M12 16v4M4 12h4M16 12h4"/>
-                                <circle cx="8" cy="8" r="1.5"/>
-                                <circle cx="16" cy="8" r="1.5"/>
-                                <circle cx="8" cy="16" r="1.5"/>
-                                <circle cx="16" cy="16" r="1.5"/>
-                            </svg>
-                        </span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="8"/>
+                            <circle cx="12" cy="12" r="3.5"/>
+                            <path d="M12 4v3M12 17v3M4 12h3M17 12h3"/>
+                        </svg>
                         Yeast Strains
                     </h3>
-                    <ul class="ingredient-list" id="yeasts-list">
-                        <!-- Populated by JS -->
-                    </ul>
+                    <ul class="ingredient-list" id="yeasts-list"></ul>
                 </div>
             </div>
         </section>
-
-        <!-- Hops Usage Chart -->
-        <section class="section">
-            <h2 class="section-title">
-                <span class="section-icon">
-                    <svg viewBox="0 0 24 24">
-                        <ellipse cx="12" cy="7" rx="3" ry="5"/>
-                        <ellipse cx="12" cy="12" rx="3" ry="5"/>
-                        <ellipse cx="12" cy="17" rx="3" ry="5"/>
-                        <line x1="12" y1="2" x2="12" y2="22"/>
-                    </svg>
-                </span>
-                Hop Varieties Usage
-            </h2>
-            <div class="chart-container">
-                <div class="chart-wrapper">
-                    <canvas id="hopsChart"></canvas>
-                </div>
-            </div>
-        </section>
-
-        <!-- Brewing History Timeline -->
-        <section class="section">
-            <h2 class="section-title">
-                <span class="section-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M3 12h18M3 6h18M3 18h18"/>
-                        <circle cx="6" cy="12" r="1.5"/>
-                        <circle cx="12" cy="12" r="1.5"/>
-                        <circle cx="18" cy="12" r="1.5"/>
-                    </svg>
-                </span>
-                Brewing History
-            </h2>
-            <div class="timeline" id="timeline">
-                <!-- Populated by JS -->
-            </div>
-        </section>
-
-    </div>
+    </main>
 
     <!-- Batch Detail Modal -->
-    <div id="batchModal" class="modal">
+    <div id="batchModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalBatchName">
         <div class="modal-content">
-            <span class="modal-close" onclick="closeBatchModal()">&times;</span>
-            <button class="modal-share-btn" onclick="shareBatch()" title="Copy link to share">
-                <svg viewBox="0 0 24 24">
-                    <circle cx="18" cy="5" r="3"/>
-                    <circle cx="6" cy="12" r="3"/>
-                    <circle cx="18" cy="19" r="3"/>
-                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-                </svg>
-                Share
-                <span class="share-tooltip" id="shareTooltip">Link copied!</span>
-            </button>
-            <div class="modal-header">
-                <h2 class="modal-title" id="modalBatchName"></h2>
-                <p class="modal-subtitle" id="modalBatchStyle"></p>
-                <p class="modal-subtitle" id="modalBatchDate"></p>
+            <div class="modal-topbar">
+                <div>
+                    <div class="modal-meta-row" id="modalMetaRow"></div>
+                    <h2 class="modal-title" id="modalBatchName"></h2>
+                    <p class="modal-recipe-sub" id="modalRecipeSub" style="display: none;"></p>
+                    <p class="modal-style-line" id="modalBatchStyle"></p>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="modal-share-btn" onclick="shareBatch()" title="Copy link to share">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="18" cy="5" r="3"/>
+                            <circle cx="6" cy="12" r="3"/>
+                            <circle cx="18" cy="19" r="3"/>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                        </svg>
+                        Share
+                    </button>
+                    <span class="share-tooltip" id="shareTooltip">Link copied!</span>
+                    <button type="button" class="modal-close" onclick="closeBatchModal()" aria-label="Close modal">&times;</button>
+                </div>
             </div>
 
             <div class="modal-section" id="modalStatsSection">
-                <h3 class="modal-section-title">
-                    <span class="modal-section-icon">
-                        <svg viewBox="0 0 24 24">
-                            <rect x="3" y="3" width="7" height="7" rx="1"/>
-                            <rect x="14" y="3" width="7" height="7" rx="1"/>
-                            <rect x="14" y="14" width="7" height="7" rx="1"/>
-                            <rect x="3" y="14" width="7" height="7" rx="1"/>
-                        </svg>
-                    </span>
-                    Batch Statistics
-                </h3>
+                <h3 class="modal-section-title">Batch Statistics</h3>
                 <div class="modal-grid" id="modalStats"></div>
             </div>
 
+            <div class="modal-section" id="modalNotesSection" style="display: none;">
+                <h3 class="modal-section-title">Brewer's Notes</h3>
+                <div class="modal-notes" id="modalNotes"></div>
+            </div>
+
             <div class="modal-section" id="modalGrainsSection">
-                <h3 class="modal-section-title">
-                    <span class="modal-section-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4"/>
-                            <path d="M9 9h6M9 12h6M9 15h6"/>
-                        </svg>
-                    </span>
-                    Grains & Fermentables
-                </h3>
+                <h3 class="modal-section-title">Grains &amp; Fermentables</h3>
                 <ul class="modal-list" id="modalGrains"></ul>
             </div>
 
             <div class="modal-section" id="modalHopsSection">
-                <h3 class="modal-section-title">
-                    <span class="modal-section-icon">
-                        <svg viewBox="0 0 24 24">
-                            <ellipse cx="12" cy="7" rx="3" ry="5"/>
-                            <ellipse cx="12" cy="12" rx="3" ry="5"/>
-                            <ellipse cx="12" cy="17" rx="3" ry="5"/>
-                            <line x1="12" y1="2" x2="12" y2="22"/>
-                        </svg>
-                    </span>
-                    Hops
-                </h3>
+                <h3 class="modal-section-title">Hops</h3>
                 <ul class="modal-list" id="modalHops"></ul>
             </div>
 
             <div class="modal-section" id="modalYeastsSection">
-                <h3 class="modal-section-title">
-                    <span class="modal-section-icon">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="8"/>
-                            <circle cx="12" cy="12" r="4"/>
-                            <path d="M12 4v4M12 16v4M4 12h4M16 12h4"/>
-                            <circle cx="8" cy="8" r="1.5"/>
-                            <circle cx="16" cy="8" r="1.5"/>
-                            <circle cx="8" cy="16" r="1.5"/>
-                            <circle cx="16" cy="16" r="1.5"/>
-                        </svg>
-                    </span>
-                    Yeasts
-                </h3>
+                <h3 class="modal-section-title">Yeasts</h3>
                 <ul class="modal-list" id="modalYeasts"></ul>
             </div>
 
+            <div class="modal-section" id="modalMiscsSection" style="display: none;">
+                <h3 class="modal-section-title">Additions &amp; Adjuncts</h3>
+                <ul class="modal-list" id="modalMiscs"></ul>
+            </div>
+
             <div class="modal-section" id="modalMediaSection" style="display: none;">
-                <h3 class="modal-section-title">
-                    <span class="modal-section-icon">
-                        <svg viewBox="0 0 24 24">
-                            <rect x="3" y="3" width="18" height="18" rx="2"/>
-                            <circle cx="8.5" cy="8.5" r="1.5"/>
-                            <path d="M21 15l-5-5L5 21"/>
-                        </svg>
-                    </span>
-                    Brew Gallery
-                </h3>
+                <h3 class="modal-section-title">Brew Gallery</h3>
                 <div id="modalMedia"></div>
             </div>
         </div>
@@ -1155,475 +1896,868 @@
 
     <!-- Footer -->
     <footer>
-        <p>🍺 Crafted with passion by Sklopivo | Data from Brewfather API</p>
-        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;">
-            "Good people drink good beer." - Hunter S. Thompson
-        </p>
+        <p>Crafted with passion by Sklopivo &middot; Data synced weekly from Brewfather API</p>
+        <p class="quote">"Good people drink good beer." — Hunter S. Thompson</p>
     </footer>
 
     <script>
-        // Global variables
+        // Application state
+        let appStatsData = null;
         let batchesDetailData = {};
         let batchMediaData = {};
+        let normalizedBatches = [];
+        let cadenceChartInstance = null;
+        let currentCadenceMode = 'yearly';
+        let archiveState = {
+            query: '',
+            style: '',
+            filter: 'all',
+            allExpanded: false
+        };
 
-        // Load brewing statistics data with cache busting
-        const timestamp = new Date().getTime();
-        fetch(`brewing_statistics.json?v=${timestamp}`)
-            .then(response => response.json())
-            .then(data => {
-                console.log('Loaded data:', data.total_batches, 'batches');
+        // Helpers
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
-                // Load detailed batch data from the statistics JSON
-                if (data.detailed_batches) {
-                    batchesDetailData = data.detailed_batches;
-                    console.log('Loaded detailed batch data:', Object.keys(batchesDetailData).length, 'batches');
+        function srmToRgb(srm) {
+            if (!srm || srm <= 0) return 'rgb(255, 224, 130)';
+            const ranges = [
+                { max: 2, color: 'rgb(255, 230, 153)' },
+                { max: 4, color: 'rgb(255, 216, 120)' },
+                { max: 6, color: 'rgb(255, 200, 80)' },
+                { max: 8, color: 'rgb(255, 184, 50)' },
+                { max: 10, color: 'rgb(250, 170, 40)' },
+                { max: 13, color: 'rgb(245, 150, 30)' },
+                { max: 17, color: 'rgb(225, 125, 20)' },
+                { max: 20, color: 'rgb(200, 100, 20)' },
+                { max: 24, color: 'rgb(160, 80, 20)' },
+                { max: 29, color: 'rgb(130, 60, 20)' },
+                { max: 35, color: 'rgb(100, 50, 20)' },
+                { max: 40, color: 'rgb(70, 40, 20)' },
+                { max: Infinity, color: 'rgb(40, 30, 20)' }
+            ];
+            for (const r of ranges) {
+                if (srm <= r.max) return r.color;
+            }
+            return 'rgb(40, 30, 20)';
+        }
+
+        function rgbToRgba(rgb, alpha) {
+            return rgb.replace('rgb(', 'rgba(').replace(')', `, ${alpha})`);
+        }
+
+        function formatDateReadable(isoDate) {
+            if (!isoDate) return 'Unknown date';
+            const parts = isoDate.split('-').map(Number);
+            if (parts.length !== 3) return isoDate;
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function resolveDisplayName(rawName, recipeName) {
+            const cleanRaw = (rawName || '').trim();
+            const cleanRecipe = (recipeName || '').trim();
+            if (!cleanRaw || cleanRaw.toLowerCase() === 'batch') {
+                return cleanRecipe || 'Unknown Batch';
+            }
+            return cleanRaw;
+        }
+
+        function hasBatchMedia(batchId) {
+            const media = batchMediaData[batchId];
+            if (!media) return false;
+            return Boolean((media.instagram && media.instagram.length) || (media.images && media.images.length));
+        }
+
+        const CAMERA_ICON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+
+        function renderMediaBadge(label = '') {
+            return `<span class="badge badge-media" title="Includes photos / Instagram">${CAMERA_ICON_SVG}${label ? `<span>${escapeHtml(label)}</span>` : ''}</span>`;
+        }
+
+        function renderStatusBadge(status) {
+            const normalized = (status || 'Completed').toLowerCase();
+            if (normalized === 'fermenting' || normalized === 'conditioning') {
+                return `<span class="badge badge-fermenting"><span class="pulse-dot"></span>${escapeHtml(status)}</span>`;
+            }
+            if (normalized === 'archived') {
+                return `<span class="badge badge-archived">${escapeHtml(status)}</span>`;
+            }
+            return `<span class="badge badge-completed">${escapeHtml(status || 'Completed')}</span>`;
+        }
+
+        function normalizeTimelineBatches(data) {
+            const rawTimeline = (data.batch_timeline || []).filter(
+                b => b.brewer === 'Sklopivo' && b.status !== 'Planning'
+            );
+
+            return rawTimeline.map(b => {
+                const detail = batchesDetailData[b.batch_id] || {};
+                const recipe = detail.recipe || {};
+                const recipeName = (b.recipe_name || recipe.name || '').trim();
+                const displayName = resolveDisplayName(b.name, recipeName);
+                const hops = b.top_hops && b.top_hops.length
+                    ? b.top_hops
+                    : [...new Set((recipe.hops || []).map(h => h.name).filter(Boolean))].slice(0, 4);
+                const grains = [...new Set((recipe.fermentables || []).map(f => f.name).filter(Boolean))];
+                const abv = detail.measuredAbv ?? b.abv ?? recipe.abv ?? 0;
+                const ibu = b.ibu ?? recipe.ibu ?? 0;
+                const og = detail.measuredOg ?? b.og ?? recipe.og ?? 0;
+                const fg = detail.measuredFg ?? b.fg ?? recipe.fg ?? 0;
+                const color = b.color || recipe.color || recipe.estimatedColor || 0;
+                const batchSize = b.batch_size || recipe.batchSize || 0;
+
+                return {
+                    ...b,
+                    displayName,
+                    recipeName,
+                    showRecipeSub: Boolean(recipeName && recipeName.toLowerCase() !== displayName.toLowerCase()),
+                    abv,
+                    ibu,
+                    og,
+                    fg,
+                    color,
+                    batchSize,
+                    hops,
+                    searchIndex: [
+                        displayName,
+                        recipeName,
+                        b.style || '',
+                        `#${b.brew_number}`,
+                        String(b.brew_number || ''),
+                        b.status || '',
+                        b.date || '',
+                        ...hops,
+                        ...grains
+                    ].join(' ').toLowerCase()
+                };
+            }).sort((a, b) => {
+                if (b.date !== a.date) return b.date.localeCompare(a.date);
+                return (b.brew_number || 0) - (a.brew_number || 0);
+            });
+        }
+
+        // Load data
+        const cacheBuster = Date.now();
+        Promise.all([
+            fetch(`brewing_statistics.json?v=${cacheBuster}`).then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            }),
+            fetch(`batch_media.json?v=${cacheBuster}`)
+                .then(res => (res.ok ? res.json() : {}))
+                .catch(() => ({}))
+        ])
+        .then(([statsData, mediaJson]) => {
+            appStatsData = statsData;
+            batchesDetailData = statsData.detailed_batches || {};
+
+            const { _readme, _example, ...mediaMap } = mediaJson || {};
+            batchMediaData = mediaMap;
+
+            normalizedBatches = normalizeTimelineBatches(statsData);
+
+            updateHeaderAndKpis(statsData);
+            renderLatestBrews();
+            setupArchiveControls(statsData);
+            renderArchive();
+            initializeCharts(statsData);
+            populateIngredients(statsData);
+            checkUrlHash();
+        })
+        .catch(err => {
+            console.error('Error loading brewing statistics:', err);
+            document.getElementById('errorBanner').classList.add('visible');
+            document.getElementById('latestSubtitle').textContent = 'Unavailable';
+            document.getElementById('archiveCount').textContent = 'Unavailable';
+        });
+
+        // Header, Ribbon & KPIs
+        function updateHeaderAndKpis(data) {
+            const totalBatches = normalizedBatches.length || data.total_batches || 0;
+            const totalVol = data.total_volume || normalizedBatches.reduce((s, b) => s + (b.batchSize || 0), 0);
+            const styleEntries = Object.entries(data.styles || {}).sort((a, b) => b[1] - a[1]);
+            const uniqueStyles = styleEntries.length;
+            const years = data.years_brewing || 0;
+
+            // Defensive fallback if avg_abv / avg_color were 0 in an older JSON
+            const validAbvs = normalizedBatches.map(b => b.abv).filter(v => v > 0);
+            const avgAbv = data.avg_abv > 0
+                ? data.avg_abv
+                : (validAbvs.length ? validAbvs.reduce((a, b) => a + b, 0) / validAbvs.length : 0);
+            const minAbv = data.min_abv > 0 ? data.min_abv : (validAbvs.length ? Math.min(...validAbvs) : 0);
+            const maxAbv = data.max_abv > 0 ? data.max_abv : (validAbvs.length ? Math.max(...validAbvs) : 0);
+
+            const validColors = normalizedBatches.map(b => b.color).filter(v => v > 0);
+            const avgColor = data.avg_color > 0
+                ? data.avg_color
+                : (validColors.length ? validColors.reduce((a, b) => a + b, 0) / validColors.length : 0);
+
+            // Nav fermenting pill
+            const fermentingCount = normalizedBatches.filter(
+                b => (b.status || '').toLowerCase() === 'fermenting'
+            ).length;
+            const pill = document.getElementById('navFermentingPill');
+            if (fermentingCount > 0) {
+                document.getElementById('navFermentingText').textContent = `${fermentingCount} Fermenting`;
+                pill.classList.add('visible');
+            }
+
+            // Hero ribbon
+            document.getElementById('ribbon-batches').textContent = totalBatches;
+            document.getElementById('ribbon-volume').textContent = `${Math.round(totalVol).toLocaleString()} L`;
+            document.getElementById('ribbon-styles').textContent = uniqueStyles;
+            document.getElementById('ribbon-years').textContent = `${years.toFixed(1)}y`;
+
+            // Analytics KPI cards
+            document.getElementById('kpi-batches').textContent = totalBatches;
+            document.getElementById('kpi-years-sub').textContent = `${years.toFixed(1)} years brewing`;
+
+            document.getElementById('kpi-volume').textContent = `${Math.round(totalVol).toLocaleString()} L`;
+            document.getElementById('kpi-avg-size-sub').textContent = `Avg ${(data.avg_batch_size || 0).toFixed(1)} L / batch`;
+
+            document.getElementById('kpi-abv').textContent = avgAbv ? `${avgAbv.toFixed(1)}%` : 'N/A';
+            document.getElementById('kpi-abv-range').textContent = minAbv && maxAbv
+                ? `${minAbv.toFixed(1)}% – ${maxAbv.toFixed(1)}%`
+                : '';
+
+            document.getElementById('kpi-ibu').textContent = data.avg_ibu ? data.avg_ibu.toFixed(1) : 'N/A';
+            document.getElementById('kpi-ibu-range').textContent = data.max_ibu
+                ? `${(data.min_ibu || 0).toFixed(0)} – ${data.max_ibu.toFixed(0)} IBU`
+                : '';
+
+            const colorEl = document.getElementById('kpi-color');
+            if (avgColor > 0) {
+                const rgb = srmToRgb(avgColor);
+                colorEl.innerHTML = `${avgColor.toFixed(1)} <span class="srm-swatch" style="background:${rgb}; width:18px; height:18px;"></span>`;
+            } else {
+                colorEl.textContent = 'N/A';
+            }
+
+            document.getElementById('kpi-efficiency').textContent = data.avg_efficiency > 0
+                ? `${data.avg_efficiency.toFixed(1)}%`
+                : 'N/A';
+
+            document.getElementById('kpi-styles').textContent = uniqueStyles;
+            document.getElementById('kpi-top-style').textContent = styleEntries.length
+                ? `Top: ${styleEntries[0][0].split('(')[0].trim()}`
+                : '';
+
+            const grainCount = Object.keys(data.grains || {}).length;
+            const hopCount = Object.keys(data.hops || {}).length;
+            const yeastCount = Object.keys(data.yeasts || {}).length;
+            document.getElementById('kpi-ingredients').textContent = grainCount + hopCount + yeastCount;
+            document.getElementById('kpi-ingredients-sub').textContent = `${grainCount} malts · ${hopCount} hops · ${yeastCount} yeasts`;
+        }
+
+        // 1. Latest Brews (Spotlight + 4 Recent Cards)
+        function renderLatestBrews() {
+            const spotlightWrap = document.getElementById('latestSpotlight');
+            const gridWrap = document.getElementById('recentBrewsGrid');
+            const subtitle = document.getElementById('latestSubtitle');
+
+            if (!normalizedBatches.length) {
+                subtitle.textContent = 'No batches found';
+                return;
+            }
+
+            const fermenting = normalizedBatches.filter(b => (b.status || '').toLowerCase() === 'fermenting');
+            subtitle.textContent = fermenting.length > 0
+                ? `${fermenting.length} actively fermenting · Latest brewed ${formatDateReadable(normalizedBatches[0].date)}`
+                : `Latest brewed ${formatDateReadable(normalizedBatches[0].date)}`;
+
+            const [featured, ...rest] = normalizedBatches;
+            const recentFour = rest.slice(0, 4);
+
+            // Spotlight card
+            const featColor = srmToRgb(featured.color);
+            const featGlow = rgbToRgba(featColor, 0.14);
+            const featMediaBadge = hasBatchMedia(featured.batch_id)
+                ? renderMediaBadge('Gallery')
+                : '';
+
+            spotlightWrap.innerHTML = `
+                <article class="spotlight-card" role="button" tabindex="0"
+                    style="--beer-color: ${featColor}; --beer-glow: ${featGlow};"
+                    data-batch-id="${escapeHtml(featured.batch_id)}">
+                    <div class="spotlight-left">
+                        <div class="spotlight-meta">
+                            ${renderStatusBadge(featured.status)}
+                            <span class="batch-num">#${escapeHtml(featured.brew_number)}</span>
+                            <span class="batch-date">${escapeHtml(formatDateReadable(featured.date))}</span>
+                            ${featMediaBadge}
+                        </div>
+                        <h3 class="spotlight-title">${escapeHtml(featured.displayName)}</h3>
+                        ${featured.showRecipeSub ? `<p class="spotlight-recipe-sub">${escapeHtml(featured.recipeName)}</p>` : ''}
+                        <div class="spotlight-tags">
+                            <span class="badge badge-style">${escapeHtml(featured.style || 'Unknown Style')}</span>
+                            ${featured.batchSize ? `<span class="hop-pill">${featured.batchSize.toFixed(0)} L batch</span>` : ''}
+                            ${featured.hops.map(h => `<span class="hop-pill">${escapeHtml(h)}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="spotlight-right">
+                        <div class="spotlight-specs">
+                            <div class="spec-box">
+                                <div class="spec-label">ABV</div>
+                                <div class="spec-val">${featured.abv ? featured.abv.toFixed(1) + '%' : 'N/A'}</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">IBU</div>
+                                <div class="spec-val">${featured.ibu ? Math.round(featured.ibu) : 'N/A'}</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Gravity</div>
+                                <div class="spec-val">${featured.og ? featured.og.toFixed(3) : '—'} → ${featured.fg ? featured.fg.toFixed(3) : '—'}</div>
+                            </div>
+                            <div class="spec-box">
+                                <div class="spec-label">Color</div>
+                                <div class="spec-val">
+                                    <span>${featured.color ? featured.color.toFixed(1) + ' SRM' : 'N/A'}</span>
+                                    <span class="srm-swatch" style="background: ${featColor};"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="spotlight-cta">Inspect Recipe &rarr;</div>
+                    </div>
+                </article>
+            `;
+
+            const spotlightEl = spotlightWrap.querySelector('.spotlight-card');
+            bindCardActivation(spotlightEl, featured.batch_id);
+
+            // Recent 4 cards
+            gridWrap.innerHTML = '';
+            recentFour.forEach(batch => {
+                const beerColor = srmToRgb(batch.color);
+                const mediaBadge = hasBatchMedia(batch.batch_id)
+                    ? renderMediaBadge('Gallery')
+                    : '';
+
+                const card = document.createElement('article');
+                card.className = 'brew-card';
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.style.setProperty('--beer-color', beerColor);
+                card.innerHTML = `
+                    <div class="brew-card-top">
+                        <span class="batch-num">#${escapeHtml(batch.brew_number)}</span>
+                        <span class="batch-date">${escapeHtml(formatDateReadable(batch.date))}</span>
+                    </div>
+                    <div class="brew-card-badges">
+                        ${renderStatusBadge(batch.status)}
+                        ${mediaBadge}
+                    </div>
+                    <div>
+                        <h3 class="brew-card-title">${escapeHtml(batch.displayName)}</h3>
+                        ${batch.showRecipeSub ? `<div class="brew-card-sub">${escapeHtml(batch.recipeName)}</div>` : ''}
+                    </div>
+                    <div class="brew-card-style">${escapeHtml(batch.style || 'Unknown Style')}</div>
+                    <div class="brew-card-specs">
+                        <span>ABV <strong>${batch.abv ? batch.abv.toFixed(1) + '%' : '—'}</strong></span>
+                        <span>IBU <strong>${batch.ibu ? Math.round(batch.ibu) : '—'}</strong></span>
+                        <span style="display:inline-flex;align-items:center;gap:0.35rem;">
+                            <span class="srm-swatch" style="background:${beerColor}; width:11px; height:11px;"></span>
+                            <strong>${batch.color ? batch.color.toFixed(0) : '—'}</strong>
+                        </span>
+                    </div>
+                `;
+                bindCardActivation(card, batch.batch_id);
+                gridWrap.appendChild(card);
+            });
+        }
+
+        function bindCardActivation(el, batchId) {
+            if (!el) return;
+            el.addEventListener('click', () => openBatchModal(batchId));
+            el.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openBatchModal(batchId);
+                }
+            });
+        }
+
+        // 2. Searchable & Filterable Archive
+        function setupArchiveControls(data) {
+            const styleSelect = document.getElementById('styleFilter');
+            const styleCounts = {};
+            normalizedBatches.forEach(b => {
+                const st = b.style || 'Unknown';
+                styleCounts[st] = (styleCounts[st] || 0) + 1;
+            });
+
+            Object.entries(styleCounts)
+                .sort((a, b) => b[1] - a[1])
+                .forEach(([style, count]) => {
+                    const opt = document.createElement('option');
+                    opt.value = style;
+                    opt.textContent = `${style} (${count})`;
+                    styleSelect.appendChild(opt);
+                });
+
+            const searchInput = document.getElementById('archiveSearch');
+            const clearBtn = document.getElementById('searchClearBtn');
+
+            searchInput.addEventListener('input', () => {
+                archiveState.query = searchInput.value.trim().toLowerCase();
+                clearBtn.classList.toggle('visible', archiveState.query.length > 0);
+                renderArchive();
+            });
+
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                archiveState.query = '';
+                clearBtn.classList.remove('visible');
+                searchInput.focus();
+                renderArchive();
+            });
+
+            styleSelect.addEventListener('change', () => {
+                archiveState.style = styleSelect.value;
+                renderArchive();
+            });
+
+            document.querySelectorAll('.chip-btn[data-filter]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.chip-btn[data-filter]').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    archiveState.filter = btn.dataset.filter;
+                    renderArchive();
+                });
+            });
+
+            const toggleAllBtn = document.getElementById('toggleAllYearsBtn');
+            toggleAllBtn.addEventListener('click', () => {
+                archiveState.allExpanded = !archiveState.allExpanded;
+                toggleAllBtn.textContent = archiveState.allExpanded ? 'Collapse All' : 'Expand All';
+                document.querySelectorAll('.year-section').forEach(sec => {
+                    const header = sec.querySelector('.year-header');
+                    const list = sec.querySelector('.year-batches');
+                    header.classList.toggle('collapsed', !archiveState.allExpanded);
+                    list.classList.toggle('collapsed', !archiveState.allExpanded);
+                });
+            });
+        }
+
+        function resetArchiveFilters() {
+            archiveState.query = '';
+            archiveState.style = '';
+            archiveState.filter = 'all';
+            document.getElementById('archiveSearch').value = '';
+            document.getElementById('searchClearBtn').classList.remove('visible');
+            document.getElementById('styleFilter').value = '';
+            document.querySelectorAll('.chip-btn[data-filter]').forEach(b => {
+                b.classList.toggle('active', b.dataset.filter === 'all');
+            });
+            renderArchive();
+        }
+
+        function renderArchive() {
+            const container = document.getElementById('archiveTimeline');
+            const countLabel = document.getElementById('archiveCount');
+
+            const hasActiveFilter = Boolean(
+                archiveState.query || archiveState.style || archiveState.filter !== 'all'
+            );
+
+            const filtered = normalizedBatches.filter(batch => {
+                if (archiveState.query && !batch.searchIndex.includes(archiveState.query)) {
+                    return false;
+                }
+                if (archiveState.style && (batch.style || 'Unknown') !== archiveState.style) {
+                    return false;
+                }
+                if (archiveState.filter === 'fermenting' && (batch.status || '').toLowerCase() !== 'fermenting') {
+                    return false;
+                }
+                if (archiveState.filter === 'media' && !hasBatchMedia(batch.batch_id)) {
+                    return false;
+                }
+                return true;
+            });
+
+            countLabel.textContent = hasActiveFilter
+                ? `Showing ${filtered.length} of ${normalizedBatches.length} brews`
+                : `${normalizedBatches.length} brews logged`;
+
+            container.innerHTML = '';
+
+            if (!filtered.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <p>No brews match your current search or filter.</p>
+                        <button type="button" onclick="resetArchiveFilters()">Reset filters</button>
+                    </div>
+                `;
+                return;
+            }
+
+            // Group by year (newest year first)
+            const byYear = {};
+            filtered.forEach(batch => {
+                const year = (batch.date || 'Unknown').split('-')[0];
+                if (!byYear[year]) byYear[year] = [];
+                byYear[year].push(batch);
+            });
+
+            const years = Object.keys(byYear).sort((a, b) => b.localeCompare(a));
+            const latestYear = years[0];
+
+            years.forEach(year => {
+                const yearBatches = byYear[year];
+                const yearVolume = yearBatches.reduce((sum, b) => sum + (b.batchSize || 0), 0);
+                const shouldExpand = hasActiveFilter || archiveState.allExpanded || year === latestYear;
+
+                const section = document.createElement('div');
+                section.className = 'year-section';
+
+                const header = document.createElement('button');
+                header.type = 'button';
+                header.className = 'year-header' + (shouldExpand ? '' : ' collapsed');
+                header.innerHTML = `
+                    <div class="year-header-left">
+                        <h3>${escapeHtml(year)}</h3>
+                        <span class="year-meta">${yearBatches.length} batch${yearBatches.length !== 1 ? 'es' : ''}${yearVolume ? ` · ${Math.round(yearVolume)} L` : ''}</span>
+                    </div>
+                    <span class="year-toggle-icon" aria-hidden="true">&#9660;</span>
+                `;
+
+                const list = document.createElement('div');
+                list.className = 'year-batches' + (shouldExpand ? '' : ' collapsed');
+
+                yearBatches.forEach(batch => {
+                    const beerColor = srmToRgb(batch.color);
+                    const isFermenting = (batch.status || '').toLowerCase() === 'fermenting';
+                    const hasMedia = hasBatchMedia(batch.batch_id);
+
+                    const row = document.createElement('div');
+                    row.className = 'archive-row';
+                    row.setAttribute('role', 'button');
+                    row.setAttribute('tabindex', '0');
+                    row.innerHTML = `
+                        <div class="archive-lead">
+                            <span class="srm-swatch" style="background: ${beerColor};" title="${batch.color ? batch.color.toFixed(1) + ' SRM' : ''}"></span>
+                            <span class="batch-num">#${escapeHtml(batch.brew_number)}</span>
+                        </div>
+                        <div class="archive-main">
+                            <div class="archive-name-line">
+                                <span class="archive-name">${escapeHtml(batch.displayName)}</span>
+                                ${batch.showRecipeSub ? `<span class="archive-recipe-hint">(${escapeHtml(batch.recipeName)})</span>` : ''}
+                                ${isFermenting ? renderStatusBadge(batch.status) : ''}
+                                ${hasMedia ? renderMediaBadge() : ''}
+                            </div>
+                            <div class="archive-style">${escapeHtml(batch.style || 'Unknown Style')}</div>
+                        </div>
+                        <div class="archive-specs">
+                            <span>ABV <strong>${batch.abv ? batch.abv.toFixed(1) + '%' : '—'}</strong></span>
+                            <span>IBU <strong>${batch.ibu ? Math.round(batch.ibu) : '—'}</strong></span>
+                            <span>OG <strong>${batch.og ? batch.og.toFixed(3) : '—'}</strong></span>
+                            <span>FG <strong>${batch.fg ? batch.fg.toFixed(3) : '—'}</strong></span>
+                        </div>
+                        <div class="archive-date">${escapeHtml(batch.date)}</div>
+                    `;
+                    bindCardActivation(row, batch.batch_id);
+                    list.appendChild(row);
+                });
+
+                header.addEventListener('click', () => {
+                    header.classList.toggle('collapsed');
+                    list.classList.toggle('collapsed');
+                });
+
+                section.appendChild(header);
+                section.appendChild(list);
+                container.appendChild(section);
+            });
+        }
+
+        // 3. Charts (Sorted Horizontal Styles + Yearly/Monthly Cadence)
+        function initializeCharts(data) {
+            const primaryColor = '#d9ff00';
+            const secondaryColor = '#00ff48';
+            const textColor = '#a7adb8';
+            const gridColor = 'rgba(255, 255, 255, 0.06)';
+
+            Chart.defaults.color = textColor;
+            Chart.defaults.font.family = "'JetBrains Mono', monospace";
+
+            // Beer Styles Horizontal Bar Chart (sorted descending)
+            const styleEntries = Object.entries(data.styles || {}).sort((a, b) => b[1] - a[1]);
+            const stylesWrap = document.getElementById('stylesChartWrap');
+            const desiredHeight = Math.max(340, styleEntries.length * 30);
+            stylesWrap.style.height = `${desiredHeight}px`;
+
+            const stylesCtx = document.getElementById('stylesChart').getContext('2d');
+            new Chart(stylesCtx, {
+                type: 'bar',
+                data: {
+                    labels: styleEntries.map(([name]) => name.length > 28 ? name.slice(0, 26) + '…' : name),
+                    datasets: [{
+                        label: 'Batches',
+                        data: styleEntries.map(([, count]) => count),
+                        backgroundColor: 'rgba(217, 255, 0, 0.78)',
+                        hoverBackgroundColor: primaryColor,
+                        borderColor: primaryColor,
+                        borderWidth: 1,
+                        borderRadius: 4,
+                        barThickness: 18
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(12, 13, 16, 0.96)',
+                            titleColor: primaryColor,
+                            bodyColor: '#eef0f4',
+                            borderColor: 'rgba(217, 255, 0, 0.4)',
+                            borderWidth: 1,
+                            callbacks: {
+                                title: items => styleEntries[items[0].dataIndex][0]
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: { stepSize: 1, color: textColor },
+                            grid: { color: gridColor }
+                        },
+                        y: {
+                            ticks: { color: '#d8dde6', font: { size: 11 } },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            // Brewing Cadence Chart with Yearly / Monthly toggle
+            renderCadenceChart(data, currentCadenceMode);
+            document.querySelectorAll('.segmented-toggle button[data-cadence]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.segmented-toggle button[data-cadence]').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentCadenceMode = btn.dataset.cadence;
+                    renderCadenceChart(data, currentCadenceMode);
+                });
+            });
+        }
+
+        function renderCadenceChart(data, mode) {
+            const ctx = document.getElementById('cadenceChart').getContext('2d');
+            if (cadenceChartInstance) {
+                cadenceChartInstance.destroy();
+            }
+
+            const primaryColor = '#d9ff00';
+            const secondaryColor = '#00ff48';
+            const textColor = '#a7adb8';
+            const gridColor = 'rgba(255, 255, 255, 0.06)';
+
+            if (mode === 'yearly') {
+                const years = Object.keys(data.yearly_brews || {}).sort();
+                const counts = years.map(y => data.yearly_brews[y] || 0);
+                const volumes = years.map(y => (data.yearly_volume || {})[y] || 0);
+
+                cadenceChartInstance = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: years,
+                        datasets: [{
+                            label: 'Batches Brewed',
+                            data: counts,
+                            backgroundColor: 'rgba(0, 255, 72, 0.25)',
+                            hoverBackgroundColor: 'rgba(217, 255, 0, 0.75)',
+                            borderColor: primaryColor,
+                            borderWidth: 2,
+                            borderRadius: 6,
+                            maxBarThickness: 64
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: 'rgba(12, 13, 16, 0.96)',
+                                titleColor: primaryColor,
+                                bodyColor: '#eef0f4',
+                                borderColor: 'rgba(217, 255, 0, 0.4)',
+                                borderWidth: 1,
+                                callbacks: {
+                                    afterLabel: item => {
+                                        const vol = volumes[item.dataIndex];
+                                        return vol ? `Volume: ${Math.round(vol)} L` : '';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { stepSize: 2, color: textColor },
+                                grid: { color: gridColor }
+                            },
+                            x: {
+                                ticks: { color: '#d8dde6', font: { size: 12 } },
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            } else {
+                const monthsWithBrews = Object.keys(data.monthly_brews || {}).sort();
+                const labels = [];
+                const values = [];
+
+                if (monthsWithBrews.length > 0) {
+                    const [firstY, firstM] = monthsWithBrews[0].split('-').map(Number);
+                    const [lastY, lastM] = monthsWithBrews[monthsWithBrews.length - 1].split('-').map(Number);
+                    let y = firstY, m = firstM;
+                    while (y < lastY || (y === lastY && m <= lastM)) {
+                        const key = `${y}-${String(m).padStart(2, '0')}`;
+                        labels.push(key);
+                        values.push((data.monthly_brews || {})[key] || 0);
+                        m++;
+                        if (m > 12) { m = 1; y++; }
+                    }
                 }
 
-                initializeCharts(data);
-                populateIngredients(data);
-                populateTimeline(data);
-                updateStats(data);
+                cadenceChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels,
+                        datasets: [{
+                            label: 'Batches Brewed',
+                            data: values,
+                            borderColor: primaryColor,
+                            backgroundColor: 'rgba(217, 255, 0, 0.14)',
+                            borderWidth: 2.5,
+                            fill: true,
+                            tension: 0.35,
+                            pointRadius: 3.5,
+                            pointHoverRadius: 6,
+                            pointBackgroundColor: secondaryColor,
+                            pointBorderColor: primaryColor,
+                            pointBorderWidth: 1.5
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: 'rgba(12, 13, 16, 0.96)',
+                                titleColor: secondaryColor,
+                                bodyColor: '#eef0f4',
+                                borderColor: 'rgba(217, 255, 0, 0.4)',
+                                borderWidth: 1
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { stepSize: 1, color: textColor },
+                                grid: { color: gridColor }
+                            },
+                            x: {
+                                ticks: {
+                                    color: textColor,
+                                    maxTicksLimit: 12,
+                                    maxRotation: 40
+                                },
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+        }
 
-                // Load batch media configuration (optional)
-                fetch(`batch_media.json?v=${timestamp}`)
-                    .then(response => response.json())
-                    .then(mediaData => {
-                        // Remove helper fields and store only batch data
-                        const { _readme, _example, ...batchData } = mediaData;
-                        batchMediaData = batchData;
-                        console.log('Loaded media for', Object.keys(batchMediaData).length, 'batches');
-                    })
-                    .catch(error => {
-                        // Media file is optional, so just log if not found
-                        console.log('No batch media file found (optional)');
-                    })
-                    .finally(() => {
-                        // Handle deep linking - check if URL has a batch hash
-                        checkUrlHash();
-                    });
-            })
-            .catch(error => console.error('Error loading data:', error));
+        // 4. Top Ingredients with Proportional Bars
+        function populateIngredients(data) {
+            renderIngredientList(
+                'grains-list',
+                Object.entries(data.grains || {}).sort((a, b) => b[1] - a[1]).slice(0, 8),
+                (name, count) => {
+                    const totalKg = (data.grain_totals || {})[name] || 0;
+                    return `${count}x · ${totalKg.toFixed(1)} kg`;
+                }
+            );
 
-        // Handle URL hash changes (browser back/forward buttons)
-        window.addEventListener('hashchange', function() {
-            checkUrlHash();
+            renderIngredientList(
+                'hops-list',
+                Object.entries(data.hops || {}).sort((a, b) => b[1] - a[1]).slice(0, 8),
+                (name, count) => {
+                    const totalG = (data.hop_totals || {})[name] || 0;
+                    return `${count}x · ${Math.round(totalG)} g`;
+                }
+            );
+
+            renderIngredientList(
+                'yeasts-list',
+                Object.entries(data.yeasts || {}).sort((a, b) => b[1] - a[1]).slice(0, 8),
+                (_name, count) => `${count}x`
+            );
+        }
+
+        function renderIngredientList(elementId, entries, formatMetric) {
+            const list = document.getElementById(elementId);
+            list.innerHTML = '';
+            const maxCount = entries.length ? entries[0][1] : 1;
+
+            entries.forEach(([name, count]) => {
+                const pct = Math.max(8, Math.round((count / maxCount) * 100));
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <div class="ingredient-row-top">
+                        <span class="ingredient-name" title="${escapeHtml(name)}">${escapeHtml(name)}</span>
+                        <span class="ingredient-count">${escapeHtml(formatMetric(name, count))}</span>
+                    </div>
+                    <div class="ingredient-bar-track">
+                        <div class="ingredient-bar-fill" style="width: ${pct}%;"></div>
+                    </div>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        // Batch Detail Modal & Deep Linking
+        window.addEventListener('hashchange', checkUrlHash);
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('batchModal');
+                if (modal.classList.contains('active')) {
+                    closeBatchModal();
+                }
+            }
         });
 
         function checkUrlHash() {
             const hash = window.location.hash;
-
-            // Check if hash is for a batch (format: #batch/BATCH_ID)
             if (hash.startsWith('#batch/')) {
-                const batchId = hash.substring(7); // Remove '#batch/' prefix
-
-                // Open the modal if batch exists (don't update hash again)
+                const batchId = hash.substring(7);
                 if (batchesDetailData[batchId]) {
                     openBatchModal(batchId, false);
-                } else {
-                    console.error('Batch not found in URL:', batchId);
                 }
-            } else if (hash === '') {
-                // No hash, close modal if it's open (without clearing hash again)
+            } else {
                 const modal = document.getElementById('batchModal');
                 if (modal.classList.contains('active')) {
                     closeBatchModal(false);
                 }
             }
-        }
-
-        function updateStats(data) {
-            document.getElementById('total-batches').textContent = data.total_batches;
-            document.getElementById('unique-styles').textContent = Object.keys(data.styles).length;
-            document.getElementById('grain-types').textContent = Object.keys(data.grains).length;
-            document.getElementById('hop-varieties').textContent = Object.keys(data.hops).length;
-            document.getElementById('avg-ibu').textContent = data.avg_ibu.toFixed(1);
-            document.getElementById('avg-batch-size').textContent = data.avg_batch_size.toFixed(1) + 'L';
-
-            // New stats
-            document.getElementById('total-volume').textContent = data.total_volume.toFixed(0) + 'L';
-            document.getElementById('years-brewing').textContent = data.years_brewing.toFixed(1) + ' years';
-        }
-
-        function initializeCharts(data) {
-            const primaryColor = '#d9ff00';
-            const secondaryColor = '#00ff48';
-            const accentColor = '#0ff';
-            const textColor = '#bebebe';
-
-            Chart.defaults.color = textColor;
-            Chart.defaults.borderColor = 'rgba(217, 255, 0, 0.2)';
-
-            // Beer Styles Chart
-            const stylesCtx = document.getElementById('stylesChart').getContext('2d');
-            const styleLabels = Object.keys(data.styles);
-            const styleValues = Object.values(data.styles);
-
-            new Chart(stylesCtx, {
-                type: 'bar',
-                data: {
-                    labels: styleLabels,
-                    datasets: [{
-                        label: 'Number of Batches',
-                        data: styleValues,
-                        backgroundColor: primaryColor,
-                        borderColor: secondaryColor,
-                        borderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            backgroundColor: 'rgba(10, 10, 10, 0.9)',
-                            titleColor: secondaryColor,
-                            bodyColor: textColor,
-                            borderColor: primaryColor,
-                            borderWidth: 1
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                stepSize: 1,
-                                color: textColor
-                            },
-                            grid: {
-                                color: 'rgba(217, 255, 0, 0.1)'
-                            }
-                        },
-                        x: {
-                            ticks: {
-                                color: textColor,
-                                maxRotation: 45,
-                                minRotation: 45
-                            },
-                            grid: {
-                                display: false
-                            }
-                        }
-                    }
-                }
-            });
-
-            // Timeline Chart (Monthly Brews)
-            const timelineCtx = document.getElementById('timelineChart').getContext('2d');
-            const monthsWithBrews = Object.keys(data.monthly_brews).sort();
-
-            // Generate complete month range
-            if (monthsWithBrews.length > 0) {
-                const firstMonth = monthsWithBrews[0];
-                const lastMonth = monthsWithBrews[monthsWithBrews.length - 1];
-
-                const [firstYear, firstMonthNum] = firstMonth.split('-').map(Number);
-                const [lastYear, lastMonthNum] = lastMonth.split('-').map(Number);
-
-                const allMonths = [];
-                const allValues = [];
-
-                let currentYear = firstYear;
-                let currentMonth = firstMonthNum;
-
-                while (currentYear < lastYear || (currentYear === lastYear && currentMonth <= lastMonthNum)) {
-                    const monthKey = `${currentYear}-${String(currentMonth).padStart(2, '0')}`;
-                    allMonths.push(monthKey);
-                    allValues.push(data.monthly_brews[monthKey] || 0);
-
-                    currentMonth++;
-                    if (currentMonth > 12) {
-                        currentMonth = 1;
-                        currentYear++;
-                    }
-                }
-
-                var months = allMonths;
-                var monthlyValues = allValues;
-            } else {
-                var months = [];
-                var monthlyValues = [];
-            }
-
-            new Chart(timelineCtx, {
-                type: 'line',
-                data: {
-                    labels: months,
-                    datasets: [{
-                        label: 'Batches Brewed',
-                        data: monthlyValues,
-                        borderColor: primaryColor,
-                        backgroundColor: 'rgba(217, 255, 0, 0.2)',
-                        borderWidth: 3,
-                        fill: true,
-                        tension: 0.4,
-                        pointRadius: 6,
-                        pointBackgroundColor: secondaryColor,
-                        pointBorderColor: primaryColor,
-                        pointBorderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            backgroundColor: 'rgba(10, 10, 10, 0.9)',
-                            titleColor: secondaryColor,
-                            bodyColor: textColor,
-                            borderColor: primaryColor,
-                            borderWidth: 1
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                stepSize: 1,
-                                color: textColor
-                            },
-                            grid: {
-                                color: 'rgba(217, 255, 0, 0.1)'
-                            }
-                        },
-                        x: {
-                            ticks: {
-                                color: textColor,
-                                maxRotation: 45,
-                                minRotation: 45
-                            },
-                            grid: {
-                                display: false
-                            }
-                        }
-                    }
-                }
-            });
-
-            // Hops Chart
-            const hopsCtx = document.getElementById('hopsChart').getContext('2d');
-
-            // Sort hops by count and calculate percentages
-            const hopEntries = Object.entries(data.hops).sort((a, b) => b[1] - a[1]);
-            const totalHopUsage = hopEntries.reduce((sum, [_, count]) => sum + count, 0);
-
-            const hopNames = hopEntries.map(([name, count]) => {
-                const percentage = ((count / totalHopUsage) * 100).toFixed(1);
-                return `${name} (${percentage}%)`;
-            });
-            const hopCounts = hopEntries.map(([_, count]) => count);
-
-            new Chart(hopsCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: hopNames,
-                    datasets: [{
-                        data: hopCounts,
-                        backgroundColor: [
-                            '#d9ff00', '#00ff48', '#0ff', '#b8ff00', '#80ff00',
-                            '#00ffaa', '#00ffdd', '#aaff00', '#66ff00', '#00ff88',
-                            '#00ffbb', '#ccff00', '#00ff66'
-                        ],
-                        borderColor: '#0a0a0a',
-                        borderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'right',
-                            labels: {
-                                color: textColor,
-                                padding: 15,
-                                font: {
-                                    size: 12
-                                }
-                            }
-                        },
-                        tooltip: {
-                            backgroundColor: 'rgba(10, 10, 10, 0.9)',
-                            titleColor: secondaryColor,
-                            bodyColor: textColor,
-                            borderColor: primaryColor,
-                            borderWidth: 1
-                        }
-                    }
-                }
-            });
-        }
-
-        function populateIngredients(data) {
-            // Grains
-            const grainsList = document.getElementById('grains-list');
-            const topGrains = Object.entries(data.grains)
-                .sort((a, b) => b[1] - a[1])
-                .slice(0, 8);
-
-            topGrains.forEach(([name, count]) => {
-                const li = document.createElement('li');
-                const totalKg = data.grain_totals[name];
-                li.innerHTML = `
-                    <span class="ingredient-name">${name}</span>
-                    <span class="ingredient-count">${count}x (${totalKg.toFixed(1)}kg)</span>
-                `;
-                grainsList.appendChild(li);
-            });
-
-            // Hops
-            const hopsList = document.getElementById('hops-list');
-            const topHops = Object.entries(data.hops)
-                .sort((a, b) => b[1] - a[1])
-                .slice(0, 8);
-
-            topHops.forEach(([name, count]) => {
-                const li = document.createElement('li');
-                const totalG = data.hop_totals[name];
-                li.innerHTML = `
-                    <span class="ingredient-name">${name}</span>
-                    <span class="ingredient-count">${count}x (${totalG.toFixed(0)}g)</span>
-                `;
-                hopsList.appendChild(li);
-            });
-
-            // Yeasts
-            const yeastsList = document.getElementById('yeasts-list');
-            const topYeasts = Object.entries(data.yeasts)
-                .sort((a, b) => b[1] - a[1])
-                .slice(0, 8);
-
-            topYeasts.forEach(([name, count]) => {
-                const li = document.createElement('li');
-                // Shorten yeast name if too long
-                const shortName = name.length > 40 ? name.substring(0, 37) + '...' : name;
-                li.innerHTML = `
-                    <span class="ingredient-name" title="${name}">${shortName}</span>
-                    <span class="ingredient-count">${count}x</span>
-                `;
-                yeastsList.appendChild(li);
-            });
-        }
-
-        function populateTimeline(data) {
-            const timeline = document.getElementById('timeline');
-
-            // Filter to only show Sklopivo brewer batches that are not in Planning status
-            const sklopivoBatches = data.batch_timeline.filter(batch =>
-                batch.brewer === 'Sklopivo' && batch.status !== 'Planning'
-            );
-
-            // Group batches by year
-            const batchesByYear = {};
-            sklopivoBatches.forEach(batch => {
-                const year = batch.date.split('-')[0];
-                if (!batchesByYear[year]) {
-                    batchesByYear[year] = [];
-                }
-                batchesByYear[year].push(batch);
-            });
-
-            // Get current year
-            const currentYear = new Date().getFullYear().toString();
-
-            // Sort years in descending order (most recent first)
-            const years = Object.keys(batchesByYear).sort((a, b) => b - a);
-
-            years.forEach(year => {
-                const yearBatches = batchesByYear[year];
-                const isCurrentYear = year === currentYear;
-
-                // Create year section
-                const yearSection = document.createElement('div');
-                yearSection.className = 'year-section';
-
-                // Create year header
-                const yearHeader = document.createElement('div');
-                yearHeader.className = 'year-header' + (isCurrentYear ? '' : ' collapsed');
-                yearHeader.innerHTML = `
-                    <h3>${year}</h3>
-                    <span class="batch-count">${yearBatches.length} batch${yearBatches.length !== 1 ? 'es' : ''}</span>
-                    <span class="toggle-icon">▼</span>
-                `;
-
-                // Create batches container
-                const yearBatchesContainer = document.createElement('div');
-                yearBatchesContainer.className = 'year-batches' + (isCurrentYear ? '' : ' collapsed');
-
-                // Reverse batches within the year to show most recent first
-                const reversedBatches = [...yearBatches].reverse();
-
-                reversedBatches.forEach(batch => {
-                    const item = document.createElement('div');
-                    item.className = 'timeline-item';
-                    item.onclick = () => openBatchModal(batch.batch_id);
-
-                    // Format stats values (ABV is already in percentage format from API)
-                    const abv = batch.abv ? batch.abv.toFixed(1) : '0.0';
-                    const og = batch.og ? batch.og.toFixed(3) : '0.000';
-                    const fg = batch.fg ? batch.fg.toFixed(3) : '0.000';
-                    const ibu = batch.ibu ? Math.round(batch.ibu) : '0';
-
-                    item.innerHTML = `
-                        <div class="timeline-date">${batch.date}</div>
-                        <div class="timeline-name">${batch.name} #${batch.brew_number}</div>
-                        <div class="timeline-style">${batch.style}</div>
-                        <div class="timeline-stats">
-                            <span class="stat-label">ABV</span> <span class="stat-value">${abv}%</span>
-                            <span class="stat-label">OG</span> <span class="stat-value">${og}</span>
-                            <span class="stat-label">FG</span> <span class="stat-value">${fg}</span>
-                            <span class="stat-label">IBU</span> <span class="stat-value">${ibu}</span>
-                        </div>
-                    `;
-                    yearBatchesContainer.appendChild(item);
-                });
-
-                // Add click handler to toggle year section
-                yearHeader.onclick = () => {
-                    yearHeader.classList.toggle('collapsed');
-                    yearBatchesContainer.classList.toggle('collapsed');
-                };
-
-                yearSection.appendChild(yearHeader);
-                yearSection.appendChild(yearBatchesContainer);
-                timeline.appendChild(yearSection);
-            });
-        }
-
-        function srmToRgb(srm) {
-            // Convert SRM (Standard Reference Method) beer color to RGB
-            // Based on Morey equation and color approximations
-            if (!srm || srm < 0) return 'rgb(255, 230, 153)'; // Default pale
-
-            // Approximation of beer colors by SRM range
-            const srmColors = [
-                { max: 2, color: 'rgb(255, 230, 153)' },    // Very light/pale
-                { max: 4, color: 'rgb(255, 216, 120)' },    // Straw
-                { max: 6, color: 'rgb(255, 200, 80)' },     // Pale gold
-                { max: 8, color: 'rgb(255, 184, 50)' },     // Deep gold
-                { max: 10, color: 'rgb(250, 170, 40)' },    // Pale amber
-                { max: 13, color: 'rgb(245, 150, 30)' },    // Medium amber
-                { max: 17, color: 'rgb(225, 125, 20)' },    // Deep amber
-                { max: 20, color: 'rgb(200, 100, 20)' },    // Amber brown
-                { max: 24, color: 'rgb(160, 80, 20)' },     // Brown
-                { max: 29, color: 'rgb(130, 60, 20)' },     // Dark brown
-                { max: 35, color: 'rgb(100, 50, 20)' },     // Very dark brown
-                { max: 40, color: 'rgb(70, 40, 20)' },      // Black brown
-                { max: Infinity, color: 'rgb(40, 30, 20)' } // Black
-            ];
-
-            for (let range of srmColors) {
-                if (srm <= range.max) {
-                    return range.color;
-                }
-            }
-
-            return 'rgb(40, 30, 20)'; // Black fallback
         }
 
         function openBatchModal(batchId, updateHash = true) {
@@ -1633,171 +2767,216 @@
                 return;
             }
 
-            // Update URL hash for deep linking (unless we're already loading from hash)
             if (updateHash) {
                 window.location.hash = `batch/${batchId}`;
             }
 
             const recipe = batch.recipe || {};
-            const modal = document.getElementById('batchModal');
+            const styleName = (recipe.style && recipe.style.name) || 'Unknown Style';
+            const recipeName = (recipe.name || '').trim();
+            const displayName = batch.displayName || resolveDisplayName(batch.name, recipeName);
+            const brewDateStr = batch.brewDate
+                ? new Date(batch.brewDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+                : 'Unknown Date';
 
-            // Set header info
-            document.getElementById('modalBatchName').textContent = batch.name || 'Unknown Batch';
-            document.getElementById('modalBatchStyle').textContent = recipe.style?.name || 'Unknown Style';
+            // Header metadata
+            document.getElementById('modalMetaRow').innerHTML = `
+                ${renderStatusBadge(batch.status)}
+                <span class="batch-num">#${escapeHtml(batch.batchNo || 0)}</span>
+                <span class="batch-date">Brewed ${escapeHtml(brewDateStr)}</span>
+            `;
+            document.getElementById('modalBatchName').textContent = displayName;
 
-            const brewDate = batch.brewDate ? new Date(batch.brewDate).toLocaleDateString() : 'Unknown Date';
-            document.getElementById('modalBatchDate').textContent = `Brewed: ${brewDate}`;
+            const recipeSub = document.getElementById('modalRecipeSub');
+            if (recipeName && recipeName.toLowerCase() !== displayName.toLowerCase()) {
+                recipeSub.textContent = `Recipe: ${recipeName}`;
+                recipeSub.style.display = 'block';
+            } else {
+                recipeSub.style.display = 'none';
+            }
 
-            // Statistics
-            const stats = document.getElementById('modalStats');
-            stats.innerHTML = '';
+            document.getElementById('modalBatchStyle').textContent = styleName;
+
+            // Stats grid
+            const statsEl = document.getElementById('modalStats');
+            statsEl.innerHTML = '';
+
+            const colorVal = recipe.color ?? recipe.estimatedColor;
+            const boilTime = recipe.boilTime ?? recipe.equipment?.boilTime;
+            const abvVal = batch.measuredAbv != null
+                ? `${batch.measuredAbv.toFixed(1)}%`
+                : (recipe.abv != null ? `${recipe.abv.toFixed(1)}%` : 'N/A');
+            const ogVal = batch.measuredOg != null
+                ? batch.measuredOg.toFixed(3)
+                : (recipe.og != null ? recipe.og.toFixed(3) : 'N/A');
+            const fgVal = batch.measuredFg != null
+                ? batch.measuredFg.toFixed(3)
+                : (recipe.fg != null ? recipe.fg.toFixed(3) : 'N/A');
 
             const statItems = [
-                { label: 'Batch Size', value: recipe.batchSize ? `${recipe.batchSize}L` : 'N/A' },
-                { label: 'ABV', value: batch.measuredAbv ? `${batch.measuredAbv.toFixed(1)}%` : (recipe.abv ? `${recipe.abv.toFixed(1)}% (est)` : 'N/A') },
-                { label: 'IBU', value: recipe.ibu ? recipe.ibu.toFixed(1) : 'N/A' },
-                { label: 'OG', value: batch.measuredOg ? batch.measuredOg.toFixed(3) : (recipe.og ? recipe.og.toFixed(3) : 'N/A') },
-                { label: 'FG', value: batch.measuredFg ? batch.measuredFg.toFixed(3) : (recipe.fg ? recipe.fg.toFixed(3) : 'N/A') },
-                { label: 'Color', value: recipe.color ? `${recipe.color.toFixed(1)} SRM` : 'N/A' },
-                { label: 'Efficiency', value: recipe.efficiency ? `${recipe.efficiency.toFixed(1)}%` : 'N/A' },
-                { label: 'Boil Time', value: recipe.equipment?.boilTime ? `${recipe.equipment.boilTime} min` : 'N/A' }
+                { label: 'Batch Size', value: recipe.batchSize ? `${recipe.batchSize} L` : 'N/A' },
+                { label: 'ABV', value: abvVal },
+                { label: 'IBU', value: recipe.ibu != null ? recipe.ibu.toFixed(1) : 'N/A' },
+                { label: 'Color', value: colorVal != null ? `${colorVal.toFixed(1)} SRM` : 'N/A', srm: colorVal },
+                { label: 'OG', value: ogVal },
+                { label: 'FG', value: fgVal },
+                { label: 'Efficiency', value: recipe.efficiency != null ? `${recipe.efficiency.toFixed(1)}%` : 'N/A' },
+                { label: 'Boil Time', value: boilTime ? `${boilTime} min` : 'N/A' }
             ];
 
-            statItems.forEach(stat => {
+            statItems.forEach(item => {
                 const div = document.createElement('div');
                 div.className = 'modal-stat';
-
-                // Special handling for Color stat with visual sample
-                if (stat.label === 'Color' && recipe.color) {
-                    const beerColor = srmToRgb(recipe.color);
-                    div.innerHTML = `
-                        <div class="modal-stat-label">${stat.label}</div>
-                        <div class="modal-stat-value" style="display: flex; align-items: center; gap: 0.75rem;">
-                            <span>${stat.value}</span>
-                            <div style="width: 24px; height: 24px; border-radius: 50%; background: ${beerColor}; border: 2px solid var(--primary); box-shadow: 0 0 8px rgba(217, 255, 0, 0.3);"></div>
-                        </div>
-                    `;
-                } else {
-                    div.innerHTML = `
-                        <div class="modal-stat-label">${stat.label}</div>
-                        <div class="modal-stat-value">${stat.value}</div>
-                    `;
-                }
-
-                stats.appendChild(div);
+                const swatch = item.srm != null
+                    ? `<span class="srm-swatch" style="background:${srmToRgb(item.srm)}; width:18px; height:18px;"></span>`
+                    : '';
+                div.innerHTML = `
+                    <div class="modal-stat-label">${escapeHtml(item.label)}</div>
+                    <div class="modal-stat-value"><span>${escapeHtml(item.value)}</span>${swatch}</div>
+                `;
+                statsEl.appendChild(div);
             });
 
+            // Notes
+            const notesSection = document.getElementById('modalNotesSection');
+            const notesText = (recipe.notes || '').trim();
+            if (notesText) {
+                document.getElementById('modalNotes').textContent = notesText;
+                notesSection.style.display = 'block';
+            } else {
+                notesSection.style.display = 'none';
+            }
+
             // Grains
-            const grains = document.getElementById('modalGrains');
-            grains.innerHTML = '';
-            if (recipe.fermentables && recipe.fermentables.length > 0) {
-                recipe.fermentables.forEach(ferm => {
+            const grainsEl = document.getElementById('modalGrains');
+            grainsEl.innerHTML = '';
+            const fermentables = recipe.fermentables || [];
+            if (fermentables.length) {
+                const totalWeight = fermentables.reduce((sum, f) => sum + (f.amount || 0), 0);
+                fermentables.forEach(ferm => {
+                    const amount = ferm.amount || 0;
+                    const amountDisplay = amount < 0.1
+                        ? `${(amount * 1000).toFixed(0)} g`
+                        : `${amount.toFixed(2)} kg`;
+                    const pct = totalWeight > 0 ? ((amount / totalWeight) * 100).toFixed(1) : '0.0';
                     const li = document.createElement('li');
-
-                    // Show small amounts (< 0.1 kg) in grams for better readability
-                    let amountDisplay;
-                    if (ferm.amount < 0.1) {
-                        amountDisplay = `${(ferm.amount * 1000).toFixed(0)}g`;
-                    } else {
-                        amountDisplay = `${ferm.amount.toFixed(2)} kg`;
-                    }
-
                     li.innerHTML = `
-                        <span class="modal-list-name">${ferm.name}</span>
-                        <span class="modal-list-amount">${amountDisplay} (${((ferm.amount / recipe.fermentables.reduce((sum, f) => sum + f.amount, 0)) * 100).toFixed(1)}%)</span>
+                        <span class="modal-list-name">${escapeHtml(ferm.name)}</span>
+                        <span class="modal-list-amount">${escapeHtml(amountDisplay)} (${pct}%)</span>
                     `;
-                    grains.appendChild(li);
+                    grainsEl.appendChild(li);
                 });
             } else {
-                grains.innerHTML = '<li><span class="modal-list-name">No grain data available</span></li>';
+                grainsEl.innerHTML = '<li><span class="modal-list-name">No grain data available</span></li>';
             }
 
             // Hops
-            const hops = document.getElementById('modalHops');
-            hops.innerHTML = '';
-            if (recipe.hops && recipe.hops.length > 0) {
-                recipe.hops.forEach(hop => {
-                    const li = document.createElement('li');
-                    const amount = hop.amount.toFixed(1);
-                    const timing = hop.use || 'Unknown';
-
-                    // Handle different time units (minutes for boil/aroma, days for dry hop)
-                    let time = '';
+            const hopsEl = document.getElementById('modalHops');
+            hopsEl.innerHTML = '';
+            const hops = recipe.hops || [];
+            if (hops.length) {
+                hops.forEach(hop => {
+                    const amount = (hop.amount || 0).toFixed(1);
+                    const timing = hop.use || 'Addition';
+                    let timeStr = '';
                     if (hop.time) {
                         const unit = hop.timeUnit === 'day' ? (hop.time === 1 ? 'day' : 'days') : 'min';
-                        time = `${hop.time} ${unit}`;
+                        timeStr = ` @ ${hop.time} ${unit}`;
                     }
-
+                    const li = document.createElement('li');
                     li.innerHTML = `
-                        <span class="modal-list-name">${hop.name} - ${timing}${time ? ' @ ' + time : ''}</span>
-                        <span class="modal-list-amount">${amount}g</span>
+                        <span class="modal-list-name">${escapeHtml(hop.name)}<span class="modal-list-meta">&middot; ${escapeHtml(timing + timeStr)}</span></span>
+                        <span class="modal-list-amount">${amount} g</span>
                     `;
-                    hops.appendChild(li);
+                    hopsEl.appendChild(li);
                 });
             } else {
-                hops.innerHTML = '<li><span class="modal-list-name">No hop data available</span></li>';
+                hopsEl.innerHTML = '<li><span class="modal-list-name">No hop data available</span></li>';
             }
 
             // Yeasts
-            const yeasts = document.getElementById('modalYeasts');
-            yeasts.innerHTML = '';
-            if (recipe.yeasts && recipe.yeasts.length > 0) {
-                recipe.yeasts.forEach(yeast => {
+            const yeastsEl = document.getElementById('modalYeasts');
+            yeastsEl.innerHTML = '';
+            const yeasts = recipe.yeasts || [];
+            if (yeasts.length) {
+                yeasts.forEach(yeast => {
+                    const prefix = [yeast.laboratory, yeast.productId].filter(Boolean).join(' ');
+                    const label = prefix ? `${prefix} — ${yeast.name}` : yeast.name;
                     const li = document.createElement('li');
-                    const lab = yeast.laboratory ? `${yeast.laboratory} ` : '';
-                    const productId = yeast.productId ? `${yeast.productId}` : '';
                     li.innerHTML = `
-                        <span class="modal-list-name">${lab}${productId} - ${yeast.name}</span>
-                        <span class="modal-list-amount">${yeast.attenuation ? `${yeast.attenuation}%` : ''}</span>
+                        <span class="modal-list-name">${escapeHtml(label)}</span>
+                        <span class="modal-list-amount">${yeast.attenuation ? `${yeast.attenuation}% att.` : ''}</span>
                     `;
-                    yeasts.appendChild(li);
+                    yeastsEl.appendChild(li);
                 });
             } else {
-                yeasts.innerHTML = '<li><span class="modal-list-name">No yeast data available</span></li>';
+                yeastsEl.innerHTML = '<li><span class="modal-list-name">No yeast data available</span></li>';
             }
 
-            // Media (Instagram, images)
+            // Non-water Additions & Adjuncts
+            const miscsSection = document.getElementById('modalMiscsSection');
+            const miscsEl = document.getElementById('modalMiscs');
+            miscsEl.innerHTML = '';
+            const additions = (recipe.miscs || []).filter(
+                m => m && m.type !== 'Water Agent' && !m.waterAdjustment
+            );
+            if (additions.length) {
+                additions.forEach(misc => {
+                    const amt = misc.amount != null
+                        ? `${Number(misc.amount).toFixed(misc.amount % 1 === 0 ? 0 : 1)} ${misc.unit || ''}`.trim()
+                        : '';
+                    const useParts = [misc.type, misc.use].filter(Boolean).join(' · ');
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <span class="modal-list-name">${escapeHtml(misc.name)}${useParts ? `<span class="modal-list-meta">&middot; ${escapeHtml(useParts)}</span>` : ''}</span>
+                        <span class="modal-list-amount">${escapeHtml(amt)}</span>
+                    `;
+                    miscsEl.appendChild(li);
+                });
+                miscsSection.style.display = 'block';
+            } else {
+                miscsSection.style.display = 'none';
+            }
+
+            // Media Gallery
             const mediaSection = document.getElementById('modalMediaSection');
             const mediaContainer = document.getElementById('modalMedia');
+            const media = batchMediaData[batchId];
 
-            if (batchMediaData[batchId]) {
-                const media = batchMediaData[batchId];
+            if (media && ((media.instagram && media.instagram.length) || (media.images && media.images.length))) {
                 mediaSection.style.display = 'block';
                 mediaContainer.innerHTML = '';
-
                 const gridDiv = document.createElement('div');
                 gridDiv.className = 'media-grid';
 
-                // Instagram posts
-                if (media.instagram && media.instagram.length > 0) {
+                if (media.instagram && media.instagram.length) {
                     media.instagram.forEach(post => {
-                        const mediaItem = document.createElement('div');
-                        mediaItem.className = 'media-item';
-
                         const postUrl = typeof post === 'string' ? post : post.url;
+                        const caption = typeof post === 'object' ? post.caption : '';
                         const embedUrl = postUrl.replace(/\/$/, '') + '/embed/';
 
-                        mediaItem.innerHTML = `
-                            <iframe class="instagram-embed" src="${embedUrl}" frameborder="0" scrolling="auto" allowtransparency="true"></iframe>
-                            ${post.caption ? `<div class="media-caption">${post.caption}</div>` : ''}
+                        const item = document.createElement('div');
+                        item.className = 'media-item';
+                        item.innerHTML = `
+                            <iframe class="instagram-embed" src="${escapeHtml(embedUrl)}" loading="lazy" scrolling="auto" allowtransparency="true" title="Instagram post"></iframe>
+                            <div class="media-footer">
+                                <span class="media-caption">${caption ? escapeHtml(caption) : 'Instagram post'}</span>
+                                <a class="instagram-link" href="${escapeHtml(postUrl)}" target="_blank" rel="noopener noreferrer">Open on Instagram &#8599;</a>
+                            </div>
                         `;
-
-                        gridDiv.appendChild(mediaItem);
+                        gridDiv.appendChild(item);
                     });
                 }
 
-                // Custom images
-                if (media.images && media.images.length > 0) {
+                if (media.images && media.images.length) {
                     media.images.forEach(image => {
-                        const mediaItem = document.createElement('div');
-                        mediaItem.className = 'media-item';
-
-                        mediaItem.innerHTML = `
-                            <img src="${image.url}" alt="${image.alt || 'Brew photo'}" class="media-image">
-                            ${image.caption ? `<div class="media-caption">${image.caption}</div>` : ''}
+                        const item = document.createElement('div');
+                        item.className = 'media-item';
+                        item.innerHTML = `
+                            <img src="${escapeHtml(image.url)}" alt="${escapeHtml(image.alt || 'Brew photo')}" class="media-image" loading="lazy">
+                            ${image.caption ? `<div class="media-footer"><span class="media-caption">${escapeHtml(image.caption)}</span></div>` : ''}
                         `;
-
-                        gridDiv.appendChild(mediaItem);
+                        gridDiv.appendChild(item);
                     });
                 }
 
@@ -1806,65 +2985,38 @@
                 mediaSection.style.display = 'none';
             }
 
-            // Show modal
+            const modal = document.getElementById('batchModal');
             modal.classList.add('active');
+            modal.scrollTop = 0;
             document.body.style.overflow = 'hidden';
         }
 
         function closeBatchModal(clearHash = true) {
             const modal = document.getElementById('batchModal');
             modal.classList.remove('active');
-            document.body.style.overflow = 'auto';
+            document.body.style.overflow = '';
 
-            // Clear URL hash when closing modal manually
             if (clearHash && window.location.hash.startsWith('#batch/')) {
-                history.pushState(null, null, window.location.pathname);
+                history.pushState(null, '', window.location.pathname + window.location.search);
             }
         }
 
         function shareBatch() {
-            // Copy current URL to clipboard
             const url = window.location.href;
-
             navigator.clipboard.writeText(url).then(() => {
-                // Show tooltip confirmation
                 const tooltip = document.getElementById('shareTooltip');
                 tooltip.classList.add('show');
-
-                // Hide tooltip after 2 seconds
-                setTimeout(() => {
-                    tooltip.classList.remove('show');
-                }, 2000);
-            }).catch(err => {
-                console.error('Failed to copy URL:', err);
-                alert('Link: ' + url);
+                setTimeout(() => tooltip.classList.remove('show'), 2000);
+            }).catch(() => {
+                prompt('Copy batch link:', url);
             });
         }
 
-        // Close modal when clicking outside
-        window.onclick = function(event) {
+        window.addEventListener('click', event => {
             const modal = document.getElementById('batchModal');
             if (event.target === modal) {
                 closeBatchModal();
             }
-        }
-
-        // Scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.section, .stat-card').forEach(el => {
-            observer.observe(el);
         });
     </script>
 </body>

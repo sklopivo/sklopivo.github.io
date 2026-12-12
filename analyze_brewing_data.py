@@ -1,24 +1,161 @@
 #!/usr/bin/env python3
 """
 Comprehensive Brewfather Batch Analysis Script
-Analyzes all brewing batches and generates statistics
+Analyzes Sklopivo brewing batches and generates brewing_statistics.json
 """
 
+import argparse
 import json
+from collections import Counter, defaultdict
 from datetime import datetime
-from collections import defaultdict, Counter
-from typing import Dict, List, Any
+from typing import Any, Dict, List, Optional
+
 
 def load_batch_data(filename: str) -> List[Dict[str, Any]]:
-    """Load batch data from JSON file"""
-    with open(filename, 'r') as f:
+    """Load raw batch list from Brewfather detailed batches JSON file."""
+    with open(filename, 'r', encoding='utf-8') as f:
         return json.load(f)
 
-def analyze_batches(batches: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """Comprehensive analysis of brewing batches"""
 
-    stats = {
-        'total_batches': len(batches),
+def load_batches_from_stats(filename: str) -> List[Dict[str, Any]]:
+    """Load batches from an existing brewing_statistics.json file."""
+    with open(filename, 'r', encoding='utf-8') as f:
+        data = json.load(f)
+    detailed = data.get('detailed_batches', {})
+    return list(detailed.values())
+
+
+def resolve_display_name(batch: Dict[str, Any], recipe: Dict[str, Any]) -> str:
+    """Resolve generic 'Batch' names to the recipe name when available."""
+    raw_name = (batch.get('name') or '').strip()
+    recipe_name = (recipe.get('name') or '').strip()
+    if not raw_name or raw_name.lower() == 'batch':
+        return recipe_name or 'Unknown Batch'
+    return raw_name
+
+
+def first_valid_number(*values: Any, allow_zero: bool = False) -> Optional[float]:
+    """Return the first numeric value that is not None (and > 0 unless allow_zero)."""
+    for val in values:
+        if isinstance(val, (int, float)) and not isinstance(val, bool):
+            if allow_zero or val > 0:
+                return float(val)
+    return None
+
+
+def slim_batch(batch: Dict[str, Any]) -> Dict[str, Any]:
+    """Strip unused Brewfather metadata while preserving all UI-needed fields."""
+    recipe = batch.get('recipe') or {}
+    style = recipe.get('style') or {}
+    equipment = recipe.get('equipment') or {}
+    boil_time = recipe.get('boilTime') or equipment.get('boilTime')
+
+    fermentables = [
+        {
+            'name': f.get('name', 'Unknown'),
+            'amount': f.get('amount', 0),
+            'type': f.get('type', ''),
+        }
+        for f in (recipe.get('fermentables') or [])
+    ]
+
+    hops = [
+        {
+            'name': h.get('name', 'Unknown'),
+            'amount': h.get('amount', 0),
+            'use': h.get('use', ''),
+            'time': h.get('time'),
+            'timeUnit': h.get('timeUnit', 'min'),
+        }
+        for h in (recipe.get('hops') or [])
+    ]
+
+    yeasts = [
+        {
+            'name': y.get('name', 'Unknown'),
+            'laboratory': y.get('laboratory', ''),
+            'productId': y.get('productId', ''),
+            'attenuation': y.get('attenuation'),
+        }
+        for y in (recipe.get('yeasts') or [])
+    ]
+
+    # Exclude water chemistry salts; keep spices, fruit, finings, nutrients, etc.
+    miscs = [
+        {
+            'name': m.get('name', 'Unknown'),
+            'type': m.get('type', 'Other'),
+            'amount': m.get('amount'),
+            'unit': m.get('unit', ''),
+            'use': m.get('use', ''),
+            'time': m.get('time'),
+            'timeIsDays': bool(m.get('timeIsDays', False)),
+        }
+        for m in (recipe.get('miscs') or [])
+        if m.get('type') != 'Water Agent' and not m.get('waterAdjustment')
+    ]
+
+    notes = (recipe.get('notes') or '').strip()
+
+    slim_recipe: Dict[str, Any] = {
+        'name': (recipe.get('name') or '').strip(),
+        'style': {
+            'name': style.get('name') or 'Unknown',
+            **({'category': style['category']} if style.get('category') else {}),
+        },
+        'abv': recipe.get('abv'),
+        'ibu': recipe.get('ibu'),
+        'og': recipe.get('og'),
+        'fg': recipe.get('fg'),
+        'color': recipe.get('color') if recipe.get('color') is not None else recipe.get('estimatedColor'),
+        'efficiency': recipe.get('efficiency'),
+        'batchSize': recipe.get('batchSize'),
+        'boilTime': boil_time,
+        'equipment': {'boilTime': boil_time} if boil_time is not None else {},
+        'fermentables': fermentables,
+        'hops': hops,
+        'yeasts': yeasts,
+        'miscs': miscs,
+    }
+    if notes:
+        slim_recipe['notes'] = notes
+
+    slimmed: Dict[str, Any] = {
+        '_id': batch.get('_id', ''),
+        'name': batch.get('name', 'Unknown'),
+        'displayName': resolve_display_name(batch, recipe),
+        'batchNo': batch.get('batchNo', 0),
+        'status': batch.get('status', 'Unknown'),
+        'brewer': batch.get('brewer', 'Unknown'),
+        'brewDate': batch.get('brewDate'),
+        'recipe': slim_recipe,
+    }
+
+    for measured_key in ('measuredAbv', 'measuredOg', 'measuredFg', 'efficiency'):
+        if batch.get(measured_key) is not None:
+            slimmed[measured_key] = batch[measured_key]
+
+    return slimmed
+
+
+def analyze_batches(
+    batches: List[Dict[str, Any]],
+    brewer_filter: Optional[str] = 'Sklopivo',
+    exclude_planning: bool = True,
+) -> Dict[str, Any]:
+    """Comprehensive analysis of brewing batches."""
+    filtered_batches: List[Dict[str, Any]] = []
+    for batch in batches:
+        brewer = batch.get('brewer', 'Unknown')
+        status = batch.get('status', 'Unknown')
+        if brewer_filter and brewer != brewer_filter:
+            continue
+        if exclude_planning and status == 'Planning':
+            continue
+        filtered_batches.append(batch)
+
+    stats: Dict[str, Any] = {
+        'total_batches': len(filtered_batches),
         'styles': Counter(),
         'grains': Counter(),
         'hops': Counter(),
@@ -35,260 +172,214 @@ def analyze_batches(batches: List[Dict[str, Any]]) -> Dict[str, Any]:
         'grain_totals': defaultdict(float),
         'hop_totals': defaultdict(float),
         'yearly_brews': Counter(),
+        'yearly_volume': defaultdict(float),
         'monthly_brews': Counter(),
         'color_srm': [],
-        'efficiency': []
+        'efficiency': [],
+        'filtered_batches': filtered_batches,
     }
 
-    for batch in batches:
+    for batch in filtered_batches:
         try:
-            recipe = batch.get('recipe', {})
+            recipe = batch.get('recipe') or {}
+            style = recipe.get('style') or {}
+            style_name = style.get('name') or 'Unknown'
 
-            # Basic info
-            batch_name = batch.get('name', 'Unknown')
+            raw_name = (batch.get('name') or '').strip()
+            recipe_name = (recipe.get('name') or '').strip()
+            display_name = resolve_display_name(batch, recipe)
             brewer = batch.get('brewer', 'Unknown')
+            status = batch.get('status', 'Unknown')
             brew_date = batch.get('brewDate')
 
             stats['brewers'][brewer] += 1
 
-            # Timeline analysis
-            if brew_date:
-                dt = datetime.fromtimestamp(brew_date / 1000)
-                stats['batch_timeline'].append({
-                    'date': dt.strftime('%Y-%m-%d'),
-                    'name': batch_name,
-                    'style': recipe.get('style', {}).get('name', 'Unknown'),
-                    'batch_id': batch.get('_id', ''),
-                    'brew_number': batch.get('batchNo', 0),
-                    'brewer': batch.get('brewer', 'Unknown'),
-                    'status': batch.get('status', 'Unknown'),
-                    'abv': recipe.get('abv', 0),
-                    'og': recipe.get('og', 0),
-                    'fg': recipe.get('fg', 0),
-                    'ibu': recipe.get('ibu', 0)
-                })
-                stats['yearly_brews'][dt.year] += 1
-                stats['monthly_brews'][dt.strftime('%Y-%m')] += 1
+            abv = first_valid_number(batch.get('measuredAbv'), batch.get('abv'), recipe.get('abv'))
+            ibu = first_valid_number(recipe.get('ibu'), allow_zero=True)
+            og = first_valid_number(batch.get('measuredOg'), batch.get('og'), recipe.get('og'))
+            fg = first_valid_number(batch.get('measuredFg'), batch.get('fg'), recipe.get('fg'))
+            color = first_valid_number(recipe.get('color'), recipe.get('estimatedColor'))
+            efficiency = first_valid_number(batch.get('efficiency'), recipe.get('efficiency'))
+            batch_size = first_valid_number(recipe.get('batchSize'))
+
+            if abv is not None:
+                stats['abv_distribution'].append(abv)
+            if ibu is not None:
+                stats['ibu_distribution'].append(ibu)
+            if og is not None:
+                stats['og_distribution'].append(og)
+            if fg is not None:
+                stats['fg_distribution'].append(fg)
+            if color is not None:
+                stats['color_srm'].append(color)
+            if efficiency is not None:
+                stats['efficiency'].append(efficiency)
+            if batch_size is not None:
+                stats['batch_sizes'].append(batch_size)
 
             # Style
-            style = recipe.get('style', {})
-            if style:
-                style_name = style.get('name', 'Unknown')
+            if style_name and style_name != 'Unknown':
                 stats['styles'][style_name] += 1
 
-            # ABV, IBU, OG, FG
-            if 'abv' in batch:
-                stats['abv_distribution'].append(batch['abv'])
-            if 'ibu' in recipe:
-                stats['ibu_distribution'].append(recipe['ibu'])
-            if 'og' in batch:
-                stats['og_distribution'].append(batch['og'])
-            if 'fg' in batch:
-                stats['fg_distribution'].append(batch['fg'])
-            if 'estimatedColor' in recipe:
-                stats['color_srm'].append(recipe['estimatedColor'])
-            if 'efficiency' in batch:
-                stats['efficiency'].append(batch['efficiency'])
-
-            # Batch size
-            if 'batchSize' in recipe:
-                stats['batch_sizes'].append(recipe['batchSize'])
-
             # Boil time
-            equipment = recipe.get('equipment', {})
-            if 'boilTime' in equipment:
-                stats['boil_times'].append(equipment['boilTime'])
+            equipment = recipe.get('equipment') or {}
+            boil_time = recipe.get('boilTime') or equipment.get('boilTime')
+            if boil_time:
+                stats['boil_times'].append(boil_time)
 
             # Grains/Fermentables
-            fermentables = recipe.get('fermentables', [])
-            for ferm in fermentables:
+            for ferm in (recipe.get('fermentables') or []):
                 name = ferm.get('name', 'Unknown')
-                amount = ferm.get('amount', 0)
-                grain_type = ferm.get('type', 'Unknown')
-
+                amount = ferm.get('amount') or 0
                 stats['grains'][name] += 1
                 stats['grain_totals'][name] += amount
 
-            # Hops
-            hops = recipe.get('hops', [])
-            for hop in hops:
+            # Hops (track unique hop varieties per batch for card previews)
+            hop_names_seen: List[str] = []
+            for hop in (recipe.get('hops') or []):
                 name = hop.get('name', 'Unknown')
-                amount = hop.get('amount', 0)
-
+                amount = hop.get('amount') or 0
                 stats['hops'][name] += 1
                 stats['hop_totals'][name] += amount
+                if name not in hop_names_seen:
+                    hop_names_seen.append(name)
 
             # Yeasts
-            yeasts = recipe.get('yeasts', [])
-            for yeast in yeasts:
+            for yeast in (recipe.get('yeasts') or []):
                 name = yeast.get('name', 'Unknown')
                 lab = yeast.get('laboratory', '')
                 product_id = yeast.get('productId', '')
-                yeast_full = f"{lab} {product_id} - {name}" if lab else name
-
+                yeast_full = f"{lab} {product_id} - {name}".strip() if lab else name
                 stats['yeasts'][yeast_full] += 1
 
             # Fermentation temperature
-            fermentation = recipe.get('fermentation', {})
-            if 'steps' in fermentation and len(fermentation['steps']) > 0:
-                primary_temp = fermentation['steps'][0].get('stepTemp')
+            fermentation = recipe.get('fermentation') or {}
+            steps = fermentation.get('steps') or []
+            if steps:
+                primary_temp = steps[0].get('stepTemp')
                 if primary_temp:
                     stats['fermentation_temps'].append(primary_temp)
+
+            # Timeline analysis
+            if brew_date:
+                dt = datetime.fromtimestamp(brew_date / 1000)
+                year_str = str(dt.year)
+                stats['yearly_brews'][year_str] += 1
+                if batch_size is not None:
+                    stats['yearly_volume'][year_str] += batch_size
+                stats['monthly_brews'][dt.strftime('%Y-%m')] += 1
+
+                stats['batch_timeline'].append({
+                    'date': dt.strftime('%Y-%m-%d'),
+                    'name': display_name,
+                    'raw_name': raw_name,
+                    'recipe_name': recipe_name,
+                    'style': style_name,
+                    'batch_id': batch.get('_id', ''),
+                    'brew_number': batch.get('batchNo', 0),
+                    'brewer': brewer,
+                    'status': status,
+                    'abv': round(abv, 2) if abv is not None else 0,
+                    'og': round(og, 4) if og is not None else 0,
+                    'fg': round(fg, 4) if fg is not None else 0,
+                    'ibu': round(ibu, 1) if ibu is not None else 0,
+                    'color': round(color, 1) if color is not None else 0,
+                    'batch_size': round(batch_size, 1) if batch_size is not None else 0,
+                    'top_hops': hop_names_seen[:4],
+                    'has_notes': bool((recipe.get('notes') or '').strip()),
+                })
 
         except Exception as e:
             print(f"Error processing batch {batch.get('name', 'Unknown')}: {e}")
             continue
 
-    # Sort timeline
-    stats['batch_timeline'].sort(key=lambda x: x['date'])
+    # Sort timeline chronologically by date, then brew number
+    stats['batch_timeline'].sort(key=lambda x: (x['date'], x.get('brew_number', 0)))
 
     # Calculate averages
     if stats['abv_distribution']:
-        stats['avg_abv'] = sum(stats['abv_distribution']) / len(stats['abv_distribution'])
-        stats['min_abv'] = min(stats['abv_distribution'])
-        stats['max_abv'] = max(stats['abv_distribution'])
+        stats['avg_abv'] = round(sum(stats['abv_distribution']) / len(stats['abv_distribution']), 2)
+        stats['min_abv'] = round(min(stats['abv_distribution']), 2)
+        stats['max_abv'] = round(max(stats['abv_distribution']), 2)
 
     if stats['ibu_distribution']:
-        stats['avg_ibu'] = sum(stats['ibu_distribution']) / len(stats['ibu_distribution'])
-        stats['min_ibu'] = min(stats['ibu_distribution'])
-        stats['max_ibu'] = max(stats['ibu_distribution'])
+        stats['avg_ibu'] = round(sum(stats['ibu_distribution']) / len(stats['ibu_distribution']), 1)
+        stats['min_ibu'] = round(min(stats['ibu_distribution']), 1)
+        stats['max_ibu'] = round(max(stats['ibu_distribution']), 1)
 
     if stats['batch_sizes']:
-        stats['avg_batch_size'] = sum(stats['batch_sizes']) / len(stats['batch_sizes'])
-
-    if stats['efficiency']:
-        stats['avg_efficiency'] = sum(stats['efficiency']) / len(stats['efficiency'])
-
-    if stats['color_srm']:
-        stats['avg_color'] = sum(stats['color_srm']) / len(stats['color_srm'])
-
-    # Calculate total volume brewed
-    if stats['batch_sizes']:
-        stats['total_volume'] = sum(stats['batch_sizes'])
+        stats['avg_batch_size'] = round(sum(stats['batch_sizes']) / len(stats['batch_sizes']), 1)
+        stats['total_volume'] = round(sum(stats['batch_sizes']), 1)
     else:
         stats['total_volume'] = 0
+
+    if stats['efficiency']:
+        stats['avg_efficiency'] = round(sum(stats['efficiency']) / len(stats['efficiency']), 1)
+
+    if stats['color_srm']:
+        stats['avg_color'] = round(sum(stats['color_srm']) / len(stats['color_srm']), 1)
 
     # Calculate years brewing (from first to last brew)
     if len(stats['batch_timeline']) >= 2:
         first_brew = datetime.strptime(stats['batch_timeline'][0]['date'], '%Y-%m-%d')
         last_brew = datetime.strptime(stats['batch_timeline'][-1]['date'], '%Y-%m-%d')
-        stats['years_brewing'] = (last_brew - first_brew).days / 365.25
+        stats['years_brewing'] = round((last_brew - first_brew).days / 365.25, 2)
     else:
         stats['years_brewing'] = 0
 
     return stats
 
-def generate_markdown_report(stats: Dict[str, Any]) -> str:
-    """Generate comprehensive markdown report"""
-
-    md = "# 🍺 Sklopivo Brewing Statistics\n\n"
-    md += f"## Overview\n\n"
-    md += f"**Total Batches Brewed:** {stats['total_batches']}\n\n"
-
-    # Brewers
-    md += "### 👨‍🍳 Brewers\n\n"
-    for brewer, count in stats['brewers'].most_common():
-        md += f"- **{brewer}**: {count} batches\n"
-    md += "\n"
-
-    # Yearly statistics
-    if stats['yearly_brews']:
-        md += "### 📅 Brewing Timeline\n\n"
-        md += "#### Brews by Year\n\n"
-        for year, count in sorted(stats['yearly_brews'].items()):
-            md += f"- **{year}**: {count} batches\n"
-        md += "\n"
-
-    # Beer statistics
-    md += "## 🍻 Beer Statistics\n\n"
-
-    if 'avg_abv' in stats:
-        md += f"### Alcohol Content (ABV)\n\n"
-        md += f"- **Average ABV**: {stats['avg_abv']:.2f}%\n"
-        md += f"- **Range**: {stats['min_abv']:.2f}% - {stats['max_abv']:.2f}%\n\n"
-
-    if 'avg_ibu' in stats:
-        md += f"### Bitterness (IBU)\n\n"
-        md += f"- **Average IBU**: {stats['avg_ibu']:.1f}\n"
-        md += f"- **Range**: {stats['min_ibu']:.1f} - {stats['max_ibu']:.1f}\n\n"
-
-    if 'avg_batch_size' in stats:
-        md += f"### Batch Size\n\n"
-        md += f"- **Average**: {stats['avg_batch_size']:.1f} liters\n\n"
-
-    if 'avg_efficiency' in stats:
-        md += f"### Brewing Efficiency\n\n"
-        md += f"- **Average Efficiency**: {stats['avg_efficiency']:.1f}%\n\n"
-
-    if 'avg_color' in stats:
-        md += f"### Beer Color\n\n"
-        md += f"- **Average SRM**: {stats['avg_color']:.1f}\n\n"
-
-    # Styles
-    md += "## 🎨 Beer Styles\n\n"
-    for style, count in stats['styles'].most_common():
-        md += f"- **{style}**: {count} batches\n"
-    md += "\n"
-
-    # Grains
-    if stats['grains']:
-        md += "## 🌾 Grains & Fermentables\n\n"
-        md += "### Most Used Grains\n\n"
-        for grain, count in stats['grains'].most_common(15):
-            total_kg = stats['grain_totals'][grain]
-            md += f"- **{grain}**: {count} times ({total_kg:.2f} kg total)\n"
-        md += "\n"
-
-    # Hops
-    if stats['hops']:
-        md += "## 🌿 Hops\n\n"
-        md += "### Most Used Hops\n\n"
-        for hop, count in stats['hops'].most_common(15):
-            total_g = stats['hop_totals'][hop] * 1000  # Convert to grams
-            md += f"- **{hop}**: {count} times ({total_g:.1f} g total)\n"
-        md += "\n"
-
-    # Yeasts
-    if stats['yeasts']:
-        md += "## 🧫 Yeasts\n\n"
-        for yeast, count in stats['yeasts'].most_common():
-            md += f"- **{yeast}**: {count} times\n"
-        md += "\n"
-
-    # Batch timeline
-    if stats['batch_timeline']:
-        md += "## 📆 Brewing History\n\n"
-        for batch_info in stats['batch_timeline']:
-            md += f"- **{batch_info['date']}**: {batch_info['name']} ({batch_info['style']})\n"
-        md += "\n"
-
-    return md
 
 def main():
-    """Main execution"""
-    print("Loading batch data...")
-    batches = load_batch_data('detailed_batches_all.json')
+    """Main execution."""
+    parser = argparse.ArgumentParser(description='Analyze Brewfather batch data for Sklopivo Brews.')
+    parser.add_argument(
+        '--input',
+        default='detailed_batches_all.json',
+        help='Raw Brewfather batches JSON file (default: detailed_batches_all.json)',
+    )
+    parser.add_argument(
+        '--from-stats',
+        dest='from_stats',
+        default=None,
+        help='Re-analyze batches directly from an existing brewing_statistics.json file',
+    )
+    parser.add_argument(
+        '--output',
+        default='brewing_statistics.json',
+        help='Output statistics JSON file (default: brewing_statistics.json)',
+    )
+    args = parser.parse_args()
 
-    print(f"Analyzing {len(batches)} batches...")
+    if args.from_stats:
+        print(f"Loading batch data from existing stats: {args.from_stats}...")
+        batches = load_batches_from_stats(args.from_stats)
+    else:
+        print(f"Loading batch data from {args.input}...")
+        batches = load_batch_data(args.input)
+
+    print(f"Analyzing {len(batches)} raw batches (filtering to Sklopivo non-planning)...")
     stats = analyze_batches(batches)
 
-    # Save stats as JSON for HTML generation
-    # Convert Counter and defaultdict to regular dict for JSON serialization
-    # Also include detailed batch data indexed by batch ID
-    detailed_batches_dict = {batch['_id']: batch for batch in batches}
+    detailed_batches_dict = {
+        batch['_id']: slim_batch(batch)
+        for batch in stats['filtered_batches']
+        if batch.get('_id')
+    }
 
     stats_json = {
         'total_batches': stats['total_batches'],
-        'styles': dict(stats['styles']),
-        'grains': dict(stats['grains']),
-        'hops': dict(stats['hops']),
-        'yeasts': dict(stats['yeasts']),
+        'styles': dict(stats['styles'].most_common()),
+        'grains': dict(stats['grains'].most_common()),
+        'hops': dict(stats['hops'].most_common()),
+        'yeasts': dict(stats['yeasts'].most_common()),
         'brewers': dict(stats['brewers']),
-        'yearly_brews': dict(stats['yearly_brews']),
-        'monthly_brews': dict(stats['monthly_brews']),
+        'yearly_brews': dict(sorted(stats['yearly_brews'].items())),
+        'yearly_volume': {k: round(v, 1) for k, v in sorted(stats['yearly_volume'].items())},
+        'monthly_brews': dict(sorted(stats['monthly_brews'].items())),
         'batch_timeline': stats['batch_timeline'],
-        'grain_totals': dict(stats['grain_totals']),
-        'hop_totals': dict(stats['hop_totals']),
+        'grain_totals': {k: round(v, 3) for k, v in stats['grain_totals'].items()},
+        'hop_totals': {k: round(v, 1) for k, v in stats['hop_totals'].items()},
         'avg_abv': stats.get('avg_abv', 0),
         'min_abv': stats.get('min_abv', 0),
         'max_abv': stats.get('max_abv', 0),
@@ -300,23 +391,25 @@ def main():
         'avg_color': stats.get('avg_color', 0),
         'total_volume': stats.get('total_volume', 0),
         'years_brewing': stats.get('years_brewing', 0),
-        'detailed_batches': detailed_batches_dict
+        'detailed_batches': detailed_batches_dict,
     }
 
-    with open('brewing_statistics.json', 'w') as f:
-        json.dump(stats_json, f, indent=2)
+    with open(args.output, 'w', encoding='utf-8') as f:
+        json.dump(stats_json, f, indent=2, ensure_ascii=False)
 
     print("✅ Analysis complete!")
-    print(f"   - JSON data: brewing_statistics.json")
-
-    # Print summary
-    print(f"\n📊 Summary:")
-    print(f"   Total batches: {stats['total_batches']}")
+    print(f"   - JSON data: {args.output}")
+    print("\n📊 Summary:")
+    print(f"   Total Sklopivo batches: {stats['total_batches']}")
+    print(f"   Timeline entries: {len(stats['batch_timeline'])}")
     print(f"   Unique styles: {len(stats['styles'])}")
     print(f"   Different grains used: {len(stats['grains'])}")
     print(f"   Different hops used: {len(stats['hops'])}")
-    if 'avg_abv' in stats:
-        print(f"   Average ABV: {stats['avg_abv']:.2f}%")
+    print(f"   Average ABV: {stats.get('avg_abv', 0):.2f}%")
+    print(f"   Average IBU: {stats.get('avg_ibu', 0):.1f}")
+    print(f"   Average Color: {stats.get('avg_color', 0):.1f} SRM")
+    print(f"   Average Efficiency: {stats.get('avg_efficiency', 0):.1f}%")
+
 
 if __name__ == "__main__":
     main()
