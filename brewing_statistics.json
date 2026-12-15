@@ -1,14 +1,14 @@
 {
-  "total_batches": 35,
+  "total_batches": 36,
   "styles": {
     "American Pale Ale": 6,
     "Hazy IPA (New England / NEIPA)": 5,
     "Witbier": 3,
+    "American IPA": 3,
     "Bohemian-Style Pilsener": 3,
     "Belgian Tripel": 3,
     "Weissbier": 2,
     "Doppelbock": 2,
-    "American IPA": 2,
     "Baltic Porter": 2,
     "Sweet Mead": 1,
     "American-Style Imperial Stout": 1,
@@ -17,17 +17,17 @@
   },
   "grains": {
     "Pilsner": 21,
-    "Wheat Malt, Pale": 15,
-    "Pale Malt": 12,
+    "Wheat Malt, Pale": 16,
+    "Pale Malt": 13,
     "Oats, Flaked": 9,
     "Munich I": 8,
     "Rice Hulls": 7,
     "Abbey Malt": 7,
     "Caraaroma": 5,
     "Carafa II": 4,
+    "Caramunich I": 4,
     "Crystal T50": 4,
     "Munich II": 3,
-    "Caramunich I": 3,
     "Bohemian Pilsner": 3,
     "Candi Sugar, Clear": 3,
     "Wheat Flaked": 2,
@@ -48,7 +48,7 @@
     "Carapils/Carafoam": 1
   },
   "hops": {
-    "Cascade": 20,
+    "Cascade": 25,
     "Saaz": 16,
     "Galaxy": 13,
     "Centennial": 10,
@@ -88,23 +88,24 @@
     "Kveik Yeastery K.01 - K.01 Voss Kveik": 1,
     "Fermentis S-23 - SafLager West European Lager": 1,
     "Lallemand (LalBrew)  - Voss Kveik": 1,
+    "Fermentis  - Safale American": 1,
     "Lallemand  - Philly Sour": 1,
     "Mangrove Jack's  - M31 Belgian Tripel": 1
   },
   "brewers": {
-    "Sklopivo": 35
+    "Sklopivo": 36
   },
   "yearly_brews": {
     "2023": 6,
     "2024": 13,
     "2025": 10,
-    "2026": 6
+    "2026": 7
   },
   "yearly_volume": {
     "2023": 272.0,
     "2024": 478.0,
     "2025": 354.0,
-    "2026": 246.0
+    "2026": 296.0
   },
   "monthly_brews": {
     "2023-05": 1,
@@ -132,7 +133,8 @@
     "2026-03": 1,
     "2026-05": 1,
     "2026-10": 1,
-    "2026-11": 1
+    "2026-11": 1,
+    "2026-12": 1
   },
   "batch_timeline": [
     {
@@ -868,7 +870,7 @@
       "batch_id": "OcpmeHLpcYBzzKGTntgn5W5ZooQ9SA",
       "brew_number": 54,
       "brewer": "Sklopivo",
-      "status": "Fermenting",
+      "status": "Conditioning",
       "abv": 8.14,
       "og": 1.0739,
       "fg": 1.012,
@@ -890,7 +892,7 @@
       "batch_id": "prHssPtHnHuChRHvJ8AH0OwGjBiCPM",
       "brew_number": 55,
       "brewer": "Sklopivo",
-      "status": "Fermenting",
+      "status": "Conditioning",
       "abv": 4.46,
       "og": 1.0408,
       "fg": 1.007,
@@ -901,6 +903,27 @@
         "Magnum"
       ],
       "has_notes": true
+    },
+    {
+      "date": "2026-12-12",
+      "name": "Cascade IPA",
+      "raw_name": "Cascade IPA",
+      "recipe_name": "Classic Cascade IPA",
+      "style": "American IPA",
+      "batch_id": "nEX43GnJrnUIwjLEoAOnKGlDInoybz",
+      "brew_number": 56,
+      "brewer": "Sklopivo",
+      "status": "Fermenting",
+      "abv": 4.46,
+      "og": 1.0421,
+      "fg": 1.008,
+      "ibu": 34.0,
+      "color": 6.6,
+      "batch_size": 50.0,
+      "top_hops": [
+        "Cascade"
+      ],
+      "has_notes": true
     }
   ],
   "grain_totals": {
@@ -908,15 +931,15 @@
     "Wheat Flaked": 5.6,
     "Oats, Flaked": 12.7,
     "Rice Hulls": 3.0,
-    "Wheat Malt, Pale": 29.38,
+    "Wheat Malt, Pale": 29.83,
     "Honey": 3.5,
     "Munich I": 32.718,
     "Munich II": 1.39,
     "Caraaroma": 1.96,
     "Vienna Malt": 0.92,
     "Carafa II": 1.01,
-    "Pale Malt": 90.93,
-    "Caramunich I": 1.73,
+    "Pale Malt": 99.78,
+    "Caramunich I": 2.18,
     "Crystal DRC": 1.44,
     "Carafa I": 0.76,
     "Melanoidin": 0.81,
@@ -944,7 +967,7 @@
     "Magnum": 210.5,
     "Centennial": 655.0,
     "Chinook": 265.0,
-    "Cascade": 1240.0,
+    "Cascade": 1490.0,
     "Galaxy": 994.6,
     "Mosaic": 575.0,
     "Simcoe": 630.0,
@@ -958,17 +981,17 @@
     "Spalter Select": 100.0,
     "Columbus": 122.8
   },
-  "avg_abv": 6.08,
+  "avg_abv": 6.04,
   "min_abv": 4.07,
   "max_abv": 14.57,
   "avg_ibu": 33.7,
   "min_ibu": 0.0,
   "max_ibu": 126.9,
-  "avg_batch_size": 38.6,
-  "avg_efficiency": 67.1,
-  "avg_color": 8.9,
-  "total_volume": 1350.0,
-  "years_brewing": 3.52,
+  "avg_batch_size": 38.9,
+  "avg_efficiency": 67.2,
+  "avg_color": 8.8,
+  "total_volume": 1400.0,
+  "years_brewing": 3.59,
   "detailed_batches": {
     "5SpZuyZY8EUzK05HWLGgxYQl4t7gzm": {
       "_id": "5SpZuyZY8EUzK05HWLGgxYQl4t7gzm",
@@ -1844,7 +1867,7 @@
       "name": "Doppelbock",
       "displayName": "Doppelbock",
       "batchNo": 54,
-      "status": "Fermenting",
+      "status": "Conditioning",
       "brewer": "Sklopivo",
       "brewDate": 1793314800000,
       "recipe": {
@@ -3860,6 +3883,97 @@
         "notes": "This is a basic recipe for a Pilsner. I've brewed several batches and I'm pretty pleased with the current state.\n\nThe recipe is a SMaSH. As is traditional it only uses Pilsner malt and I married it up to Loral hops. In my experience this hop is a great replacement for noble hops - but you could use noble hops as well.\n\nKey to this recipe is your water treatment. Make sure the salt / chloride balance is okay. If possible use RO water. \n\nI lager this beer in keg for at least 4 weeks (21 days)."
       }
     },
+    "nEX43GnJrnUIwjLEoAOnKGlDInoybz": {
+      "_id": "nEX43GnJrnUIwjLEoAOnKGlDInoybz",
+      "name": "Cascade IPA",
+      "displayName": "Cascade IPA",
+      "batchNo": 56,
+      "status": "Fermenting",
+      "brewer": "Sklopivo",
+      "brewDate": 1797116400000,
+      "recipe": {
+        "name": "Classic Cascade IPA",
+        "style": {
+          "name": "American IPA",
+          "category": "IPA"
+        },
+        "abv": 4.46,
+        "ibu": 34,
+        "og": 1.042091139,
+        "fg": 1.008,
+        "color": 6.6,
+        "efficiency": 68.4,
+        "batchSize": 50,
+        "boilTime": 60,
+        "equipment": {
+          "boilTime": 60
+        },
+        "fermentables": [
+          {
+            "name": "Pale Malt",
+            "amount": 8.85,
+            "type": "Grain"
+          },
+          {
+            "name": "Caramunich I",
+            "amount": 0.45,
+            "type": "Grain"
+          },
+          {
+            "name": "Wheat Malt, Pale",
+            "amount": 0.45,
+            "type": "Grain"
+          }
+        ],
+        "hops": [
+          {
+            "name": "Cascade",
+            "amount": 50,
+            "use": "Boil",
+            "time": 60,
+            "timeUnit": "min"
+          },
+          {
+            "name": "Cascade",
+            "amount": 20,
+            "use": "Boil",
+            "time": 15,
+            "timeUnit": "min"
+          },
+          {
+            "name": "Cascade",
+            "amount": 20,
+            "use": "Boil",
+            "time": 5,
+            "timeUnit": "min"
+          },
+          {
+            "name": "Cascade",
+            "amount": 60,
+            "use": "Aroma",
+            "time": 20,
+            "timeUnit": "min"
+          },
+          {
+            "name": "Cascade",
+            "amount": 100,
+            "use": "Dry Hop",
+            "time": 3,
+            "timeUnit": "min"
+          }
+        ],
+        "yeasts": [
+          {
+            "name": "Safale American",
+            "laboratory": "Fermentis",
+            "productId": "",
+            "attenuation": 81
+          }
+        ],
+        "miscs": [],
+        "notes": "Batch #56. Easy-drinking classic American IPA. Target: OG 1.042, FG 1.008, 4.5% ABV, approximately 30-35 IBU. Mash at 66 C for 60 minutes with approximately 34.7 L strike water. Sparge with approximately 31.4 L to 56.5 L pre-boil. Boil for 60 minutes. Hop stand: 60 g Cascade at 80 C for 20 minutes. Ferment with US-05 at 19 C, allowing a rise to 20-21 C near completion. Dry hop with 100 g Cascade near the end of fermentation for 3 days; minimize oxygen exposure. Cold crash and carbonate to approximately 2.4 volumes CO2. Requires 3 US-05 sachets; inventory showed zero at recipe creation."
+      }
+    },
     "oYopoNV1qYDzEqQzBcK2eOsAJ2WCb9": {
       "_id": "oYopoNV1qYDzEqQzBcK2eOsAJ2WCb9",
       "name": "Tripel",
@@ -3957,7 +4071,7 @@
       "name": "Sour",
       "displayName": "Sour",
       "batchNo": 55,
-      "status": "Fermenting",
+      "status": "Conditioning",
       "brewer": "Sklopivo",
       "brewDate": 1794956400000,
       "recipe": {
