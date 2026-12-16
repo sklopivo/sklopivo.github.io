@@ -37,10 +37,11 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
 
-    <!-- Fonts -->
+    <!-- Fonts (async preload to avoid render-blocking FCP) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&family=Varela+Round&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&family=Varela+Round&display=swap" rel="stylesheet"></noscript>
 
     <!-- Structured Data (synced by generate_seo.py) -->
     <!-- SEO:JSONLD:START -->
@@ -194,7 +195,7 @@
             --accent: #00f0ff;
             --text-primary: #eef0f4;
             --text-secondary: #a7adb8;
-            --text-muted: #6f7684;
+            --text-muted: #8b92a1;
             --radius-sm: 6px;
             --radius-md: 10px;
             --radius-lg: 14px;
@@ -294,9 +295,11 @@
         }
 
         .nav-status-pill {
-            display: none;
+            display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 0.5rem;
+            min-width: 132px;
             padding: 0.35rem 0.8rem;
             border-radius: 999px;
             background: var(--secondary-soft);
@@ -307,11 +310,16 @@
             font-weight: 600;
             text-decoration: none;
             white-space: nowrap;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .nav-status-pill.visible {
-            display: inline-flex;
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
         }
 
         .nav-status-pill:hover {
@@ -388,7 +396,7 @@
 
         .hero-ribbon {
             display: grid;
-            grid-template-columns: repeat(4, minmax(96px, auto));
+            grid-template-columns: repeat(4, 122px);
             gap: 0.75rem;
         }
 
@@ -396,8 +404,8 @@
             background: var(--surface);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
-            padding: 0.7rem 1rem;
-            min-width: 105px;
+            padding: 0.7rem 0.9rem;
+            min-width: 0;
         }
 
         .ribbon-value {
@@ -406,6 +414,7 @@
             font-weight: 700;
             color: var(--primary);
             line-height: 1.2;
+            white-space: nowrap;
         }
 
         .ribbon-label {
@@ -568,6 +577,10 @@
         }
 
         /* Latest Brews: Featured Spotlight Card */
+        #latestSpotlight {
+            min-height: 224px;
+        }
+
         .spotlight-card {
             position: relative;
             background: linear-gradient(135deg, var(--surface-elevated) 0%, var(--surface) 100%);
@@ -726,6 +739,7 @@
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 1rem;
+            min-height: 210px;
         }
 
         .brew-card {
@@ -1014,6 +1028,7 @@
         }
 
         .archive-row {
+            position: relative;
             display: grid;
             grid-template-columns: auto minmax(0, 1.5fr) auto auto;
             align-items: center;
@@ -1427,6 +1442,28 @@
         .brew-title-link {
             text-decoration: none;
             color: inherit;
+            display: inline-flex;
+            align-items: center;
+            min-width: 28px;
+            min-height: 28px;
+        }
+
+        .brew-title-link::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .brew-title-link:focus-visible {
+            outline: none;
+        }
+
+        .spotlight-card:has(.brew-title-link:focus-visible),
+        .brew-card:has(.brew-title-link:focus-visible),
+        .archive-row:has(.brew-title-link:focus-visible) {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
         }
 
         .brew-title-link:hover {
@@ -1435,11 +1472,12 @@
 
         footer a {
             color: var(--primary);
-            text-decoration: none;
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
         footer a:hover {
-            text-decoration: underline;
+            color: var(--text-primary);
         }
 
         .modal-close {
@@ -2455,7 +2493,7 @@
                 : '';
 
             spotlightWrap.innerHTML = `
-                <article class="spotlight-card" role="button" tabindex="0"
+                <article class="spotlight-card"
                     style="--beer-color: ${featColor}; --beer-glow: ${featGlow};"
                     data-batch-id="${escapeHtml(featured.batch_id)}">
                     <div class="spotlight-left">
@@ -2513,8 +2551,6 @@
 
                 const card = document.createElement('article');
                 card.className = 'brew-card';
-                card.setAttribute('role', 'button');
-                card.setAttribute('tabindex', '0');
                 card.style.setProperty('--beer-color', beerColor);
                 card.innerHTML = `
                     <div class="brew-card-top">
@@ -2720,8 +2756,6 @@
 
                     const row = document.createElement('div');
                     row.className = 'archive-row';
-                    row.setAttribute('role', 'button');
-                    row.setAttribute('tabindex', '0');
                     row.innerHTML = `
                         <div class="archive-lead">
                             <span class="srm-swatch" style="background: ${beerColor};" title="${batch.color ? batch.color.toFixed(1) + ' SRM' : ''}"></span>
