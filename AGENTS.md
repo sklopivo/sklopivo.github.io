@@ -4,9 +4,9 @@ Quick orientation guide for coding agents working on this repository.
 
 ## 1. Project Overview & Hosting
 
-- **What it is**: Static craft-brewing showcase, live fermentation log, recipe viewer, and analytics dashboard for **Sklopivo** (`https://sklopivo.github.io/`), powered by the Brewfather v2 API.
-- **Hosting**: GitHub Pages serving directly from the `master` branch root (`/`).
-- **Stack**: Zero build step — single-file vanilla HTML/CSS/JS (`index.html`), Chart.js 4.4.1 (CDN), Google Fonts (`Space Grotesk`, `Varela Round`, `JetBrains Mono`), and a Python 3 data-analysis script (`analyze_brewing_data.py`).
+- **What it is**: Static craft-brewing showcase, live fermentation log, recipe viewer, and analytics dashboard for **Sklopivo** (`https://sklopivo.beer/`), powered by the Brewfather v2 API.
+- **Hosting**: GitHub Pages serving directly from the `master` branch root (`/`) on custom domain `sklopivo.beer` (via `CNAME`).
+- **Stack**: Zero build step — single-file vanilla HTML/CSS/JS (`index.html`), Chart.js 4.4.1 (CDN, deferred), Google Fonts (`Space Grotesk`, `Varela Round`, `JetBrains Mono`), and stdlib Python 3 scripts (`analyze_brewing_data.py` and `generate_seo.py`).
 - **Git sync gotcha**: GitHub Actions automatically commits updated `brewing_statistics.json` directly to `origin/master` every Sunday. **Always run `git pull --ff-only origin master` before editing** to avoid merge conflicts.
 
 ## 2. File Map
@@ -16,9 +16,12 @@ Quick orientation guide for coding agents working on this repository.
 | `index.html` | Yes | Complete single-page frontend (CSS, HTML, JS). |
 | `brewing_statistics.json` | Yes | Generated stats + slimmed per-batch details consumed by `index.html` (~100 KB). |
 | `batch_media.json` | Yes | Manual map of `BATCH_ID -> { instagram: [...], images: [...] }` for the modal gallery. |
-| `analyze_brewing_data.py` | Yes | Transforms Brewfather batches into `brewing_statistics.json`. |
-| `refresh_stats.sh` | Yes | Fetches Brewfather API v2 batches (`detailed_batches_all.json`) and invokes `analyze_brewing_data.py`. |
-| `.github/workflows/refresh-stats.yml` | Yes | Weekly (Sun 00:00 UTC) + manual GitHub Actions workflow that runs `refresh_stats.sh` and pushes `brewing_statistics.json` to `master`. |
+| `analyze_brewing_data.py` | Yes | Transforms Brewfather batches into `brewing_statistics.json` (including deterministic URL slugs). |
+| `generate_seo.py` | Yes | Generates static `brews/<slug>/index.html` recipe pages (with `Recipe` + `BreadcrumbList` JSON-LD), `sitemap.xml`, and syncs homepage JSON-LD + `<noscript>` catalog in `index.html`. |
+| `brews/<slug>/index.html` | Yes | Auto-generated standalone, crawlable recipe pages for every Sklopivo batch. |
+| `robots.txt`, `sitemap.xml`, `site.webmanifest`, `og-image.png`, `CNAME` | Yes | SEO crawl rules, XML sitemap, PWA manifest, 1200×630 Open Graph preview card, and GitHub Pages custom domain (`sklopivo.beer`). |
+| `refresh_stats.sh` | Yes | Fetches Brewfather API v2 batches (`detailed_batches_all.json`) and invokes `analyze_brewing_data.py` + `generate_seo.py`. |
+| `.github/workflows/refresh-stats.yml` | Yes | Weekly (Sun 00:00 UTC) + manual GitHub Actions workflow that runs `refresh_stats.sh` and pushes updated stats + SEO files to `master`. |
 | `sklopivo_logo.png`, `favicon*`, `apple-touch-icon.png` | Yes | Brand logo and browser/iOS icons. |
 | `README.md`, `MEDIA_GUIDE.md` | Yes | Human docs and instructions for adding Instagram/photo media. |
 | `.env`, `detailed_batches_all.json` | **No (gitignored)** | Local Brewfather API credentials and raw API dump. **Never commit either.** |
@@ -81,8 +84,9 @@ git pull --ff-only origin master
 python3 -m http.server 8000
 # Open http://localhost:8000/
 
-# 3. Re-run analysis locally from existing brewing_statistics.json (no API call needed)
+# 3. Re-run analysis + static SEO generation locally (no API call needed)
 python3 analyze_brewing_data.py --from-stats brewing_statistics.json
+python3 generate_seo.py
 
 # 4. Full refresh from Brewfather API (requires .env with BREWFATHER_USER_ID & BREWFATHER_API_KEY)
 export $(cat .env | xargs) && ./refresh_stats.sh

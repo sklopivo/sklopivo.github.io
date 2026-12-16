@@ -3,24 +3,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sklopivo Brews — Craft Brewing Log & Analytics</title>
-    <meta name="description" content="Sklopivo small-batch craft brewing log, latest fermentations, recipes, and brewing analytics powered by Brewfather.">
+    <title>Sklopivo Brews — Craft Brewing Log, Beer Recipes &amp; Analytics</title>
+    <meta name="description" content="Sklopivo craft homebrewing log from Zagreb, Croatia. Explore small-batch beer recipes, live fermentations, Brewfather stats, IPAs, Tripels, Stouts &amp; more.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#08080a">
+    <link rel="canonical" href="https://sklopivo.beer/">
 
-    <!-- Favicons -->
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sklopivo Brews">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Sklopivo Brews — Craft Brewing Log, Beer Recipes &amp; Analytics">
+    <meta property="og:description" content="Small-batch craft beer recipes, live fermentations, Brewfather stats &amp; brew gallery from Zagreb, Croatia.">
+    <meta property="og:url" content="https://sklopivo.beer/">
+    <meta property="og:image" content="https://sklopivo.beer/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sklopivo Brews — Small-batch craft brewing log and beer recipes from Zagreb, Croatia">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sklopivo Brews — Craft Brewing Log, Beer Recipes &amp; Analytics">
+    <meta name="twitter:description" content="Small-batch craft beer recipes, live fermentations, Brewfather stats &amp; brew gallery from Zagreb, Croatia.">
+    <meta name="twitter:image" content="https://sklopivo.beer/og-image.png">
+    <meta name="twitter:image:alt" content="Sklopivo Brews — Small-batch craft brewing log and beer recipes from Zagreb, Croatia">
+
+    <!-- Favicons & Manifest -->
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="favicon-512x512.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
 
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Structured Data (synced by generate_seo.py) -->
+    <!-- SEO:JSONLD:START -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sklopivo.beer/#organization",
+      "name": "Sklopivo",
+      "alternateName": "Sklopivo Brews",
+      "url": "https://sklopivo.beer/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sklopivo.beer/favicon-512x512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://www.instagram.com/sklopivo/"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Zagreb",
+        "addressCountry": "HR"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sklopivo.beer/#website",
+      "name": "Sklopivo Brews",
+      "url": "https://sklopivo.beer/",
+      "description": "Sklopivo craft homebrewing log from Zagreb, Croatia — 36 small-batch beer recipes (1400 L brewed), live fermentations, and Brewfather analytics.",
+      "inLanguage": [
+        "en",
+        "hr"
+      ],
+      "publisher": {
+        "@id": "https://sklopivo.beer/#organization"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://sklopivo.beer/#latest-brews",
+      "name": "Sklopivo Latest Craft Beer Recipes",
+      "numberOfItems": 12,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "#56 Cascade IPA (American IPA)",
+          "url": "https://sklopivo.beer/brews/56-cascade-ipa/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "#55 Sour (Specialty Fruit Beer)",
+          "url": "https://sklopivo.beer/brews/55-sour/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "#54 Doppelbock (Doppelbock)",
+          "url": "https://sklopivo.beer/brews/54-doppelbock/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "#53 Wit (Witbier)",
+          "url": "https://sklopivo.beer/brews/53-wit/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "#52 C3 (Hazy IPA (New England / NEIPA))",
+          "url": "https://sklopivo.beer/brews/52-c3/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "#51 Tripel / Sour (Belgian Tripel)",
+          "url": "https://sklopivo.beer/brews/51-tripel-sour/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "#50 NEIPA (Hazy IPA (New England / NEIPA))",
+          "url": "https://sklopivo.beer/brews/50-neipa/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "#49 Rasputin Russian Imperial Stout (American-Style Imperial Stout)",
+          "url": "https://sklopivo.beer/brews/49-rasputin-russian-imperial-stout/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "#48 Bohemian Pilsner (Bohemian-Style Pilsener)",
+          "url": "https://sklopivo.beer/brews/48-bohemian-pilsner/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "#47 NEIPA 2 (Hazy IPA (New England / NEIPA))",
+          "url": "https://sklopivo.beer/brews/47-neipa-2/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "#46 Sklopivo APA (American Pale Ale)",
+          "url": "https://sklopivo.beer/brews/46-sklopivo-apa/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "#45 Cascade Weizen (Craft Beer)",
+          "url": "https://sklopivo.beer/brews/45-cascade-weizen/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <!-- SEO:JSONLD:END -->
+
+    <!-- Chart.js (deferred to avoid render-blocking FCP) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 
     <style>
         * {
@@ -1254,6 +1403,45 @@
             stroke-linejoin: round;
         }
 
+        .modal-page-btn {
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 0.45rem 0.78rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            white-space: nowrap;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .modal-page-btn:hover {
+            border-color: var(--border-strong);
+            color: var(--primary);
+        }
+
+        .brew-title-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .brew-title-link:hover {
+            color: var(--primary);
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
         .modal-close {
             width: 36px;
             height: 36px;
@@ -1572,7 +1760,7 @@
     <nav class="top-nav" aria-label="Primary">
         <div class="top-nav-inner">
             <a href="#top" class="nav-brand">
-                <img src="sklopivo_logo.png" alt="Sklopivo Logo">
+                <img src="sklopivo_logo.png" alt="Sklopivo Logo" width="32" height="32">
                 <span>Sklopivo</span>
             </a>
 
@@ -1594,7 +1782,7 @@
     <header class="hero" id="top">
         <div class="hero-inner">
             <div class="hero-brand">
-                <img src="sklopivo_logo.png" alt="Sklopivo Logo" class="hero-logo">
+                <img src="sklopivo_logo.png" alt="Sklopivo Logo" class="hero-logo" width="64" height="64" fetchpriority="high">
                 <div>
                     <h1 class="hero-title">Sklopivo Brews</h1>
                     <p class="hero-tagline">Small-batch craft brewing log, live fermentations &amp; recipe archive</p>
@@ -1627,6 +1815,53 @@
         <div class="error-banner" id="errorBanner" role="alert">
             Could not load brewing statistics data. Please refresh the page or check that <code>brewing_statistics.json</code> is available.
         </div>
+
+        <!-- SEO:NOSCRIPT:START -->
+        <noscript>
+            <section class="section" aria-label="Complete Sklopivo Beer Recipe Directory">
+                <h2 class="section-title">Sklopivo Beer Recipes (36 Batches &middot; 1400 L &middot; 13 Styles)</h2>
+                <p style="color:#a7adb8;margin:0.5rem 0 1rem;">JavaScript is disabled. Browse all small-batch craft beer recipes brewed by Sklopivo in Zagreb, Croatia:</p>
+                <ul style="list-style:none;display:grid;gap:0.45rem;padding:0;">
+                    <li><a href="brews/56-cascade-ipa/">#56 Cascade IPA</a> — American IPA · 4.5% ABV · 34 IBU · 2026-12-13</li>
+                    <li><a href="brews/55-sour/">#55 Sour</a> — Specialty Fruit Beer · 4.5% ABV · 9 IBU · 2026-11-18</li>
+                    <li><a href="brews/54-doppelbock/">#54 Doppelbock</a> — Doppelbock · 8.1% ABV · 18 IBU · 2026-10-30</li>
+                    <li><a href="brews/53-wit/">#53 Wit</a> — Witbier · 5.4% ABV · 14 IBU · 2026-05-05</li>
+                    <li><a href="brews/52-c3/">#52 C3</a> — Hazy IPA (New England / NEIPA) · 5.2% ABV · 37 IBU · 2026-03-22</li>
+                    <li><a href="brews/51-tripel-sour/">#51 Tripel / Sour</a> — Belgian Tripel · 7.1% ABV · 27 IBU · 2026-02-14</li>
+                    <li><a href="brews/50-neipa/">#50 NEIPA</a> — Hazy IPA (New England / NEIPA) · 5.2% ABV · 37 IBU · 2026-01-10</li>
+                    <li><a href="brews/49-rasputin-russian-imperial-stout/">#49 Rasputin Russian Imperial Stout</a> — American-Style Imperial Stout · 9.2% ABV · 72 IBU · 2025-10-22</li>
+                    <li><a href="brews/48-bohemian-pilsner/">#48 Bohemian Pilsner</a> — Bohemian-Style Pilsener · 5.0% ABV · 28 IBU · 2025-09-11</li>
+                    <li><a href="brews/47-neipa-2/">#47 NEIPA 2</a> — Hazy IPA (New England / NEIPA) · 6.0% ABV · 45 IBU · 2025-07-24</li>
+                    <li><a href="brews/46-sklopivo-apa/">#46 Sklopivo APA</a> — American Pale Ale · 6.0% ABV · 48 IBU · 2025-06-10</li>
+                    <li><a href="brews/45-cascade-weizen/">#45 Cascade Weizen</a> — Craft Beer · 5.5% ABV · 50 IBU · 2025-04-25</li>
+                    <li><a href="brews/45-tripel/">#45 Tripel</a> — Belgian Tripel · 8.9% ABV · 30 IBU · 2025-04-25</li>
+                    <li><a href="brews/44-weizen/">#44 Weizen</a> — Weissbier · 5.6% ABV · 10 IBU · 2025-04-11</li>
+                    <li><a href="brews/43-bohemian-pilsner/">#43 Bohemian Pilsner</a> — Bohemian-Style Pilsener · 5.4% ABV · 30 IBU · 2025-02-23</li>
+                    <li><a href="brews/1-bohemian-pilsner-small-batch/">#1 Bohemian Pilsner small batch</a> — Bohemian-Style Pilsener · 5.4% ABV · 29 IBU · 2025-02-16</li>
+                    <li><a href="brews/42-neipa/">#42 NEIPA</a> — Hazy IPA (New England / NEIPA) · 4.7% ABV · 47 IBU · 2025-01-31</li>
+                    <li><a href="brews/41-raspberry-sour-ipa/">#41 Raspberry Sour IPA</a> — American Pale Ale · 4.7% ABV · 37 IBU · 2024-12-29</li>
+                    <li><a href="brews/41-smash-wolf/">#41 Smash Wolf</a> — American Pale Ale · 5.0% ABV · 37 IBU · 2024-12-28</li>
+                    <li><a href="brews/40-christmas-doppelbock/">#40 Christmas Doppelbock</a> — Doppelbock · 8.1% ABV · 21 IBU · 2024-11-22</li>
+                    <li><a href="brews/39-smash-mosaic/">#39 Smash Mosaic</a> — American Pale Ale · 4.5% ABV · 37 IBU · 2024-11-08</li>
+                    <li><a href="brews/39-smash-galaxy/">#39 Smash Galaxy</a> — American Pale Ale · 4.5% ABV · 38 IBU · 2024-11-08</li>
+                    <li><a href="brews/38-pokorny-apa/">#38 Pokorny APA</a> — American Pale Ale · 5.0% ABV · 36 IBU · 2024-08-29</li>
+                    <li><a href="brews/37-sklopivo-terapija-voss/">#37 Sklopivo Terapija - Voss</a> — American IPA · 4.1% ABV · 127 IBU · 2024-07-23</li>
+                    <li><a href="brews/36-mead/">#36 Mead</a> — Sweet Mead · 14.6% ABV · 2024-05-24</li>
+                    <li><a href="brews/36-sklopivo-smash-pils/">#36 Sklopivo Smash Pils</a> — Craft Beer · 5.0% ABV · 22 IBU · 2024-05-24</li>
+                    <li><a href="brews/35-smadh-ipa/">#35 Smadh IPA</a> — American IPA · 4.9% ABV · 48 IBU · 2024-05-03</li>
+                    <li><a href="brews/34-porter/">#34 Porter</a> — Baltic Porter · 8.4% ABV · 23 IBU · 2024-03-22</li>
+                    <li><a href="brews/33-sklopivo-tripel/">#33 Sklopivo Tripel</a> — Belgian Tripel · 8.9% ABV · 30 IBU · 2024-03-01</li>
+                    <li><a href="brews/32-sklopivo-neipa/">#32 Sklopivo NEIPA</a> — Hazy IPA (New England / NEIPA) · 4.6% ABV · 45 IBU · 2024-01-27</li>
+                    <li><a href="brews/31-gemist-ipa/">#31 Gemist IPA</a> — Craft Beer · 5.2% ABV · 42 IBU · 2023-12-27</li>
+                    <li><a href="brews/30-batlic-porter/">#30 Batlic Porter</a> — Baltic Porter · 8.4% ABV · 24 IBU · 2023-11-24</li>
+                    <li><a href="brews/29-sklopivo-pils/">#29 Sklopivo Pils</a> — German Pils · 5.0% ABV · 38 IBU · 2023-11-03</li>
+                    <li><a href="brews/28-sklopivo-weizen/">#28 Sklopivo Weizen</a> — Weissbier · 5.0% ABV · 13 IBU · 2023-09-22</li>
+                    <li><a href="brews/27-sklopivo-wit/">#27 Sklopivo Wit</a> — Witbier · 5.0% ABV · 16 IBU · 2023-06-05</li>
+                    <li><a href="brews/26-sklopivo-wit/">#26 Sklopivo Wit</a> — Witbier · 4.7% ABV · 16 IBU · 2023-05-13</li>
+                </ul>
+            </section>
+        </noscript>
+        <!-- SEO:NOSCRIPT:END -->
 
         <!-- 1. Latest Brews (Featured Spotlight + Recent Row) -->
         <section class="section" id="latest">
@@ -1757,7 +1992,7 @@
                         <h3 class="chart-card-title">Beer Styles Distribution</h3>
                     </div>
                     <div class="chart-wrapper" id="stylesChartWrap">
-                        <canvas id="stylesChart"></canvas>
+                        <canvas id="stylesChart" role="img" aria-label="Horizontal bar chart of Sklopivo beer styles distribution"></canvas>
                     </div>
                 </div>
 
@@ -1770,7 +2005,7 @@
                         </div>
                     </div>
                     <div class="chart-wrapper">
-                        <canvas id="cadenceChart"></canvas>
+                        <canvas id="cadenceChart" role="img" aria-label="Chart of Sklopivo brewing cadence by year and month"></canvas>
                     </div>
                 </div>
             </div>
@@ -1842,6 +2077,7 @@
                 </div>
 
                 <div class="modal-actions">
+                    <a id="modalFullPageLink" class="modal-page-btn" href="#" title="Open standalone recipe page">Full Page &#8599;</a>
                     <button type="button" class="modal-share-btn" onclick="shareBatch()" title="Copy link to share">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="18" cy="5" r="3"/>
@@ -1896,12 +2132,14 @@
 
     <!-- Footer -->
     <footer>
-        <p>Crafted with passion by Sklopivo &middot; Data synced weekly from Brewfather API</p>
+        <p>Crafted with passion by Sklopivo in Zagreb, Croatia &middot; Data synced weekly from Brewfather API &middot; <a href="https://www.instagram.com/sklopivo/" target="_blank" rel="me noopener noreferrer">@sklopivo on Instagram</a></p>
         <p class="quote">"Good people drink good beer." — Hunter S. Thompson</p>
     </footer>
 
     <script>
         // Application state
+        const DEFAULT_DOC_TITLE = document.title;
+        let currentModalBatch = null;
         let appStatsData = null;
         let batchesDetailData = {};
         let batchMediaData = {};
@@ -1969,6 +2207,38 @@
             return cleanRaw;
         }
 
+        function slugifyText(value) {
+            return String(value || '')
+                .replace(/đ/g, 'd')
+                .replace(/Đ/g, 'D')
+                .normalize('NFKD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '') || 'brew';
+        }
+
+        function getBatchSlug(batch, fallbackTimeline = null) {
+            if (batch && batch.slug) return batch.slug;
+            if (fallbackTimeline && fallbackTimeline.slug) return fallbackTimeline.slug;
+            const brewNo = (batch && (batch.batchNo ?? batch.brew_number)) || 0;
+            const name = (batch && (batch.displayName || batch.name)) || 'brew';
+            const nameSlug = slugifyText(name);
+            return brewNo ? `${brewNo}-${nameSlug}` : nameSlug;
+        }
+
+        function ensureChartReady(callback) {
+            if (typeof Chart !== 'undefined') {
+                callback();
+                return;
+            }
+            window.addEventListener('load', () => {
+                if (typeof Chart !== 'undefined') {
+                    callback();
+                }
+            }, { once: true });
+        }
+
         function hasBatchMedia(batchId) {
             const media = batchMediaData[batchId];
             if (!media) return false;
@@ -2012,9 +2282,11 @@
                 const fg = detail.measuredFg ?? b.fg ?? recipe.fg ?? 0;
                 const color = b.color || recipe.color || recipe.estimatedColor || 0;
                 const batchSize = b.batch_size || recipe.batchSize || 0;
+                const slug = b.slug || detail.slug || getBatchSlug({ brew_number: b.brew_number, displayName });
 
                 return {
                     ...b,
+                    slug,
                     displayName,
                     recipeName,
                     showRecipeSub: Boolean(recipeName && recipeName.toLowerCase() !== displayName.toLowerCase()),
@@ -2067,7 +2339,7 @@
             renderLatestBrews();
             setupArchiveControls(statsData);
             renderArchive();
-            initializeCharts(statsData);
+            ensureChartReady(() => initializeCharts(statsData));
             populateIngredients(statsData);
             checkUrlHash();
         })
@@ -2193,7 +2465,7 @@
                             <span class="batch-date">${escapeHtml(formatDateReadable(featured.date))}</span>
                             ${featMediaBadge}
                         </div>
-                        <h3 class="spotlight-title">${escapeHtml(featured.displayName)}</h3>
+                        <h3 class="spotlight-title"><a class="brew-title-link" href="brews/${escapeHtml(featured.slug)}/">${escapeHtml(featured.displayName)}</a></h3>
                         ${featured.showRecipeSub ? `<p class="spotlight-recipe-sub">${escapeHtml(featured.recipeName)}</p>` : ''}
                         <div class="spotlight-tags">
                             <span class="badge badge-style">${escapeHtml(featured.style || 'Unknown Style')}</span>
@@ -2254,7 +2526,7 @@
                         ${mediaBadge}
                     </div>
                     <div>
-                        <h3 class="brew-card-title">${escapeHtml(batch.displayName)}</h3>
+                        <h3 class="brew-card-title"><a class="brew-title-link" href="brews/${escapeHtml(batch.slug)}/">${escapeHtml(batch.displayName)}</a></h3>
                         ${batch.showRecipeSub ? `<div class="brew-card-sub">${escapeHtml(batch.recipeName)}</div>` : ''}
                     </div>
                     <div class="brew-card-style">${escapeHtml(batch.style || 'Unknown Style')}</div>
@@ -2274,7 +2546,17 @@
 
         function bindCardActivation(el, batchId) {
             if (!el) return;
-            el.addEventListener('click', () => openBatchModal(batchId));
+            el.addEventListener('click', e => {
+                // Let Cmd/Ctrl/Shift/middle-click open the standalone /brews/<slug>/ page in a new tab
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                    return;
+                }
+                const link = e.target.closest('a.brew-title-link');
+                if (link) {
+                    e.preventDefault();
+                }
+                openBatchModal(batchId);
+            });
             el.addEventListener('keydown', e => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
@@ -2447,7 +2729,7 @@
                         </div>
                         <div class="archive-main">
                             <div class="archive-name-line">
-                                <span class="archive-name">${escapeHtml(batch.displayName)}</span>
+                                <a class="archive-name brew-title-link" href="brews/${escapeHtml(batch.slug)}/">${escapeHtml(batch.displayName)}</a>
                                 ${batch.showRecipeSub ? `<span class="archive-recipe-hint">(${escapeHtml(batch.recipeName)})</span>` : ''}
                                 ${isFermenting ? renderStatusBadge(batch.status) : ''}
                                 ${hasMedia ? renderMediaBadge() : ''}
@@ -2775,6 +3057,15 @@
             const styleName = (recipe.style && recipe.style.name) || 'Unknown Style';
             const recipeName = (recipe.name || '').trim();
             const displayName = batch.displayName || resolveDisplayName(batch.name, recipeName);
+            const timelineMatch = normalizedBatches.find(b => b.batch_id === batchId);
+            const slug = getBatchSlug(batch, timelineMatch);
+            currentModalBatch = { batchId, slug };
+            document.title = `${displayName} (#${batch.batchNo || 0}) — Sklopivo Brews`;
+
+            const fullPageLink = document.getElementById('modalFullPageLink');
+            if (fullPageLink) {
+                fullPageLink.href = `brews/${slug}/`;
+            }
             const brewDateStr = batch.brewDate
                 ? new Date(batch.brewDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
                 : 'Unknown Date';
@@ -2995,6 +3286,8 @@
             const modal = document.getElementById('batchModal');
             modal.classList.remove('active');
             document.body.style.overflow = '';
+            document.title = DEFAULT_DOC_TITLE;
+            currentModalBatch = null;
 
             if (clearHash && window.location.hash.startsWith('#batch/')) {
                 history.pushState(null, '', window.location.pathname + window.location.search);
@@ -3002,7 +3295,9 @@
         }
 
         function shareBatch() {
-            const url = window.location.href;
+            const url = currentModalBatch && currentModalBatch.slug
+                ? new URL(`brews/${currentModalBatch.slug}/`, window.location.href).href
+                : window.location.href;
             navigator.clipboard.writeText(url).then(() => {
                 const tooltip = document.getElementById('shareTooltip');
                 tooltip.classList.add('show');

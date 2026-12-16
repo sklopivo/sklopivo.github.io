@@ -114,8 +114,7 @@
     "2023-11": 2,
     "2023-12": 1,
     "2024-01": 1,
-    "2024-02": 1,
-    "2024-03": 1,
+    "2024-03": 2,
     "2024-05": 3,
     "2024-07": 1,
     "2024-08": 1,
@@ -138,7 +137,7 @@
   },
   "batch_timeline": [
     {
-      "date": "2023-05-12",
+      "date": "2023-05-13",
       "name": "Sklopivo Wit",
       "raw_name": "Sklopivo Wit",
       "recipe_name": "Belgian Wit - flaked",
@@ -156,10 +155,11 @@
       "top_hops": [
         "Saaz"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "26-sklopivo-wit"
     },
     {
-      "date": "2023-06-04",
+      "date": "2023-06-05",
       "name": "Sklopivo Wit",
       "raw_name": "Sklopivo Wit",
       "recipe_name": "Belgian Wit",
@@ -177,7 +177,8 @@
       "top_hops": [
         "Tettnang"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "27-sklopivo-wit"
     },
     {
       "date": "2023-09-22",
@@ -198,10 +199,11 @@
       "top_hops": [
         "Hallertauer Mittelfrueh"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "28-sklopivo-weizen"
     },
     {
-      "date": "2023-11-02",
+      "date": "2023-11-03",
       "name": "Sklopivo Pils",
       "raw_name": "Sklopivo Pils",
       "recipe_name": "Pilsner",
@@ -220,10 +222,11 @@
         "Spalter Select",
         "Columbus"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "29-sklopivo-pils"
     },
     {
-      "date": "2023-11-23",
+      "date": "2023-11-24",
       "name": "Batlic Porter",
       "raw_name": "Batlic Porter",
       "recipe_name": "Baltic Porter edited by Dominik",
@@ -241,10 +244,11 @@
       "top_hops": [
         "Hallertauer Mittelfrueh"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "30-batlic-porter"
     },
     {
-      "date": "2023-12-26",
+      "date": "2023-12-27",
       "name": "Gemist IPA",
       "raw_name": "Gemist IPA",
       "recipe_name": "Gemišt",
@@ -264,10 +268,11 @@
         "Centennial",
         "Columbus"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "31-gemist-ipa"
     },
     {
-      "date": "2024-01-26",
+      "date": "2024-01-27",
       "name": "Sklopivo NEIPA",
       "raw_name": "Sklopivo NEIPA",
       "recipe_name": "NEIPA",
@@ -287,10 +292,11 @@
         "Centennial",
         "Idaho #7"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "32-sklopivo-neipa"
     },
     {
-      "date": "2024-02-29",
+      "date": "2024-03-01",
       "name": "Sklopivo Tripel",
       "raw_name": "Sklopivo Tripel",
       "recipe_name": "Meanbrews Belgian Tripel - edited by Dominik",
@@ -309,10 +315,11 @@
         "Styrian Golding (Savinja Golding)",
         "Saaz"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "33-sklopivo-tripel"
     },
     {
-      "date": "2024-03-21",
+      "date": "2024-03-22",
       "name": "Porter",
       "raw_name": "Porter",
       "recipe_name": "Baltic porter edited by Dominik, v2 s ale kvascima",
@@ -330,10 +337,11 @@
       "top_hops": [
         "Hallertauer Mittelfrueh"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "34-porter"
     },
     {
-      "date": "2024-05-02",
+      "date": "2024-05-03",
       "name": "Smadh IPA",
       "raw_name": "Smadh IPA",
       "recipe_name": "Smadh",
@@ -352,10 +360,11 @@
         "Cascade",
         "Galaxy"
       ],
-      "has_notes": false
+      "has_notes": false,
+      "slug": "35-smadh-ipa"
     },
     {
-      "date": "2024-05-23",
+      "date": "2024-05-24",
       "name": "Mead",
       "raw_name": "Mead",
       "recipe_name": "Sweet Mead",
@@ -371,10 +380,11 @@
       "color": 3.7,
       "batch_size": 8.0,
       "top_hops": [],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "36-mead"
     },
     {
-      "date": "2024-05-23",
+      "date": "2024-05-24",
       "name": "Sklopivo Smash Pils",
       "raw_name": "Sklopivo Smash Pils",
       "recipe_name": "Smash Pils",
@@ -392,10 +402,11 @@
       "top_hops": [
         "Saaz"
       ],
-      "has_notes": false
+      "has_notes": false,
+      "slug": "36-sklopivo-smash-pils"
     },
     {
-      "date": "2024-07-22",
+      "date": "2024-07-23",
       "name": "Sklopivo Terapija - Voss",
       "raw_name": "Sklopivo Terapija - Voss",
       "recipe_name": "Zmajska Therapy Voss v0",
@@ -414,10 +425,11 @@
         "Simcoe",
         "Mosaic"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "37-sklopivo-terapija-voss"
     },
     {
-      "date": "2024-08-28",
+      "date": "2024-08-29",
       "name": "Pokorny APA",
       "raw_name": "Pokorny APA",
       "recipe_name": "Pokorny Mumbo Jumbo no. 1 - Havidiceva",
@@ -438,10 +450,11 @@
         "Styrian Golding (Savinja Golding)",
         "Citra"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "38-pokorny-apa"
     },
     {
-      "date": "2024-11-07",
+      "date": "2024-11-08",
       "name": "Smash Mosaic",
       "raw_name": "Smash Mosaic",
       "recipe_name": "Smash Mosaic",
@@ -459,10 +472,11 @@
       "top_hops": [
         "Mosaic"
       ],
-      "has_notes": false
+      "has_notes": false,
+      "slug": "39-smash-mosaic"
     },
     {
-      "date": "2024-11-07",
+      "date": "2024-11-08",
       "name": "Smash Galaxy",
       "raw_name": "Smash Galaxy",
       "recipe_name": "Smash Galaxy",
@@ -480,10 +494,11 @@
       "top_hops": [
         "Galaxy"
       ],
-      "has_notes": false
+      "has_notes": false,
+      "slug": "39-smash-galaxy"
     },
     {
-      "date": "2024-11-21",
+      "date": "2024-11-22",
       "name": "Christmas Doppelbock",
       "raw_name": "Christmas Doppelbock",
       "recipe_name": "Božićni Doppelbock",
@@ -502,10 +517,11 @@
         "Hallertauer Mittelfrueh",
         "Unknown"
       ],
-      "has_notes": false
+      "has_notes": false,
+      "slug": "40-christmas-doppelbock"
     },
     {
-      "date": "2024-12-27",
+      "date": "2024-12-28",
       "name": "Smash Wolf",
       "raw_name": "Smash Wolf",
       "recipe_name": "Smash Wolf",
@@ -524,10 +540,11 @@
         "Styrian Wolf",
         "Comet"
       ],
-      "has_notes": false
+      "has_notes": false,
+      "slug": "41-smash-wolf"
     },
     {
-      "date": "2024-12-28",
+      "date": "2024-12-29",
       "name": "Raspberry Sour IPA",
       "raw_name": "Raspberry Sour IPA",
       "recipe_name": "Sour IPA",
@@ -545,10 +562,11 @@
       "top_hops": [
         "Styrian Wolf"
       ],
-      "has_notes": false
+      "has_notes": false,
+      "slug": "41-raspberry-sour-ipa"
     },
     {
-      "date": "2025-01-30",
+      "date": "2025-01-31",
       "name": "NEIPA",
       "raw_name": "NEIPA",
       "recipe_name": "NEIPA 2",
@@ -569,10 +587,11 @@
         "Citra",
         "Comet"
       ],
-      "has_notes": false
+      "has_notes": false,
+      "slug": "42-neipa"
     },
     {
-      "date": "2025-02-15",
+      "date": "2025-02-16",
       "name": "Bohemian Pilsner small batch",
       "raw_name": "Batch",
       "recipe_name": "Bohemian Pilsner small batch",
@@ -590,10 +609,11 @@
       "top_hops": [
         "Saaz"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "1-bohemian-pilsner-small-batch"
     },
     {
-      "date": "2025-02-22",
+      "date": "2025-02-23",
       "name": "Bohemian Pilsner",
       "raw_name": "Bohemian Pilsner",
       "recipe_name": "Bohemian Pilsner",
@@ -611,10 +631,11 @@
       "top_hops": [
         "Saaz"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "43-bohemian-pilsner"
     },
     {
-      "date": "2025-04-10",
+      "date": "2025-04-11",
       "name": "Weizen",
       "raw_name": "Weizen",
       "recipe_name": "Sklopivo Weizen",
@@ -632,29 +653,8 @@
       "top_hops": [
         "Styrian Golding (Savinja Golding)"
       ],
-      "has_notes": false
-    },
-    {
-      "date": "2025-04-24",
-      "name": "Tripel",
-      "raw_name": "Tripel",
-      "recipe_name": "Sklopivo Tripel Homebrew prvenstvo",
-      "style": "Belgian Tripel",
-      "batch_id": "oYopoNV1qYDzEqQzBcK2eOsAJ2WCb9",
-      "brew_number": 45,
-      "brewer": "Sklopivo",
-      "status": "Archived",
-      "abv": 8.93,
-      "og": 1.0782,
-      "fg": 1.01,
-      "ibu": 29.5,
-      "color": 5.5,
-      "batch_size": 20.0,
-      "top_hops": [
-        "Styrian Golding (Savinja Golding)",
-        "Saaz"
-      ],
-      "has_notes": true
+      "has_notes": false,
+      "slug": "44-weizen"
     },
     {
       "date": "2025-04-25",
@@ -678,10 +678,34 @@
         "Simcoe",
         "Cascade"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "45-cascade-weizen"
     },
     {
-      "date": "2025-06-09",
+      "date": "2025-04-25",
+      "name": "Tripel",
+      "raw_name": "Tripel",
+      "recipe_name": "Sklopivo Tripel Homebrew prvenstvo",
+      "style": "Belgian Tripel",
+      "batch_id": "oYopoNV1qYDzEqQzBcK2eOsAJ2WCb9",
+      "brew_number": 45,
+      "brewer": "Sklopivo",
+      "status": "Archived",
+      "abv": 8.93,
+      "og": 1.0782,
+      "fg": 1.01,
+      "ibu": 29.5,
+      "color": 5.5,
+      "batch_size": 20.0,
+      "top_hops": [
+        "Styrian Golding (Savinja Golding)",
+        "Saaz"
+      ],
+      "has_notes": true,
+      "slug": "45-tripel"
+    },
+    {
+      "date": "2025-06-10",
       "name": "Sklopivo APA",
       "raw_name": "Batch",
       "recipe_name": "Sklopivo APA",
@@ -701,10 +725,11 @@
         "Cascade",
         "Centennial"
       ],
-      "has_notes": false
+      "has_notes": false,
+      "slug": "46-sklopivo-apa"
     },
     {
-      "date": "2025-07-23",
+      "date": "2025-07-24",
       "name": "NEIPA 2",
       "raw_name": "Batch",
       "recipe_name": "NEIPA 2",
@@ -724,10 +749,11 @@
         "Nectaron",
         "Cascade"
       ],
-      "has_notes": false
+      "has_notes": false,
+      "slug": "47-neipa-2"
     },
     {
-      "date": "2025-09-10",
+      "date": "2025-09-11",
       "name": "Bohemian Pilsner",
       "raw_name": "Bohemian Pilsner",
       "recipe_name": "Bohemian Pilsner 2",
@@ -745,7 +771,8 @@
       "top_hops": [
         "Saaz"
       ],
-      "has_notes": false
+      "has_notes": false,
+      "slug": "48-bohemian-pilsner"
     },
     {
       "date": "2025-10-22",
@@ -768,7 +795,8 @@
         "Centennial",
         "Chinook"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "49-rasputin-russian-imperial-stout"
     },
     {
       "date": "2026-01-10",
@@ -791,7 +819,8 @@
         "Cascade",
         "Idaho #7"
       ],
-      "has_notes": false
+      "has_notes": false,
+      "slug": "50-neipa"
     },
     {
       "date": "2026-02-14",
@@ -814,10 +843,11 @@
         "Styrian Golding (Savinja Golding)",
         "Saaz"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "51-tripel-sour"
     },
     {
-      "date": "2026-03-21",
+      "date": "2026-03-22",
       "name": "C3",
       "raw_name": "C3",
       "recipe_name": "NEIPA 4 (C3)",
@@ -838,10 +868,11 @@
         "Cascade",
         "Centennial"
       ],
-      "has_notes": false
+      "has_notes": false,
+      "slug": "52-c3"
     },
     {
-      "date": "2026-05-04",
+      "date": "2026-05-05",
       "name": "Wit",
       "raw_name": "Wit",
       "recipe_name": "Belgian Wit - flaked",
@@ -859,10 +890,11 @@
       "top_hops": [
         "Hallertauer Mittelfrueh"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "53-wit"
     },
     {
-      "date": "2026-10-29",
+      "date": "2026-10-30",
       "name": "Doppelbock",
       "raw_name": "Doppelbock",
       "recipe_name": "Božićni Doppelbock",
@@ -881,10 +913,11 @@
         "Bobek (Styrian Golding B)",
         "Hallertauer Mittelfrueh"
       ],
-      "has_notes": false
+      "has_notes": false,
+      "slug": "54-doppelbock"
     },
     {
-      "date": "2026-11-17",
+      "date": "2026-11-18",
       "name": "Sour",
       "raw_name": "Sour",
       "recipe_name": "Quince Sour",
@@ -902,10 +935,11 @@
       "top_hops": [
         "Magnum"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "55-sour"
     },
     {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "name": "Cascade IPA",
       "raw_name": "Cascade IPA",
       "recipe_name": "Classic Cascade IPA",
@@ -923,7 +957,8 @@
       "top_hops": [
         "Cascade"
       ],
-      "has_notes": true
+      "has_notes": true,
+      "slug": "56-cascade-ipa"
     }
   ],
   "grain_totals": {
@@ -1078,7 +1113,8 @@
           }
         ],
         "notes": "Sparge water 77°C"
-      }
+      },
+      "slug": "26-sklopivo-wit"
     },
     "At5dZgkxVSCkuaz0Nt0LGoA22TRarZ": {
       "_id": "At5dZgkxVSCkuaz0Nt0LGoA22TRarZ",
@@ -1158,7 +1194,8 @@
           }
         ],
         "notes": "Sparge water 77°C"
-      }
+      },
+      "slug": "27-sklopivo-wit"
     },
     "AzBzGPv9Jn26vM6p3HXFSUl7bJqSWA": {
       "_id": "AzBzGPv9Jn26vM6p3HXFSUl7bJqSWA",
@@ -1203,7 +1240,8 @@
         ],
         "miscs": [],
         "notes": "Boil for 1 hour, skim the impurities off the surface\nTop up to 5.5L in the fermenter"
-      }
+      },
+      "slug": "36-mead"
     },
     "BynL1kzTqNH6QlbmtjGEbFj8JX72Oo": {
       "_id": "BynL1kzTqNH6QlbmtjGEbFj8JX72Oo",
@@ -1267,7 +1305,8 @@
           }
         ],
         "miscs": []
-      }
+      },
+      "slug": "44-weizen"
     },
     "DKdphSeBpu1Y481f3XYeJavinXF8Rj": {
       "_id": "DKdphSeBpu1Y481f3XYeJavinXF8Rj",
@@ -1361,7 +1400,8 @@
             "timeIsDays": false
           }
         ]
-      }
+      },
+      "slug": "40-christmas-doppelbock"
     },
     "DrCLHph1BnwaxNYaxhwHJaM6j0LZ3G": {
       "_id": "DrCLHph1BnwaxNYaxhwHJaM6j0LZ3G",
@@ -1463,7 +1503,8 @@
           }
         ],
         "notes": "First attempt at an Old Rasputin (North Coast Brewing Co.) Clone."
-      }
+      },
+      "slug": "49-rasputin-russian-imperial-stout"
     },
     "GCfNQ3selmU2LsMnPaPWX1YGLyAJyu": {
       "_id": "GCfNQ3selmU2LsMnPaPWX1YGLyAJyu",
@@ -1529,7 +1570,8 @@
           }
         ],
         "miscs": []
-      }
+      },
+      "slug": "35-smadh-ipa"
     },
     "Hxjk49hekmmvwimvSvARLq0Oh7e4P0": {
       "_id": "Hxjk49hekmmvwimvSvARLq0Oh7e4P0",
@@ -1604,7 +1646,8 @@
           }
         ],
         "notes": "Rehidrirati kvasce"
-      }
+      },
+      "slug": "1-bohemian-pilsner-small-batch"
     },
     "IvxT5oYP1P7FUKddC5wphqg4sCwWpI": {
       "_id": "IvxT5oYP1P7FUKddC5wphqg4sCwWpI",
@@ -1670,7 +1713,8 @@
           }
         ],
         "miscs": []
-      }
+      },
+      "slug": "39-smash-mosaic"
     },
     "K6EuN1U6JWDse2H4mmnZ3aeWM6SvDt": {
       "_id": "K6EuN1U6JWDse2H4mmnZ3aeWM6SvDt",
@@ -1767,7 +1811,8 @@
           }
         ],
         "notes": "A simple Baltic Porter"
-      }
+      },
+      "slug": "30-batlic-porter"
     },
     "LSeN04DTUkcqjYlN0CQfiRt1xabMKq": {
       "_id": "LSeN04DTUkcqjYlN0CQfiRt1xabMKq",
@@ -1860,7 +1905,8 @@
           }
         ],
         "notes": "Official Meanbrews Recipe\n\nPurchase this recipe kit aat Bacchus and Barleycorn: \nhttps://bacchus-and-barleycorn.myshopify.com/products/mean-brews-belgian-tripel-recipe-5-gallon\n\nImportant\n\n1) Add Candi sugar at 15 minutes left in the boil\n2) for a sweeter profile, use White Labs 720 yeast, if using 720, start at 68°F and allow to free rise to 75°F\n3) you can substitute candi sugar with simplicity, but do not use cane sugar\n\nPedigree:\n\nHighest score from all competitions - 42\n\nSilver\n2017 Battle of the Brew, 2nd out of 5 entries,  [https://reggiebeer.com/?Web=1000212]\n2021 Bay Area Mashtronauts Nuts and bolts, Stop 1, Belgian beers (Brewed by Randy Daily and Jim Lee) \n\nBronze\n2021 Dixie Cup (Brewed by Randy Daily and Jim Lee) \n\nHM \n2021 Belgian Brew Brawl (Brewed by Randy Daily and Jim Lee) [http://web.archive.org/web/20210719191440/https://belgianbrewbrawl.brewcompetition.com/]"
-      }
+      },
+      "slug": "45-cascade-weizen"
     },
     "OcpmeHLpcYBzzKGTntgn5W5ZooQ9SA": {
       "_id": "OcpmeHLpcYBzzKGTntgn5W5ZooQ9SA",
@@ -1969,7 +2015,8 @@
             "timeIsDays": false
           }
         ]
-      }
+      },
+      "slug": "54-doppelbock"
     },
     "Pa8CfElRRKPZZaqr76liFHrByZXR7G": {
       "_id": "Pa8CfElRRKPZZaqr76liFHrByZXR7G",
@@ -2110,7 +2157,8 @@
         ],
         "miscs": [],
         "notes": "Dry hop temp 10°C"
-      }
+      },
+      "slug": "32-sklopivo-neipa"
     },
     "QtP9PERJpVwa6TKzQi4prqLDCWUo2I": {
       "_id": "QtP9PERJpVwa6TKzQi4prqLDCWUo2I",
@@ -2183,7 +2231,8 @@
           }
         ],
         "notes": "https://share.brewfather.app/pWEVrhJAzwTvWc\n\nSubstitute WB-06 or Lallemand Munich yeast if you can't get your hands on as liquid strain"
-      }
+      },
+      "slug": "28-sklopivo-weizen"
     },
     "Sf3Nd9Nj6eDwPY6QSxuE3q0gboZwE4": {
       "_id": "Sf3Nd9Nj6eDwPY6QSxuE3q0gboZwE4",
@@ -2275,7 +2324,8 @@
           }
         ],
         "notes": "Official Meanbrews Recipe\n\nPurchase this recipe kit aat Bacchus and Barleycorn: \nhttps://bacchus-and-barleycorn.myshopify.com/products/mean-brews-belgian-tripel-recipe-5-gallon\n\nImportant\n\n1) Add Candi sugar at 15 minutes left in the boil\n2) for a sweeter profile, use White Labs 720 yeast, if using 720, start at 68°F and allow to free rise to 75°F\n3) you can substitute candi sugar with simplicity, but do not use cane sugar\n\nPedigree:\n\nHighest score from all competitions - 42\n\nSilver\n2017 Battle of the Brew, 2nd out of 5 entries,  [https://reggiebeer.com/?Web=1000212]\n2021 Bay Area Mashtronauts Nuts and bolts, Stop 1, Belgian beers (Brewed by Randy Daily and Jim Lee) \n\nBronze\n2021 Dixie Cup (Brewed by Randy Daily and Jim Lee) \n\nHM \n2021 Belgian Brew Brawl (Brewed by Randy Daily and Jim Lee) [http://web.archive.org/web/20210719191440/https://belgianbrewbrawl.brewcompetition.com/]"
-      }
+      },
+      "slug": "33-sklopivo-tripel"
     },
     "VeMV7JIeUV6y32kuzMoq79xwBbXa7I": {
       "_id": "VeMV7JIeUV6y32kuzMoq79xwBbXa7I",
@@ -2367,7 +2417,8 @@
           }
         ],
         "notes": "A simple Baltic Porter"
-      }
+      },
+      "slug": "34-porter"
     },
     "Y3P5uOYe3N6L6wgV1FotkXYKNjH81v": {
       "_id": "Y3P5uOYe3N6L6wgV1FotkXYKNjH81v",
@@ -2453,7 +2504,8 @@
             "timeIsDays": false
           }
         ]
-      }
+      },
+      "slug": "46-sklopivo-apa"
     },
     "Y8lywKTziRbm8vgJfLJwHBMhuMkefC": {
       "_id": "Y8lywKTziRbm8vgJfLJwHBMhuMkefC",
@@ -2528,7 +2580,8 @@
           }
         ],
         "notes": "Namjerno sam under-pitchao (90% potrebnog kvasca) kako FG ne bi toliko pao"
-      }
+      },
+      "slug": "43-bohemian-pilsner"
     },
     "YCvlxLdVGhHJhj0hHJU81JPXOQihF2": {
       "_id": "YCvlxLdVGhHJhj0hHJU81JPXOQihF2",
@@ -2670,7 +2723,8 @@
           }
         ],
         "miscs": []
-      }
+      },
+      "slug": "52-c3"
     },
     "ZrGLhkyfRZfVTgdrkdoD6bqYmckpdW": {
       "_id": "ZrGLhkyfRZfVTgdrkdoD6bqYmckpdW",
@@ -2769,7 +2823,8 @@
           }
         ],
         "notes": "S obzirom da radimo i sour, radimo batch od 35 litara s OG 1.067, AB 7.1%. Nakon boila odlijemo 15 litara za sour, razrijedimo s 5 litara vode i imamo 20L soura s OG 1.050. \n\nOnda dodamo za Tripel 750 g candi sugar, dignemo na 100°C na 10 minuta i dobimo OG 1.078, ABV 8.9% na 20L."
-      }
+      },
+      "slug": "51-tripel-sour"
     },
     "bZLZNHx9xGUWdtrqVeVAQl7omzIJZf": {
       "_id": "bZLZNHx9xGUWdtrqVeVAQl7omzIJZf",
@@ -2835,7 +2890,8 @@
           }
         ],
         "miscs": []
-      }
+      },
+      "slug": "39-smash-galaxy"
     },
     "cJorMl8wGa20yrslZvyjRW0ENvqIrD": {
       "_id": "cJorMl8wGa20yrslZvyjRW0ENvqIrD",
@@ -2931,7 +2987,8 @@
         ],
         "miscs": [],
         "notes": "Aroma hops idu u DIP. Jedino boil ide klasično"
-      }
+      },
+      "slug": "37-sklopivo-terapija-voss"
     },
     "eNVXOu2sH7FBjVXmIJw7NGugPIgg6t": {
       "_id": "eNVXOu2sH7FBjVXmIJw7NGugPIgg6t",
@@ -2995,7 +3052,8 @@
           }
         ],
         "miscs": []
-      }
+      },
+      "slug": "36-sklopivo-smash-pils"
     },
     "gvpvSLaYF6ijxhziR2xJ5VeNiUwEWB": {
       "_id": "gvpvSLaYF6ijxhziR2xJ5VeNiUwEWB",
@@ -3158,7 +3216,8 @@
           }
         ],
         "miscs": []
-      }
+      },
+      "slug": "42-neipa"
     },
     "hHTmSkKxY1tYSpViv2oYFeOeHlQNOz": {
       "_id": "hHTmSkKxY1tYSpViv2oYFeOeHlQNOz",
@@ -3227,7 +3286,8 @@
           }
         ],
         "miscs": []
-      }
+      },
+      "slug": "48-bohemian-pilsner"
     },
     "hK2ZcccKU7fzWl77ACOl2sKACCmYGW": {
       "_id": "hK2ZcccKU7fzWl77ACOl2sKACCmYGW",
@@ -3300,7 +3360,8 @@
           }
         ],
         "miscs": []
-      }
+      },
+      "slug": "41-smash-wolf"
     },
     "iImzfkF7oyAbP9eQTq53xET5X5mbnZ": {
       "_id": "iImzfkF7oyAbP9eQTq53xET5X5mbnZ",
@@ -3423,7 +3484,8 @@
           }
         ],
         "miscs": []
-      }
+      },
+      "slug": "47-neipa-2"
     },
     "j93jjSZtQLkPG6x1CvJbhiqTaO6zie": {
       "_id": "j93jjSZtQLkPG6x1CvJbhiqTaO6zie",
@@ -3586,7 +3648,8 @@
           }
         ],
         "miscs": []
-      }
+      },
+      "slug": "50-neipa"
     },
     "l2XmK86dVxE6llTjwt48Ih8EVckU9W": {
       "_id": "l2XmK86dVxE6llTjwt48Ih8EVckU9W",
@@ -3678,7 +3741,8 @@
           }
         ],
         "notes": "Držati na 18 jer će se kvasci sami zagrijati pivo na 22°C. Nikako preći 24°C."
-      }
+      },
+      "slug": "53-wit"
     },
     "m2Rnp9LXmuCb0Q6TiXAdqaeUmgMYs8": {
       "_id": "m2Rnp9LXmuCb0Q6TiXAdqaeUmgMYs8",
@@ -3814,7 +3878,8 @@
         ],
         "miscs": [],
         "notes": "Dodano 4 litre vode jer je preboil OG bio 1054"
-      }
+      },
+      "slug": "38-pokorny-apa"
     },
     "mv6QwqjTwl1JJuQvRV9XjP4j6NwqcA": {
       "_id": "mv6QwqjTwl1JJuQvRV9XjP4j6NwqcA",
@@ -3881,7 +3946,8 @@
         ],
         "miscs": [],
         "notes": "This is a basic recipe for a Pilsner. I've brewed several batches and I'm pretty pleased with the current state.\n\nThe recipe is a SMaSH. As is traditional it only uses Pilsner malt and I married it up to Loral hops. In my experience this hop is a great replacement for noble hops - but you could use noble hops as well.\n\nKey to this recipe is your water treatment. Make sure the salt / chloride balance is okay. If possible use RO water. \n\nI lager this beer in keg for at least 4 weeks (21 days)."
-      }
+      },
+      "slug": "29-sklopivo-pils"
     },
     "nEX43GnJrnUIwjLEoAOnKGlDInoybz": {
       "_id": "nEX43GnJrnUIwjLEoAOnKGlDInoybz",
@@ -3972,7 +4038,8 @@
         ],
         "miscs": [],
         "notes": "Batch #56. Easy-drinking classic American IPA. Target: OG 1.042, FG 1.008, 4.5% ABV, approximately 30-35 IBU. Mash at 66 C for 60 minutes with approximately 34.7 L strike water. Sparge with approximately 31.4 L to 56.5 L pre-boil. Boil for 60 minutes. Hop stand: 60 g Cascade at 80 C for 20 minutes. Ferment with US-05 at 19 C, allowing a rise to 20-21 C near completion. Dry hop with 100 g Cascade near the end of fermentation for 3 days; minimize oxygen exposure. Cold crash and carbonate to approximately 2.4 volumes CO2. Requires 3 US-05 sachets; inventory showed zero at recipe creation."
-      }
+      },
+      "slug": "56-cascade-ipa"
     },
     "oYopoNV1qYDzEqQzBcK2eOsAJ2WCb9": {
       "_id": "oYopoNV1qYDzEqQzBcK2eOsAJ2WCb9",
@@ -4064,7 +4131,8 @@
           }
         ],
         "notes": "Official Meanbrews Recipe\n\nPurchase this recipe kit aat Bacchus and Barleycorn: \nhttps://bacchus-and-barleycorn.myshopify.com/products/mean-brews-belgian-tripel-recipe-5-gallon\n\nImportant\n\n1) Add Candi sugar at 15 minutes left in the boil\n2) for a sweeter profile, use White Labs 720 yeast, if using 720, start at 68°F and allow to free rise to 75°F\n3) you can substitute candi sugar with simplicity, but do not use cane sugar\n\nPedigree:\n\nHighest score from all competitions - 42\n\nSilver\n2017 Battle of the Brew, 2nd out of 5 entries,  [https://reggiebeer.com/?Web=1000212]\n2021 Bay Area Mashtronauts Nuts and bolts, Stop 1, Belgian beers (Brewed by Randy Daily and Jim Lee) \n\nBronze\n2021 Dixie Cup (Brewed by Randy Daily and Jim Lee) \n\nHM \n2021 Belgian Brew Brawl (Brewed by Randy Daily and Jim Lee) [http://web.archive.org/web/20210719191440/https://belgianbrewbrawl.brewcompetition.com/]"
-      }
+      },
+      "slug": "45-tripel"
     },
     "prHssPtHnHuChRHvJ8AH0OwGjBiCPM": {
       "_id": "prHssPtHnHuChRHvJ8AH0OwGjBiCPM",
@@ -4147,7 +4215,8 @@
           }
         ],
         "notes": "Mash 68C for 60 min (higher mash temp -> red-apple esters from Philly Sour that bridge to quince). Boil 60 min with Magnum. Chill to 23C, pitch 2 packs Philly Sour. Hold 23-24C; avoid oxygen pickup and keep IBU low (under 10). Lactic acid production peaks in days 2-4. On day 5, add thawed/pasteurized 2.8 kg cooked diced quince AND pitch 0.9 pkg M31 Belgian Tripel (do NOT co-pitch on day 1 - M31 would dominate and suppress acid production). Ferment 12-16 days total, cold crash, rack off fruit, package. Target OG ~1.045, FG ~1.009, ~4.7% ABV. No lactose: Caramunich I provides body via dextrins; if still thin/sharp on a rebrew, mash at 70-71C (more dextrins, slightly less acidity)."
-      }
+      },
+      "slug": "55-sour"
     },
     "rzHaZsuEUp5i1r8nveWMEzoNwj3fmV": {
       "_id": "rzHaZsuEUp5i1r8nveWMEzoNwj3fmV",
@@ -4199,7 +4268,8 @@
         ],
         "yeasts": [],
         "miscs": []
-      }
+      },
+      "slug": "41-raspberry-sour-ipa"
     },
     "zehgn4QQsp0YMhs1RrunBGzmIYUttw": {
       "_id": "zehgn4QQsp0YMhs1RrunBGzmIYUttw",
@@ -4316,7 +4386,8 @@
         ],
         "miscs": [],
         "notes": "Provjeriti koliko ostane vode nakon masha, a prije spargea. Izmjeriti OG prije spargea. Paziti sa spargeom, dodavati malo vode po malo vode dok ne dođemo do željene pre-boil gravity."
-      }
+      },
+      "slug": "31-gemist-ipa"
     }
   }
 }

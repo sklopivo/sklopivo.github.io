@@ -38,11 +38,12 @@ jobs:
           chmod +x refresh_stats.sh
           ./refresh_stats.sh
 
-      - name: 📝 Commit updated statistics
+      - name: 📝 Commit updated statistics & SEO pages
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add brewing_statistics.json
+          git add brewing_statistics.json sitemap.xml index.html
+          git add -A brews
           git commit -m "📊 Update brewing statistics - $(date +'%Y-%m-%d %H:%M:%S')" || echo "No changes to commit"
           git push
 
@@ -52,6 +53,7 @@ jobs:
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "✅ Data fetched from Brewfather API" >> $GITHUB_STEP_SUMMARY
           echo "✅ Statistics analyzed and generated" >> $GITHUB_STEP_SUMMARY
-          echo "✅ brewing_statistics.json committed to master branch" >> $GITHUB_STEP_SUMMARY
+          echo "✅ Static recipe pages, sitemap.xml & JSON-LD regenerated" >> $GITHUB_STEP_SUMMARY
+          echo "✅ Updated files committed to master branch" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "🌐 View your showcase at: https://sklopivo.github.io/" >> $GITHUB_STEP_SUMMARY
+          echo "🌐 View your showcase at: https://sklopivo.beer/" >> $GITHUB_STEP_SUMMARY

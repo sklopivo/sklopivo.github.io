@@ -6,6 +6,8 @@ Analyzes Sklopivo brewing batches and generates brewing_statistics.json
 
 import argparse
 import json
+import re
+import unicodedata
 from collections import Counter, defaultdict
 from datetime import datetime
 from typing import Any, Dict, List, Optional
@@ -32,6 +34,35 @@ def resolve_display_name(batch: Dict[str, Any], recipe: Dict[str, Any]) -> str:
     if not raw_name or raw_name.lower() == 'batch':
         return recipe_name or 'Unknown Batch'
     return raw_name
+
+
+def slugify(value: str) -> str:
+    """Convert text (including Croatian diacritics) into a clean URL slug."""
+    text = (value or '').replace('đ', 'd').replace('Đ', 'D')
+    text = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode('ascii')
+    slug = re.sub(r'[^a-zA-Z0-9]+', '-', text.lower()).strip('-')
+    return slug or 'brew'
+
+
+def assign_unique_slugs(
+    timeline: List[Dict[str, Any]],
+    detailed_batches: Dict[str, Dict[str, Any]],
+) -> None:
+    """Assign deterministic, collision-free URL slugs to timeline and detailed batches."""
+    seen: Dict[str, str] = {}
+    for entry in timeline:
+        batch_id = entry.get('batch_id', '')
+        brew_no = entry.get('brew_number', 0)
+        name_slug = slugify(entry.get('name') or entry.get('recipe_name') or 'brew')
+        base_slug = f"{brew_no}-{name_slug}" if brew_no else name_slug
+        slug = base_slug
+        if slug in seen and seen[slug] != batch_id:
+            suffix = re.sub(r'[^a-z0-9]', '', batch_id.lower())[:6] or 'dup'
+            slug = f"{base_slug}-{suffix}"
+        seen[slug] = batch_id
+        entry['slug'] = slug
+        if batch_id in detailed_batches:
+            detailed_batches[batch_id]['slug'] = slug
 
 
 def first_valid_number(*values: Any, allow_zero: bool = False) -> Optional[float]:
@@ -366,6 +397,7 @@ def main():
         for batch in stats['filtered_batches']
         if batch.get('_id')
     }
+    assign_unique_slugs(stats['batch_timeline'], detailed_batches_dict)
 
     stats_json = {
         'total_batches': stats['total_batches'],

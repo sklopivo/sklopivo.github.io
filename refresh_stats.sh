@@ -70,10 +70,11 @@ done
 echo "]" >> detailed_batches_all.json
 echo "   ✅ Fetched ${BATCH_COUNT} detailed batches"
 
-# Step 3: Analyze data and generate reports
+# Step 3: Analyze data and generate reports + static SEO pages
 echo ""
-echo "📊 Step 3/4: Analyzing brewing data..."
+echo "📊 Step 3/4: Analyzing brewing data & generating SEO pages..."
 python3 analyze_brewing_data.py
+python3 generate_seo.py
 
 # Step 4: Clean up temporary files
 echo ""
@@ -86,7 +87,9 @@ echo "✅ Statistics refresh complete!"
 echo ""
 echo "📁 Generated files:"
 echo "   - brewing_statistics.json (JSON data)"
-echo "   - index.html (Web showcase)"
+echo "   - brews/<slug>/index.html (Static recipe pages)"
+echo "   - sitemap.xml (XML sitemap)"
+echo "   - index.html (Web showcase + synced JSON-LD)"
 echo ""
 echo "🌐 To view your showcase:"
 echo "   open index.html"
