@@ -194,11 +194,25 @@ def load_batches(stats: Dict[str, Any]) -> List[Dict[str, Any]]:
     return records
 
 
+def trim_clean(text: str, max_len: int) -> str:
+    """Trim text cleanly on a word boundary so it never cuts mid-word."""
+    cleaned = " ".join((text or "").split())
+    if len(cleaned) <= max_len:
+        return cleaned
+    clipped = cleaned[: max_len - 1]
+    if " " in clipped:
+        clipped = clipped.rsplit(" ", 1)[0]
+    clipped = clipped.rstrip(" ,.;:&-/—")
+    return clipped + "…"
+
+
 def build_meta_description(batch: Dict[str, Any]) -> str:
-    """Compose a concise ~150-char SEO description for a beer recipe page."""
-    parts = [f"Sklopivo #{batch['brew_number']} {batch['display_name']}"]
+    """Compose a clean <=155-char SEO meta description for Google search snippets."""
+    title_part = f"Sklopivo #{batch['brew_number']} {batch['display_name']}"
     if batch["show_recipe_sub"]:
-        parts[0] += f" ({batch['recipe_name']})"
+        with_sub = f"{title_part} ({batch['recipe_name']})"
+        if len(with_sub) <= 68:
+            title_part = with_sub
     style = batch["style"] if batch["style"] != "Unknown" else "Craft Beer"
     specs = []
     if batch["abv"]:
@@ -209,19 +223,55 @@ def build_meta_description(batch: Dict[str, Any]) -> str:
         specs.append(f"{float(batch['color']):.1f} SRM")
     spec_str = ", ".join(specs)
 
-    desc = f"{parts[0]} — {style} brewed {format_date_readable(batch['date'])} in Zagreb."
-    if spec_str:
-        desc += f" {spec_str}."
+    desc = f"{title_part} — {style} brewed {format_date_readable(batch['date'])} in Zagreb."
+    if spec_str and len(f"{desc} {spec_str}.") <= 155:
+        desc = f"{desc} {spec_str}."
     if batch["top_hops"]:
         hops_str = ", ".join(batch["top_hops"][:3])
-        candidate = f"{desc} Hops: {hops_str}."
-        if len(candidate) <= 165:
-            desc = candidate
-    if len(desc) < 128:
-        desc += " Full grain bill, hop schedule & yeast recipe."
-    if len(desc) > 165:
-        desc = desc[:162].rstrip(" ,.;-") + "…"
-    return desc
+        if len(f"{desc} Hops: {hops_str}.") <= 155:
+            desc = f"{desc} Hops: {hops_str}."
+    for extra in ("Full grain bill, hop schedule & yeast recipe.", "Full grain bill & recipe."):
+        if len(f"{desc} {extra}") <= 155:
+            desc = f"{desc} {extra}"
+            break
+    return trim_clean(desc, 155)
+
+
+def build_og_description(batch: Dict[str, Any]) -> str:
+    """Compose a crisp <=120-char social preview description (avoids mobile truncation)."""
+    style = batch["style"] if batch["style"] != "Unknown" else "Craft Beer"
+    base = f"Sklopivo #{batch['brew_number']} {batch['display_name']} — {style}"
+
+    full_specs = []
+    short_specs = []
+    if batch["abv"]:
+        full_specs.append(f"{float(batch['abv']):.1f}% ABV")
+        short_specs.append(f"{float(batch['abv']):.1f}% ABV")
+    if batch["ibu"] is not None and float(batch["ibu"]) > 0:
+        full_specs.append(f"{round(float(batch['ibu']))} IBU")
+        short_specs.append(f"{round(float(batch['ibu']))} IBU")
+    if batch["color"]:
+        full_specs.append(f"{float(batch['color']):.1f} SRM")
+
+    date_str = format_date_readable(batch["date"])
+    desc = f"{base} brewed {date_str}."
+    if len(desc) > 120:
+        desc = f"{base}."
+
+    if full_specs and len(f"{desc} {', '.join(full_specs)}.") <= 120:
+        desc = f"{desc} {', '.join(full_specs)}."
+    elif short_specs and len(f"{desc} {', '.join(short_specs)}.") <= 120:
+        desc = f"{desc} {', '.join(short_specs)}."
+
+    if batch["top_hops"]:
+        hops_two = ", ".join(batch["top_hops"][:2])
+        hops_one = batch["top_hops"][0]
+        if len(f"{desc} Hops: {hops_two}.") <= 120:
+            desc = f"{desc} Hops: {hops_two}."
+        elif len(f"{desc} {hops_one} hops.") <= 120:
+            desc = f"{desc} {hops_one} hops."
+
+    return trim_clean(desc, 120)
 
 
 def build_recipe_ingredients(batch: Dict[str, Any]) -> List[str]:
@@ -288,6 +338,7 @@ def render_recipe_page(
     style_display = batch["style"] if batch["style"] != "Unknown" else "Craft Beer"
     page_title = f"{batch['display_name']} (#{batch['brew_number']}) — {style_display} Recipe | Sklopivo Brews"
     meta_desc = build_meta_description(batch)
+    og_desc = build_og_description(batch)
     beer_rgb = srm_to_rgb(batch["color"])
     brew_date_readable = format_date_readable(batch["date"])
 
@@ -581,7 +632,7 @@ def render_recipe_page(
     <meta property="og:site_name" content="Sklopivo Brews">
     <meta property="og:locale" content="en_US">
     <meta property="og:title" content="{escape_html(page_title)}">
-    <meta property="og:description" content="{escape_html(meta_desc)}">
+    <meta property="og:description" content="{escape_html(og_desc)}">
     <meta property="og:url" content="{escape_html(canonical_url)}">
     <meta property="og:image" content="{escape_html(og_image_url)}">
     <meta property="og:image:width" content="1200">
@@ -592,7 +643,7 @@ def render_recipe_page(
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{escape_html(page_title)}">
-    <meta name="twitter:description" content="{escape_html(meta_desc)}">
+    <meta name="twitter:description" content="{escape_html(og_desc)}">
     <meta name="twitter:image" content="{escape_html(og_image_url)}">
     <meta name="twitter:image:alt" content="Sklopivo Brews — {escape_html(batch['display_name'])} craft beer recipe">
 
