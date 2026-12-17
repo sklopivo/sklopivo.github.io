@@ -617,14 +617,24 @@ def render_recipe_page(
     )
 
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="nordic">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{escape_html(page_title)}</title>
     <meta name="description" content="{escape_html(meta_desc)}">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#08080a">
+    <meta name="theme-color" content="#070c0a">
+    <script>
+        (function () {{
+            var p = new URLSearchParams(window.location.search).get('theme');
+            if (p === 'nuclear' || p === 'nordic') {{
+                document.documentElement.setAttribute('data-theme', p);
+                var m = document.querySelector('meta[name="theme-color"]');
+                if (m) m.setAttribute('content', p === 'nuclear' ? '#08080a' : '#070c0a');
+            }}
+        }})();
+    </script>
     <link rel="canonical" href="{escape_html(canonical_url)}">
 
     <!-- Open Graph -->
@@ -669,8 +679,10 @@ def render_recipe_page(
 
     <style>
         * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+        /* Original theme ("Modernized Nuclear") preserved on :root — switch anytime via data-theme="nuclear" or ?theme=nuclear */
         :root {{
             --bg: #08080a;
+            --nav-bg: rgba(8, 8, 10, 0.88);
             --surface: #121317;
             --surface-elevated: #181a20;
             --border: rgba(217, 255, 0, 0.14);
@@ -678,8 +690,10 @@ def render_recipe_page(
             --border-strong: rgba(217, 255, 0, 0.48);
             --primary: #d9ff00;
             --primary-soft: rgba(217, 255, 0, 0.12);
+            --primary-border: rgba(217, 255, 0, 0.35);
             --secondary: #00ff48;
             --secondary-soft: rgba(0, 255, 72, 0.12);
+            --secondary-border: rgba(0, 255, 72, 0.4);
             --text-primary: #eef0f4;
             --text-secondary: #a7adb8;
             --text-muted: #8b92a1;
@@ -687,6 +701,30 @@ def render_recipe_page(
             --font-display: 'Space Grotesk', 'Varela Round', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-body: 'Varela Round', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }}
+        :root[data-theme="nordic"] {{
+            --bg: #070c0a;
+            --nav-bg: rgba(7, 12, 10, 0.88);
+            --surface: #0f1a16;
+            --surface-elevated: #14231e;
+            --border: rgba(230, 195, 92, 0.22);
+            --border-subtle: rgba(230, 195, 92, 0.11);
+            --border-strong: rgba(230, 195, 92, 0.56);
+            --primary: #e6c35c;
+            --primary-soft: rgba(230, 195, 92, 0.12);
+            --primary-border: rgba(230, 195, 92, 0.38);
+            --secondary: #4ade80;
+            --secondary-soft: rgba(74, 222, 128, 0.12);
+            --secondary-border: rgba(74, 222, 128, 0.38);
+            --text-primary: #f4f2eb;
+            --text-secondary: #adbab3;
+            --text-muted: #84968e;
+        }}
+        :root[data-theme="nordic"] body {{
+            background-image:
+                radial-gradient(ellipse 65% 45% at 50% -10%, rgba(34, 84, 61, 0.22) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 30% at 85% 5%, rgba(230, 195, 92, 0.08) 0%, transparent 65%);
+            background-attachment: fixed;
         }}
         body {{
             font-family: var(--font-body);
@@ -703,7 +741,7 @@ def render_recipe_page(
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(8, 8, 10, 0.88);
+            background: var(--nav-bg);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
@@ -733,7 +771,7 @@ def render_recipe_page(
             width: 32px;
             height: 32px;
             border-radius: 6px;
-            border: 1px solid rgba(217, 255, 0, 0.35);
+            border: 1px solid var(--primary-border);
         }}
         .nav-actions {{
             display: flex;
@@ -756,13 +794,13 @@ def render_recipe_page(
             color: var(--primary);
         }}
         .nav-btn-primary {{
-            border-color: rgba(217, 255, 0, 0.35);
+            border-color: var(--primary-border);
             color: var(--primary);
             background: var(--primary-soft);
         }}
         .nav-btn-primary:hover {{
             background: var(--primary);
-            color: #08080a;
+            color: var(--bg);
         }}
 
         .page-wrap {{
@@ -824,12 +862,12 @@ def render_recipe_page(
         }}
         .badge-fermenting {{
             background: var(--secondary-soft);
-            border: 1px solid rgba(0, 255, 72, 0.4);
+            border: 1px solid var(--secondary-border);
             color: var(--secondary);
         }}
         .badge-completed {{
             background: var(--primary-soft);
-            border: 1px solid rgba(217, 255, 0, 0.32);
+            border: 1px solid var(--primary-border);
             color: var(--primary);
         }}
         .badge-archived {{

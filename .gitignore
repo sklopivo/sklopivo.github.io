@@ -17,3 +17,6 @@ __pycache__/
 
 # Local readmes
 SETUP.md
+
+# Generated print labels & bottle mockups
+labels/
