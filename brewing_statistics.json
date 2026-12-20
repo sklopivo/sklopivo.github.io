@@ -114,7 +114,8 @@
     "2023-11": 2,
     "2023-12": 1,
     "2024-01": 1,
-    "2024-03": 2,
+    "2024-02": 1,
+    "2024-03": 1,
     "2024-05": 3,
     "2024-07": 1,
     "2024-08": 1,
@@ -137,7 +138,7 @@
   },
   "batch_timeline": [
     {
-      "date": "2023-05-13",
+      "date": "2023-05-12",
       "name": "Sklopivo Wit",
       "raw_name": "Sklopivo Wit",
       "recipe_name": "Belgian Wit - flaked",
@@ -159,7 +160,7 @@
       "slug": "26-sklopivo-wit"
     },
     {
-      "date": "2023-06-05",
+      "date": "2023-06-04",
       "name": "Sklopivo Wit",
       "raw_name": "Sklopivo Wit",
       "recipe_name": "Belgian Wit",
@@ -203,7 +204,7 @@
       "slug": "28-sklopivo-weizen"
     },
     {
-      "date": "2023-11-03",
+      "date": "2023-11-02",
       "name": "Sklopivo Pils",
       "raw_name": "Sklopivo Pils",
       "recipe_name": "Pilsner",
@@ -226,7 +227,7 @@
       "slug": "29-sklopivo-pils"
     },
     {
-      "date": "2023-11-24",
+      "date": "2023-11-23",
       "name": "Batlic Porter",
       "raw_name": "Batlic Porter",
       "recipe_name": "Baltic Porter edited by Dominik",
@@ -248,7 +249,7 @@
       "slug": "30-batlic-porter"
     },
     {
-      "date": "2023-12-27",
+      "date": "2023-12-26",
       "name": "Gemist IPA",
       "raw_name": "Gemist IPA",
       "recipe_name": "Gemišt",
@@ -272,7 +273,7 @@
       "slug": "31-gemist-ipa"
     },
     {
-      "date": "2024-01-27",
+      "date": "2024-01-26",
       "name": "Sklopivo NEIPA",
       "raw_name": "Sklopivo NEIPA",
       "recipe_name": "NEIPA",
@@ -296,7 +297,7 @@
       "slug": "32-sklopivo-neipa"
     },
     {
-      "date": "2024-03-01",
+      "date": "2024-02-29",
       "name": "Sklopivo Tripel",
       "raw_name": "Sklopivo Tripel",
       "recipe_name": "Meanbrews Belgian Tripel - edited by Dominik",
@@ -319,7 +320,7 @@
       "slug": "33-sklopivo-tripel"
     },
     {
-      "date": "2024-03-22",
+      "date": "2024-03-21",
       "name": "Porter",
       "raw_name": "Porter",
       "recipe_name": "Baltic porter edited by Dominik, v2 s ale kvascima",
@@ -341,7 +342,7 @@
       "slug": "34-porter"
     },
     {
-      "date": "2024-05-03",
+      "date": "2024-05-02",
       "name": "Smadh IPA",
       "raw_name": "Smadh IPA",
       "recipe_name": "Smadh",
@@ -364,7 +365,7 @@
       "slug": "35-smadh-ipa"
     },
     {
-      "date": "2024-05-24",
+      "date": "2024-05-23",
       "name": "Mead",
       "raw_name": "Mead",
       "recipe_name": "Sweet Mead",
@@ -384,7 +385,7 @@
       "slug": "36-mead"
     },
     {
-      "date": "2024-05-24",
+      "date": "2024-05-23",
       "name": "Sklopivo Smash Pils",
       "raw_name": "Sklopivo Smash Pils",
       "recipe_name": "Smash Pils",
@@ -406,7 +407,7 @@
       "slug": "36-sklopivo-smash-pils"
     },
     {
-      "date": "2024-07-23",
+      "date": "2024-07-22",
       "name": "Sklopivo Terapija - Voss",
       "raw_name": "Sklopivo Terapija - Voss",
       "recipe_name": "Zmajska Therapy Voss v0",
@@ -429,7 +430,7 @@
       "slug": "37-sklopivo-terapija-voss"
     },
     {
-      "date": "2024-08-29",
+      "date": "2024-08-28",
       "name": "Pokorny APA",
       "raw_name": "Pokorny APA",
       "recipe_name": "Pokorny Mumbo Jumbo no. 1 - Havidiceva",
@@ -454,7 +455,7 @@
       "slug": "38-pokorny-apa"
     },
     {
-      "date": "2024-11-08",
+      "date": "2024-11-07",
       "name": "Smash Mosaic",
       "raw_name": "Smash Mosaic",
       "recipe_name": "Smash Mosaic",
@@ -476,7 +477,7 @@
       "slug": "39-smash-mosaic"
     },
     {
-      "date": "2024-11-08",
+      "date": "2024-11-07",
       "name": "Smash Galaxy",
       "raw_name": "Smash Galaxy",
       "recipe_name": "Smash Galaxy",
@@ -498,7 +499,7 @@
       "slug": "39-smash-galaxy"
     },
     {
-      "date": "2024-11-22",
+      "date": "2024-11-21",
       "name": "Christmas Doppelbock",
       "raw_name": "Christmas Doppelbock",
       "recipe_name": "Božićni Doppelbock",
@@ -521,7 +522,7 @@
       "slug": "40-christmas-doppelbock"
     },
     {
-      "date": "2024-12-28",
+      "date": "2024-12-27",
       "name": "Smash Wolf",
       "raw_name": "Smash Wolf",
       "recipe_name": "Smash Wolf",
@@ -544,7 +545,7 @@
       "slug": "41-smash-wolf"
     },
     {
-      "date": "2024-12-29",
+      "date": "2024-12-28",
       "name": "Raspberry Sour IPA",
       "raw_name": "Raspberry Sour IPA",
       "recipe_name": "Sour IPA",
@@ -566,7 +567,7 @@
       "slug": "41-raspberry-sour-ipa"
     },
     {
-      "date": "2025-01-31",
+      "date": "2025-01-30",
       "name": "NEIPA",
       "raw_name": "NEIPA",
       "recipe_name": "NEIPA 2",
@@ -591,7 +592,7 @@
       "slug": "42-neipa"
     },
     {
-      "date": "2025-02-16",
+      "date": "2025-02-15",
       "name": "Bohemian Pilsner small batch",
       "raw_name": "Batch",
       "recipe_name": "Bohemian Pilsner small batch",
@@ -613,7 +614,7 @@
       "slug": "1-bohemian-pilsner-small-batch"
     },
     {
-      "date": "2025-02-23",
+      "date": "2025-02-22",
       "name": "Bohemian Pilsner",
       "raw_name": "Bohemian Pilsner",
       "recipe_name": "Bohemian Pilsner",
@@ -635,7 +636,7 @@
       "slug": "43-bohemian-pilsner"
     },
     {
-      "date": "2025-04-11",
+      "date": "2025-04-10",
       "name": "Weizen",
       "raw_name": "Weizen",
       "recipe_name": "Sklopivo Weizen",
@@ -655,6 +656,29 @@
       ],
       "has_notes": false,
       "slug": "44-weizen"
+    },
+    {
+      "date": "2025-04-24",
+      "name": "Tripel",
+      "raw_name": "Tripel",
+      "recipe_name": "Sklopivo Tripel Homebrew prvenstvo",
+      "style": "Belgian Tripel",
+      "batch_id": "oYopoNV1qYDzEqQzBcK2eOsAJ2WCb9",
+      "brew_number": 45,
+      "brewer": "Sklopivo",
+      "status": "Archived",
+      "abv": 8.93,
+      "og": 1.0782,
+      "fg": 1.01,
+      "ibu": 29.5,
+      "color": 5.5,
+      "batch_size": 20.0,
+      "top_hops": [
+        "Styrian Golding (Savinja Golding)",
+        "Saaz"
+      ],
+      "has_notes": true,
+      "slug": "45-tripel"
     },
     {
       "date": "2025-04-25",
@@ -682,30 +706,7 @@
       "slug": "45-cascade-weizen"
     },
     {
-      "date": "2025-04-25",
-      "name": "Tripel",
-      "raw_name": "Tripel",
-      "recipe_name": "Sklopivo Tripel Homebrew prvenstvo",
-      "style": "Belgian Tripel",
-      "batch_id": "oYopoNV1qYDzEqQzBcK2eOsAJ2WCb9",
-      "brew_number": 45,
-      "brewer": "Sklopivo",
-      "status": "Archived",
-      "abv": 8.93,
-      "og": 1.0782,
-      "fg": 1.01,
-      "ibu": 29.5,
-      "color": 5.5,
-      "batch_size": 20.0,
-      "top_hops": [
-        "Styrian Golding (Savinja Golding)",
-        "Saaz"
-      ],
-      "has_notes": true,
-      "slug": "45-tripel"
-    },
-    {
-      "date": "2025-06-10",
+      "date": "2025-06-09",
       "name": "Sklopivo APA",
       "raw_name": "Batch",
       "recipe_name": "Sklopivo APA",
@@ -729,7 +730,7 @@
       "slug": "46-sklopivo-apa"
     },
     {
-      "date": "2025-07-24",
+      "date": "2025-07-23",
       "name": "NEIPA 2",
       "raw_name": "Batch",
       "recipe_name": "NEIPA 2",
@@ -753,7 +754,7 @@
       "slug": "47-neipa-2"
     },
     {
-      "date": "2025-09-11",
+      "date": "2025-09-10",
       "name": "Bohemian Pilsner",
       "raw_name": "Bohemian Pilsner",
       "recipe_name": "Bohemian Pilsner 2",
@@ -847,7 +848,7 @@
       "slug": "51-tripel-sour"
     },
     {
-      "date": "2026-03-22",
+      "date": "2026-03-21",
       "name": "C3",
       "raw_name": "C3",
       "recipe_name": "NEIPA 4 (C3)",
@@ -872,7 +873,7 @@
       "slug": "52-c3"
     },
     {
-      "date": "2026-05-05",
+      "date": "2026-05-04",
       "name": "Wit",
       "raw_name": "Wit",
       "recipe_name": "Belgian Wit - flaked",
@@ -894,7 +895,7 @@
       "slug": "53-wit"
     },
     {
-      "date": "2026-10-30",
+      "date": "2026-10-29",
       "name": "Doppelbock",
       "raw_name": "Doppelbock",
       "recipe_name": "Božićni Doppelbock",
@@ -917,7 +918,7 @@
       "slug": "54-doppelbock"
     },
     {
-      "date": "2026-11-18",
+      "date": "2026-11-17",
       "name": "Sour",
       "raw_name": "Sour",
       "recipe_name": "Quince Sour",
@@ -939,7 +940,7 @@
       "slug": "55-sour"
     },
     {
-      "date": "2026-12-13",
+      "date": "2026-12-12",
       "name": "Cascade IPA",
       "raw_name": "Cascade IPA",
       "recipe_name": "Classic Cascade IPA",

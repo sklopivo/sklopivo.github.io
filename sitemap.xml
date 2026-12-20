@@ -2,37 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sklopivo.beer/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/56-cascade-ipa/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/55-sour/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/54-doppelbock/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/53-wit/</loc>
-    <lastmod>2026-05-05</lastmod>
+    <lastmod>2026-05-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/52-c3/</loc>
-    <lastmod>2026-03-22</lastmod>
+    <lastmod>2026-03-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -56,19 +56,19 @@
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/48-bohemian-pilsner/</loc>
-    <lastmod>2025-09-11</lastmod>
+    <lastmod>2025-09-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/47-neipa-2/</loc>
-    <lastmod>2025-07-24</lastmod>
+    <lastmod>2025-07-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/46-sklopivo-apa/</loc>
-    <lastmod>2025-06-10</lastmod>
+    <lastmod>2025-06-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -80,127 +80,127 @@
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/45-tripel/</loc>
-    <lastmod>2025-04-25</lastmod>
+    <lastmod>2025-04-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/44-weizen/</loc>
-    <lastmod>2025-04-11</lastmod>
+    <lastmod>2025-04-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/43-bohemian-pilsner/</loc>
-    <lastmod>2025-02-23</lastmod>
+    <lastmod>2025-02-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/1-bohemian-pilsner-small-batch/</loc>
-    <lastmod>2025-02-16</lastmod>
+    <lastmod>2025-02-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/42-neipa/</loc>
-    <lastmod>2025-01-31</lastmod>
+    <lastmod>2025-01-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/41-raspberry-sour-ipa/</loc>
-    <lastmod>2024-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sklopivo.beer/brews/41-smash-wolf/</loc>
     <lastmod>2024-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sklopivo.beer/brews/41-smash-wolf/</loc>
+    <lastmod>2024-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sklopivo.beer/brews/40-christmas-doppelbock/</loc>
-    <lastmod>2024-11-22</lastmod>
+    <lastmod>2024-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/39-smash-mosaic/</loc>
-    <lastmod>2024-11-08</lastmod>
+    <lastmod>2024-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/39-smash-galaxy/</loc>
-    <lastmod>2024-11-08</lastmod>
+    <lastmod>2024-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/38-pokorny-apa/</loc>
-    <lastmod>2024-08-29</lastmod>
+    <lastmod>2024-08-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/37-sklopivo-terapija-voss/</loc>
-    <lastmod>2024-07-23</lastmod>
+    <lastmod>2024-07-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/36-mead/</loc>
-    <lastmod>2024-05-24</lastmod>
+    <lastmod>2024-05-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/36-sklopivo-smash-pils/</loc>
-    <lastmod>2024-05-24</lastmod>
+    <lastmod>2024-05-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/35-smadh-ipa/</loc>
-    <lastmod>2024-05-03</lastmod>
+    <lastmod>2024-05-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/34-porter/</loc>
-    <lastmod>2024-03-22</lastmod>
+    <lastmod>2024-03-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/33-sklopivo-tripel/</loc>
-    <lastmod>2024-03-01</lastmod>
+    <lastmod>2024-02-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/32-sklopivo-neipa/</loc>
-    <lastmod>2024-01-27</lastmod>
+    <lastmod>2024-01-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/31-gemist-ipa/</loc>
-    <lastmod>2023-12-27</lastmod>
+    <lastmod>2023-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/30-batlic-porter/</loc>
-    <lastmod>2023-11-24</lastmod>
+    <lastmod>2023-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/29-sklopivo-pils/</loc>
-    <lastmod>2023-11-03</lastmod>
+    <lastmod>2023-11-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -212,13 +212,13 @@
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/27-sklopivo-wit/</loc>
-    <lastmod>2023-06-05</lastmod>
+    <lastmod>2023-06-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sklopivo.beer/brews/26-sklopivo-wit/</loc>
-    <lastmod>2023-05-13</lastmod>
+    <lastmod>2023-05-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
