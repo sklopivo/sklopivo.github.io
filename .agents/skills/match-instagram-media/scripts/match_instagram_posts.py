@@ -97,6 +97,10 @@ def expand_synonyms(text: str) -> set[str]:
     return concepts
 
 
+def caption_batch_numbers(caption: str) -> list[int]:
+    return list(dict.fromkeys(int(value) for value in re.findall(r"#(\d+)\b", caption)))
+
+
 def canonicalize_ig_url(url: str) -> tuple[str | None, str | None]:
     """Return (canonical_url, shortcode) or (None, None) if not a valid Instagram post/reel URL."""
     match = IG_URL_RE.search(url.strip())
@@ -335,10 +339,18 @@ def cmd_match(args: argparse.Namespace) -> int:
             skipped += 1
             continue
 
-        scored: list[tuple[float, list[str], dict[str, Any]]] = []
-        for prof in profiles:
-            sc, reasons = score_post_against_batch(post, prof)
-            scored.append((sc, reasons, prof["batch"]))
+        explicit_numbers = caption_batch_numbers(str(post.get("caption") or ""))
+        explicit_profiles = [prof for prof in profiles if prof["brew_number"] in explicit_numbers]
+        if explicit_profiles:
+            scored = [
+                (100.0, [f"explicit caption batch #{prof['brew_number']}"], prof["batch"])
+                for prof in explicit_profiles
+            ]
+        else:
+            scored = []
+            for prof in profiles:
+                sc, reasons = score_post_against_batch(post, prof)
+                scored.append((sc, reasons, prof["batch"]))
         scored.sort(key=lambda x: (x[0], x[2]["date"]), reverse=True)
 
         top_candidates = [

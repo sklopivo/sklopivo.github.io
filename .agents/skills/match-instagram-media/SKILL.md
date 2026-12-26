@@ -17,10 +17,10 @@ Helper script: [match_instagram_posts.py](./scripts/match_instagram_posts.py)
 
 ## Prerequisites
 
-- **Browser access**: This workflow reads `@sklopivo` through browser tools
-  (either `/browser` with Chrome or a Chromium/Opera DevTools MCP server such
-  as `opera-devtools`). If no browser tools are active in the current session,
-  ask the user to connect their browser MCP / invoke `/browser` (or paste post
+- **Browser access**: Use an Opera DevTools MCP server such as `opera-devtools`
+  when available. If Opera is unavailable, use the Kimi Browser Extension for
+  Chrome (`kimi-webbridge`) with the user's existing Instagram login. If neither
+  browser tool is active, ask the user to connect one (or paste post
   URLs/captions manually).
 - **Login & anti-bot rules**: Never attempt to bypass Instagram login walls,
   rate limits, or CAPTCHAs. If Instagram prompts for sign-in, pause and ask the
@@ -88,11 +88,15 @@ python3 .agents/skills/match-instagram-media/scripts/match_instagram_posts.py ma
 
 The script automatically:
 - Skips posts whose Instagram shortcode is already in `batch_media.json`.
-- Normalizes Croatian/English diacritics (`č/ć/š/ž/đ`) and style/ingredient
-  synonyms (`dunja`/`quince`, `Božićni`/`Christmas`, `malina`/`raspberry`,
-  `pšenično`/`Weizen`, `RIS`/`Rasputin`, etc.).
-- Scores by explicit `#batch` number, name/recipe/style/hop overlap, and brew
-  date proximity (brew day, fermentation/bottling, tasting, and longer aging
+- Checks the post caption for `#<number>` first. When it matches a batch's
+  `brew_number`, selects that batch immediately; all other analysis is a
+  fallback for posts without a valid caption batch number.
+- For fallback matching, normalizes Croatian/English diacritics
+  (`č/ć/š/ž/đ`) and style/ingredient synonyms (`dunja`/`quince`,
+  `Božićni`/`Christmas`, `malina`/`raspberry`, `pšenično`/`Weizen`,
+  `RIS`/`Rasputin`, etc.).
+- Scores fallback candidates by name/recipe/style/hop overlap and brew date
+  proximity (brew day, fermentation/bottling, tasting, and longer aging
   windows for stouts, porters, tripels, doppelbocks, meads, and sours).
 
 ### 4. Visually Disambiguate Uncertain Posts
