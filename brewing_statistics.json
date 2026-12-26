@@ -61,14 +61,15 @@
     "Nectaron": 6,
     "Magnum": 5,
     "Mosaic": 5,
+    "Amarillo": 5,
     "Styrian Wolf": 5,
-    "Amarillo": 4,
     "Comet": 4,
     "Bobek (Styrian Golding B)": 2,
     "Spalter Select": 2,
     "Columbus": 2,
     "Tettnang": 1,
-    "Unknown": 1
+    "Unknown": 1,
+    "Callista": 1
   },
   "yeasts": {
     "Fermentis US-05 - Safale American": 6,
@@ -950,13 +951,15 @@
       "brewer": "Sklopivo",
       "status": "Conditioning",
       "abv": 4.46,
-      "og": 1.0421,
+      "og": 1.0422,
       "fg": 1.008,
-      "ibu": 34.0,
-      "color": 6.6,
+      "ibu": 33.8,
+      "color": 5.8,
       "batch_size": 50.0,
       "top_hops": [
-        "Cascade"
+        "Cascade",
+        "Amarillo",
+        "Callista"
       ],
       "has_notes": true,
       "slug": "56-cascade-ipa"
@@ -967,15 +970,15 @@
     "Wheat Flaked": 5.6,
     "Oats, Flaked": 12.7,
     "Rice Hulls": 3.0,
-    "Wheat Malt, Pale": 29.83,
+    "Wheat Malt, Pale": 29.88,
     "Honey": 3.5,
     "Munich I": 32.718,
     "Munich II": 1.39,
     "Caraaroma": 1.96,
     "Vienna Malt": 0.92,
     "Carafa II": 1.01,
-    "Pale Malt": 99.78,
-    "Caramunich I": 2.18,
+    "Pale Malt": 99.93,
+    "Caramunich I": 1.99,
     "Crystal DRC": 1.44,
     "Carafa I": 0.76,
     "Melanoidin": 0.81,
@@ -1011,11 +1014,12 @@
     "Idaho #7": 500.0,
     "Nectaron": 270.0,
     "Citra": 600.0,
-    "Amarillo": 250.0,
+    "Amarillo": 350.0,
     "Comet": 250.0,
     "Styrian Wolf": 246.4,
     "Spalter Select": 100.0,
-    "Columbus": 122.8
+    "Columbus": 122.8,
+    "Callista": 100.0
   },
   "avg_abv": 6.04,
   "min_abv": 4.07,
@@ -3965,10 +3969,10 @@
           "category": "IPA"
         },
         "abv": 4.46,
-        "ibu": 34,
-        "og": 1.042091139,
+        "ibu": 33.8,
+        "og": 1.042166474,
         "fg": 1.008,
-        "color": 6.6,
+        "color": 5.8,
         "efficiency": 68.4,
         "batchSize": 50,
         "boilTime": 60,
@@ -3978,17 +3982,17 @@
         "fermentables": [
           {
             "name": "Pale Malt",
-            "amount": 8.85,
+            "amount": 9,
             "type": "Grain"
           },
           {
             "name": "Caramunich I",
-            "amount": 0.45,
+            "amount": 0.26,
             "type": "Grain"
           },
           {
             "name": "Wheat Malt, Pale",
-            "amount": 0.45,
+            "amount": 0.5,
             "type": "Grain"
           }
         ],
@@ -4022,6 +4026,20 @@
             "timeUnit": "min"
           },
           {
+            "name": "Amarillo",
+            "amount": 100,
+            "use": "Dry Hop",
+            "time": 3,
+            "timeUnit": "min"
+          },
+          {
+            "name": "Callista",
+            "amount": 100,
+            "use": "Dry Hop",
+            "time": 3,
+            "timeUnit": "min"
+          },
+          {
             "name": "Cascade",
             "amount": 100,
             "use": "Dry Hop",
@@ -4038,7 +4056,7 @@
           }
         ],
         "miscs": [],
-        "notes": "Batch #56. Easy-drinking classic American IPA. Target: OG 1.042, FG 1.008, 4.5% ABV, approximately 30-35 IBU. Mash at 66 C for 60 minutes with approximately 34.7 L strike water. Sparge with approximately 31.4 L to 56.5 L pre-boil. Boil for 60 minutes. Hop stand: 60 g Cascade at 80 C for 20 minutes. Ferment with US-05 at 19 C, allowing a rise to 20-21 C near completion. Dry hop with 100 g Cascade near the end of fermentation for 3 days; minimize oxygen exposure. Cold crash and carbonate to approximately 2.4 volumes CO2. Requires 3 US-05 sachets; inventory showed zero at recipe creation."
+        "notes": "Batch #56. Easy-drinking classic American IPA. Target: OG 1.042, FG 1.008, 4.5% ABV, approximately 30-35 IBU. Mash at 66 C for 60 minutes with approximately 34.7 L strike water. Sparge with approximately 31.4 L to 56.5 L pre-boil. Boil for 60 minutes. Hop stand: 60 g Cascade at 80 C for 20 minutes. Ferment with US-05 at 19 C, allowing a rise to 20-21 C near completion. Dry hop with 100 g Cascade, 100 g Amarillo, and 100 g Callista near the end of fermentation for 3 days; minimize oxygen exposure. Cold crash and carbonate to approximately 2.4 volumes CO2. Requires 3 US-05 sachets; inventory showed zero at recipe creation."
       },
       "slug": "56-cascade-ipa"
     },
